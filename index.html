@@ -4,255 +4,256 @@ title: Home
 description: Geography, GIS, environmental research, cultural resources, and spatial analysis portfolio by Bryan Ramos-Morales.
 ---
 
-<div class="diorama-home" id="diorama-home">
+<div class="set-home" id="set-home">
 
   <!-- =====================================================
-       ROOM 01 — INTRODUCTION
+       SCREEN 01 — THE HANDMADE WORLD
   ====================================================== -->
 
-  <section
-    class="diorama-room intro-room"
-    id="intro"
-    aria-labelledby="intro-title"
-  >
+  <section class="set-screen hero-set" id="home">
 
-    <div
-      class="room-bleed"
-      style="background-image: url('{{ '/assets/art/bg-alt-sunset-floating-islands.png' | relative_url }}');"
+    <img
+      class="set-background hero-background"
+      src="{{ '/assets/art/bg-alt-sunset-floating-islands.png' | relative_url }}"
+      alt=""
       aria-hidden="true"
-    ></div>
+    >
 
-    <div class="room-edge-shade" aria-hidden="true"></div>
+    <div class="hero-soft-shade" aria-hidden="true"></div>
 
-    <div class="room-stage intro-stage" data-room-stage>
 
-      <img
-        class="room-art"
-        src="{{ '/assets/art/bg-alt-sunset-floating-islands.png' | relative_url }}"
-        alt=""
-        aria-hidden="true"
+    <!-- NAME / IDENTITY -->
+
+    <div class="hero-identity">
+
+      <p class="set-kicker">
+        GEOGRAPHY · GIS · ENVIRONMENTAL RESOURCES
+      </p>
+
+      <h1>
+        <span>BRYAN</span>
+        <span>RAMOS-MORALES</span>
+      </h1>
+
+      <p class="hero-description">
+        Mapping landscapes, environmental systems,
+        cultural resources, and the relationships between them.
+      </p>
+
+    </div>
+
+
+    <!-- ===================================================
+         MAIN PAGE-TO-PAGE NAVIGATION
+    ==================================================== -->
+
+    <nav class="world-routes" aria-label="Portfolio areas">
+
+      <a
+        class="world-button world-button--environment"
+        href="{{ '/environmental-geography.html' | relative_url }}"
+        data-soft-button
       >
 
-
-      <!-- NAME -->
-
-      <div class="intro-copy room-reveal">
-
-        <p class="world-kicker">
-          GEOGRAPHY · GIS · ENVIRONMENTAL RESOURCES
-        </p>
-
-        <h1 id="intro-title">
-          <span>BRYAN</span>
-          <span>RAMOS-MORALES</span>
-        </h1>
-
-        <p class="intro-description">
-          GIS, environmental geography, cultural resources,
-          cartography, and spatial research.
-        </p>
-
-      </div>
-
-
-      <!-- PHYSICAL CONTROLS -->
-
-      <nav
-        class="intro-controls"
-        aria-label="Homepage navigation"
-      >
-
-        <a
-          class="physical-button physical-button--enter room-reveal"
-          href="#selected-work"
-          data-physical-button
+        <img
+          src="{{ '/assets/art/ui-navy-moss.png' | relative_url }}"
+          alt=""
+          aria-hidden="true"
         >
-          <img
-            src="{{ '/assets/art/ui-cream-stitched.png' | relative_url }}"
-            alt=""
-            aria-hidden="true"
-          >
 
-          <span>
-            VIEW WORK
-          </span>
-        </a>
+        <span>
+          ENVIRONMENTAL<br>
+          GEOGRAPHY
+        </span>
 
-
-        <a
-          class="physical-button physical-button--resume room-reveal"
-          href="{{ '/resume.html' | relative_url }}"
-          data-physical-button
-        >
-          <img
-            src="{{ '/assets/art/ui-orange-felt.png' | relative_url }}"
-            alt=""
-            aria-hidden="true"
-          >
-
-          <span>
-            RÉSUMÉ ↗
-          </span>
-        </a>
-
-
-        <a
-          class="physical-button physical-button--about room-reveal"
-          href="{{ '/about.html' | relative_url }}"
-          data-physical-button
-        >
-          <img
-            src="{{ '/assets/art/ui-turquoise-resin.png' | relative_url }}"
-            alt=""
-            aria-hidden="true"
-          >
-
-          <span>
-            ABOUT
-          </span>
-        </a>
-
-      </nav>
-
-
-      <!-- SMALL AMBIENT LIFE -->
-
-      <img
-        class="ambient-creature intro-dragonfly"
-        src="{{ '/assets/art/creature-resin-dragonfly.png' | relative_url }}"
-        alt=""
-        aria-hidden="true"
-      >
+      </a>
 
 
       <a
-        class="room-scroll"
-        href="#selected-work"
-        aria-label="Continue to selected work"
+        class="world-button world-button--spatial"
+        href="{{ '/geography-spatial-analysis.html' | relative_url }}"
+        data-soft-button
       >
-        <span>KEEP EXPLORING</span>
-        <i></i>
+
+        <img
+          src="{{ '/assets/art/ui-layered-contour.png' | relative_url }}"
+          alt=""
+          aria-hidden="true"
+        >
+
+        <span>
+          GIS &amp;<br>
+          SPATIAL ANALYSIS
+        </span>
+
       </a>
 
-    </div>
+
+      <a
+        class="world-button world-button--cultural"
+        href="{{ '/cultural-resources.html' | relative_url }}"
+        data-soft-button
+      >
+
+        <img
+          src="{{ '/assets/art/ui-map-fabric.png' | relative_url }}"
+          alt=""
+          aria-hidden="true"
+        >
+
+        <span>
+          CULTURAL<br>
+          RESOURCES
+        </span>
+
+      </a>
+
+
+      <a
+        class="world-button world-button--data"
+        href="{{ '/data-programming.html' | relative_url }}"
+        data-soft-button
+      >
+
+        <img
+          src="{{ '/assets/art/ui-orange-felt.png' | relative_url }}"
+          alt=""
+          aria-hidden="true"
+        >
+
+        <span>
+          DATA &amp;<br>
+          PROGRAMMING
+        </span>
+
+      </a>
+
+    </nav>
+
+
+    <!-- SMALL PROFESSIONAL LINKS -->
+
+    <nav class="hero-links" aria-label="Profile links">
+
+      <a href="{{ '/about.html' | relative_url }}">
+        ABOUT
+      </a>
+
+      <span>·</span>
+
+      <a href="{{ '/professional-experience.html' | relative_url }}">
+        EXPERIENCE
+      </a>
+
+      <span>·</span>
+
+      <a href="{{ '/resume.html' | relative_url }}">
+        RÉSUMÉ ↗
+      </a>
+
+    </nav>
+
+
+    <!-- ONE SMALL AMBIENT CREATURE -->
+
+    <img
+      class="hero-creature"
+      src="{{ '/assets/art/creature-resin-dragonfly.png' | relative_url }}"
+      alt=""
+      aria-hidden="true"
+    >
+
+
+    <!-- SCROLL -->
+
+    <a
+      class="continue-down"
+      href="#featured-work"
+      aria-label="Continue to featured work"
+    >
+      <span>SELECTED WORK</span>
+      <i></i>
+    </a>
 
   </section>
 
 
 
   <!-- =====================================================
-       FUZZY TRANSITION
-  ====================================================== -->
-
-  <div class="material-transition material-transition--one" aria-hidden="true">
-
-    <img
-      src="{{ '/assets/art/section-transition-land-water.png' | relative_url }}"
-      alt=""
-    >
-
-  </div>
-
-
-
-  <!-- =====================================================
-       ROOM 02 — SELECTED WORK
+       SCREEN 02 — FEATURED WORK + CONTACT
   ====================================================== -->
 
   <section
-    class="diorama-room work-room"
-    id="selected-work"
-    aria-labelledby="selected-work-title"
+    class="set-screen work-set"
+    id="featured-work"
+    aria-labelledby="featured-heading"
   >
 
-    <div
-      class="room-bleed"
-      style="background-image: url('{{ '/assets/art/bg-main-handmade-world.png' | relative_url }}');"
+    <img
+      class="set-background work-background"
+      src="{{ '/assets/art/bg-alt-handmade-fieldwork-detailed.png' | relative_url }}"
+      alt=""
       aria-hidden="true"
-    ></div>
+    >
 
-    <div class="room-edge-shade" aria-hidden="true"></div>
-
-
-    <div class="room-stage work-stage" data-room-stage>
-
-      <img
-        class="room-art"
-        src="{{ '/assets/art/bg-main-handmade-world.png' | relative_url }}"
-        alt=""
-        aria-hidden="true"
-      >
+    <div class="work-shade" aria-hidden="true"></div>
 
 
-      <!-- ROOM TITLE -->
+    <header class="featured-heading">
 
-      <header class="work-room-title room-reveal">
+      <div>
 
-        <span>
-          01
-        </span>
+        <p class="set-kicker">
+          SELECTED WORK
+        </p>
 
-        <div>
+        <h2 id="featured-heading">
+          A few things I've built.
+        </h2>
 
-          <p class="world-kicker">
-            SELECTED WORK
-          </p>
+      </div>
 
-          <h2 id="selected-work-title">
-            Three projects.
-          </h2>
+      <p>
+        Click any piece to open the full case study.
+      </p>
 
-        </div>
-
-      </header>
+    </header>
 
 
 
-      <!-- =================================================
-           GHOST RIVERS
-      ================================================== -->
+    <!-- ===================================================
+         PROJECT PRINTS
+    ==================================================== -->
+
+    <div class="artifact-table">
+
+
+      <!-- GHOST RIVERS -->
 
       <a
-        class="physical-project project-ghost room-reveal"
+        class="artifact-print artifact-print--ghost"
         href="{{ '/projects/ghost-rivers-governed-land/' | relative_url }}"
-        aria-label="View Ghost Rivers and Governed Land case study"
-        data-project-object
+        data-artifact
       >
 
-        <div class="physical-project__visual">
-
-          <div class="physical-project__screen">
-
-            <img
-              src="{{ '/ghost-rivers-governed-land-poster-2026.png' | relative_url }}"
-              alt="Ghost Rivers and Governed Land GIS poster"
-            >
-
-          </div>
+        <div class="artifact-paper">
 
           <img
-            class="physical-project__frame"
-            src="{{ '/assets/art/frame-topographic-textile.png' | relative_url }}"
-            alt=""
-            aria-hidden="true"
+            src="{{ '/ghost-rivers-governed-land-poster-2026.png' | relative_url }}"
+            alt="Ghost Rivers and Governed Land GIS poster"
           >
 
         </div>
 
-
-        <div class="physical-project__label">
+        <div class="artifact-label">
 
           <strong>
-            Ghost Rivers
+            Ghost Rivers &amp; Governed Land
           </strong>
 
           <span>
             ENVIRONMENTAL GEOGRAPHY · GIS
           </span>
-
-          <b>
-            VIEW ↗
-          </b>
 
         </div>
 
@@ -260,39 +261,24 @@ description: Geography, GIS, environmental research, cultural resources, and spa
 
 
 
-      <!-- =================================================
-           ICELAND
-      ================================================== -->
+      <!-- ICELAND -->
 
       <a
-        class="physical-project project-iceland room-reveal"
+        class="artifact-print artifact-print--iceland"
         href="{{ '/projects/iceland-volcanic-glacial-systems/' | relative_url }}"
-        aria-label="View Iceland Volcanic and Glacial Systems case study"
-        data-project-object
+        data-artifact
       >
 
-        <div class="physical-project__visual">
-
-          <div class="physical-project__screen">
-
-            <img
-              src="{{ '/iceland-volcanic-glacial-systems-enhanced.png' | relative_url }}"
-              alt="Iceland volcanic and glacial systems GIS poster"
-            >
-
-          </div>
+        <div class="artifact-paper">
 
           <img
-            class="physical-project__frame"
-            src="{{ '/assets/art/frame-resin-hydrology.png' | relative_url }}"
-            alt=""
-            aria-hidden="true"
+            src="{{ '/iceland-volcanic-glacial-systems-enhanced.png' | relative_url }}"
+            alt="Iceland volcanic and glacial systems GIS poster"
           >
 
         </div>
 
-
-        <div class="physical-project__label">
+        <div class="artifact-label">
 
           <strong>
             Iceland Systems
@@ -302,374 +288,93 @@ description: Geography, GIS, environmental research, cultural resources, and spa
             VOLCANISM · GLACIERS · GIS
           </span>
 
-          <b>
-            VIEW ↗
-          </b>
-
         </div>
 
       </a>
 
 
 
-      <!-- =================================================
-           NAGPRA
-      ================================================== -->
+      <!-- NAGPRA -->
 
       <a
-        class="physical-project project-nagpra room-reveal"
+        class="artifact-print artifact-print--nagpra"
         href="{{ '/projects/stanislaus-nagpra-website/' | relative_url }}"
-        aria-label="View Stanislaus State NAGPRA Website project"
-        data-project-object
+        data-artifact
       >
 
-        <div class="physical-project__visual">
-
-          <div class="physical-project__screen">
-
-            <img
-              src="{{ '/stanislaus-nagpra-landing-page.png' | relative_url }}"
-              alt="Stanislaus State NAGPRA website"
-            >
-
-          </div>
+        <div class="artifact-paper">
 
           <img
-            class="physical-project__frame"
-            src="{{ '/assets/art/frame-cultural-map-collage.png' | relative_url }}"
-            alt=""
-            aria-hidden="true"
+            src="{{ '/stanislaus-nagpra-landing-page.png' | relative_url }}"
+            alt="Stanislaus State NAGPRA website"
           >
 
         </div>
 
-
-        <div class="physical-project__label">
+        <div class="artifact-label">
 
           <strong>
             NAGPRA Web Resource
           </strong>
 
           <span>
-            CULTURAL RESOURCES
+            CULTURAL RESOURCES · WEB
           </span>
-
-          <b>
-            VIEW ↗
-          </b>
 
         </div>
 
       </a>
 
-
-      <!-- AMBIENT BEETLE -->
-
-      <img
-        class="ambient-creature work-beetle"
-        src="{{ '/assets/art/creature-topographic-beetle.png' | relative_url }}"
-        alt=""
-        aria-hidden="true"
-      >
-
     </div>
 
-  </section>
 
 
+    <!-- ===================================================
+         END / CONTACT
+    ==================================================== -->
 
-  <!-- =====================================================
-       SECOND MATERIAL TRANSITION
-  ====================================================== -->
+    <footer class="set-contact">
 
-  <div class="material-transition material-transition--two" aria-hidden="true">
+      <div class="contact-intro">
 
-    <img
-      src="{{ '/assets/art/seam-geographic-fabric-river.png' | relative_url }}"
-      alt=""
-    >
+        <span>
+          LET'S CONNECT
+        </span>
 
-  </div>
-
-
-
-  <!-- =====================================================
-       ROOM 03 — EXPLORE
-  ====================================================== -->
-
-  <section
-    class="diorama-room explore-room"
-    id="explore"
-    aria-labelledby="explore-title"
-  >
-
-    <div
-      class="room-bleed"
-      style="background-image: url('{{ '/assets/art/bg-alt-handmade-fieldwork-detailed.png' | relative_url }}');"
-      aria-hidden="true"
-    ></div>
-
-    <div class="room-edge-shade" aria-hidden="true"></div>
-
-
-    <div class="room-stage explore-stage" data-room-stage>
-
-      <img
-        class="room-art"
-        src="{{ '/assets/art/bg-alt-handmade-fieldwork-detailed.png' | relative_url }}"
-        alt=""
-        aria-hidden="true"
-      >
-
-
-      <header class="explore-title room-reveal">
-
-        <p class="world-kicker">
-          EXPLORE
-        </p>
-
-        <h2 id="explore-title">
-          Choose a direction.
-        </h2>
-
-      </header>
-
-
-
-      <!-- =================================================
-           MAIN PORTFOLIO AREAS
-      ================================================== -->
-
-      <nav
-        class="world-navigation"
-        aria-label="Portfolio areas"
-      >
-
-
-        <a
-          class="physical-button world-nav world-nav--environment room-reveal"
-          href="{{ '/environmental-geography.html' | relative_url }}"
-          data-physical-button
-        >
-
-          <img
-            src="{{ '/assets/art/ui-navy-moss.png' | relative_url }}"
-            alt=""
-            aria-hidden="true"
-          >
-
-          <span>
-            ENVIRONMENTAL<br>
-            GEOGRAPHY
-          </span>
-
-        </a>
-
-
-
-        <a
-          class="physical-button world-nav world-nav--spatial room-reveal"
-          href="{{ '/geography-spatial-analysis.html' | relative_url }}"
-          data-physical-button
-        >
-
-          <img
-            src="{{ '/assets/art/ui-layered-contour.png' | relative_url }}"
-            alt=""
-            aria-hidden="true"
-          >
-
-          <span>
-            GIS &amp;<br>
-            SPATIAL ANALYSIS
-          </span>
-
-        </a>
-
-
-
-        <a
-          class="physical-button world-nav world-nav--cultural room-reveal"
-          href="{{ '/cultural-resources.html' | relative_url }}"
-          data-physical-button
-        >
-
-          <img
-            src="{{ '/assets/art/ui-map-fabric.png' | relative_url }}"
-            alt=""
-            aria-hidden="true"
-          >
-
-          <span>
-            CULTURAL<br>
-            RESOURCES
-          </span>
-
-        </a>
-
-
-
-        <a
-          class="physical-button world-nav world-nav--data room-reveal"
-          href="{{ '/data-programming.html' | relative_url }}"
-          data-physical-button
-        >
-
-          <img
-            src="{{ '/assets/art/ui-orange-felt.png' | relative_url }}"
-            alt=""
-            aria-hidden="true"
-          >
-
-          <span>
-            DATA &amp;<br>
-            PROGRAMMING
-          </span>
-
-          <small>
-            DEVELOPING
-          </small>
-
-        </a>
-
-      </nav>
-
-
-
-      <!-- =================================================
-           PROFILE LINKS
-      ================================================== -->
-
-      <nav
-        class="profile-props"
-        aria-label="Professional links"
-      >
-
-        <a
-          class="physical-button profile-prop profile-prop--experience room-reveal"
-          href="{{ '/professional-experience.html' | relative_url }}"
-          data-physical-button
-        >
-
-          <img
-            src="{{ '/assets/art/ui-flower-moss.png' | relative_url }}"
-            alt=""
-            aria-hidden="true"
-          >
-
-          <span>
-            EXPERIENCE
-          </span>
-
-        </a>
-
-
-        <a
-          class="physical-button profile-prop profile-prop--about room-reveal"
-          href="{{ '/about.html' | relative_url }}"
-          data-physical-button
-        >
-
-          <img
-            src="{{ '/assets/art/ui-turquoise-resin.png' | relative_url }}"
-            alt=""
-            aria-hidden="true"
-          >
-
-          <span>
-            ABOUT
-          </span>
-
-        </a>
-
-
-        <a
-          class="physical-button profile-prop profile-prop--contact room-reveal"
-          href="{{ '/contact.html' | relative_url }}"
-          data-physical-button
-        >
-
-          <img
-            src="{{ '/assets/art/ui-crystal-stitched.png' | relative_url }}"
-            alt=""
-            aria-hidden="true"
-          >
-
-          <span>
-            CONTACT
-          </span>
-
-        </a>
-
-
-        <a
-          class="physical-button profile-prop profile-prop--resume room-reveal"
-          href="{{ '/resume.html' | relative_url }}"
-          data-physical-button
-        >
-
-          <img
-            src="{{ '/assets/art/ui-cream-stitched.png' | relative_url }}"
-            alt=""
-            aria-hidden="true"
-          >
-
-          <span>
-            RÉSUMÉ ↗
-          </span>
-
-        </a>
-
-      </nav>
-
-
-      <div class="explore-footer-mark room-reveal">
-
-        BRYAN RAMOS-MORALES · 2026
+        <strong>
+          Bryan Ramos-Morales
+        </strong>
 
       </div>
 
 
-      <img
-        class="ambient-creature explore-waterbug"
-        src="{{ '/assets/art/creature-water-bug.png' | relative_url }}"
-        alt=""
-        aria-hidden="true"
-      >
+      <div class="contact-links">
 
-    </div>
+        <a href="mailto:bramosmorales@outlook.com">
+          EMAIL ↗
+        </a>
+
+        <a
+          href="https://www.linkedin.com/in/bryan-ramos-morales-a926443ab"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          LINKEDIN ↗
+        </a>
+
+        <a href="{{ '/resume.html' | relative_url }}">
+          RÉSUMÉ ↗
+        </a>
+
+        <a href="{{ '/contact.html' | relative_url }}">
+          CONTACT
+        </a>
+
+      </div>
+
+    </footer>
 
   </section>
-
-
-
-  <!-- =====================================================
-       CURSOR COMPANION
-       NORMAL CURSOR REMAINS VISIBLE
-  ====================================================== -->
-
-  <svg
-    class="companion-thread"
-    id="companion-thread"
-    aria-hidden="true"
-  >
-    <path id="companion-thread-path"></path>
-  </svg>
-
-
-  <div
-    class="geo-companion"
-    id="geo-companion"
-    aria-hidden="true"
-  >
-
-    <img
-      id="geo-companion-image"
-      src="{{ '/assets/art/cursor-neutral.png' | relative_url }}"
-      alt=""
-    >
-
-  </div>
 
 </div>
 
