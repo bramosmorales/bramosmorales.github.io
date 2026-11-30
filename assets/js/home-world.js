@@ -1,7 +1,9 @@
 (() => {
 
   const home =
-    document.getElementById("set-home");
+    document.getElementById(
+      "set-home"
+    );
 
 
   if (!home) return;
@@ -9,7 +11,9 @@
 
   const finePointer =
     window
-      .matchMedia("(pointer: fine)")
+      .matchMedia(
+        "(pointer: fine)"
+      )
       .matches;
 
 
@@ -31,11 +35,13 @@
 
 
   /* =======================================================
-     SCENE DEPTH
+     SCENE PARALLAX
   ======================================================= */
 
   home
-    .querySelectorAll(".set-screen")
+    .querySelectorAll(
+      ".set-screen"
+    )
     .forEach(screen => {
 
       screen.addEventListener(
@@ -43,7 +49,8 @@
         event => {
 
           const rect =
-            screen.getBoundingClientRect();
+            screen
+              .getBoundingClientRect();
 
 
           const x =
@@ -66,13 +73,13 @@
 
           screen.style.setProperty(
             "--scene-x",
-            `${x * -7}px`
+            `${x * -2.2}px`
           );
 
 
           screen.style.setProperty(
             "--scene-y",
-            `${y * -5}px`
+            `${y * -1.7}px`
           );
 
         }
@@ -116,7 +123,8 @@
         event => {
 
           const rect =
-            button.getBoundingClientRect();
+            button
+              .getBoundingClientRect();
 
 
           const x =
@@ -139,13 +147,25 @@
 
           button.style.setProperty(
             "--move-x",
-            `${x * 5}px`
+            `${x * 6}px`
           );
 
 
           button.style.setProperty(
             "--move-y",
-            `${y * 4}px`
+            `${y * 5}px`
+          );
+
+
+          button.style.setProperty(
+            "--tilt-y",
+            `${x * 6}deg`
+          );
+
+
+          button.style.setProperty(
+            "--tilt-x",
+            `${y * -4.5}deg`
           );
 
         }
@@ -165,6 +185,18 @@
           button.style.setProperty(
             "--move-y",
             "0px"
+          );
+
+
+          button.style.setProperty(
+            "--tilt-y",
+            "0deg"
+          );
+
+
+          button.style.setProperty(
+            "--tilt-x",
+            "0deg"
           );
 
 
@@ -204,7 +236,7 @@
 
 
   /* =======================================================
-     PHYSICAL PROJECT PRINTS
+     PROJECT ARTIFACT DEPTH
   ======================================================= */
 
   home
@@ -218,7 +250,8 @@
         event => {
 
           const rect =
-            artifact.getBoundingClientRect();
+            artifact
+              .getBoundingClientRect();
 
 
           const x =
@@ -241,13 +274,13 @@
 
           artifact.style.setProperty(
             "--artifact-tilt-y",
-            `${x * 3.5}deg`
+            `${x * 3.2}deg`
           );
 
 
           artifact.style.setProperty(
             "--artifact-tilt-x",
-            `${y * -2.8}deg`
+            `${y * -2.6}deg`
           );
 
 
@@ -297,5 +330,102 @@
       );
 
     });
+
+
+
+  /* =======================================================
+     DRAGONFLY REACTION
+  ======================================================= */
+
+  const hero =
+    home.querySelector(
+      ".hero-set"
+    );
+
+
+  const creature =
+    document.getElementById(
+      "hero-creature"
+    );
+
+
+  if (
+    hero &&
+    creature
+  ) {
+
+    hero.addEventListener(
+      "pointermove",
+      event => {
+
+        const rect =
+          hero
+            .getBoundingClientRect();
+
+
+        const x =
+          (
+            event.clientX -
+            rect.left
+          ) /
+          rect.width -
+          .5;
+
+
+        const y =
+          (
+            event.clientY -
+            rect.top
+          ) /
+          rect.height -
+          .5;
+
+
+        creature.style.setProperty(
+          "--fly-x",
+          `${x * 22}px`
+        );
+
+
+        creature.style.setProperty(
+          "--fly-y",
+          `${y * 15}px`
+        );
+
+
+        creature.style.setProperty(
+          "--fly-rotate",
+          `${x * 9 - 3}deg`
+        );
+
+      }
+    );
+
+
+    hero.addEventListener(
+      "pointerleave",
+      () => {
+
+        creature.style.setProperty(
+          "--fly-x",
+          "0px"
+        );
+
+
+        creature.style.setProperty(
+          "--fly-y",
+          "0px"
+        );
+
+
+        creature.style.setProperty(
+          "--fly-rotate",
+          "-3deg"
+        );
+
+      }
+    );
+
+  }
 
 })();
