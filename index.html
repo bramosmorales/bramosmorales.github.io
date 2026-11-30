@@ -7,14 +7,14 @@ description: Geography, GIS, environmental research, cultural resources, and spa
 <div class="set-home" id="set-home">
 
   <!-- =====================================================
-       SCREEN 01 — THE HANDMADE WORLD
+       SCREEN 01 — HANDMADE WORLD
   ====================================================== -->
 
   <section class="set-screen hero-set" id="home">
 
     <img
       class="set-background hero-background"
-      src="{{ '/assets/art/bg-alt-sunset-floating-islands.png' | relative_url }}"
+      src="{{ '/assets/art/bg-hero-wide.png' | relative_url }}"
       alt=""
       aria-hidden="true"
     >
@@ -22,7 +22,9 @@ description: Geography, GIS, environmental research, cultural resources, and spa
     <div class="hero-soft-shade" aria-hidden="true"></div>
 
 
-    <!-- NAME / IDENTITY -->
+    <!-- ===================================================
+         IDENTITY
+    ==================================================== -->
 
     <div class="hero-identity">
 
@@ -44,10 +46,13 @@ description: Geography, GIS, environmental research, cultural resources, and spa
 
 
     <!-- ===================================================
-         MAIN PAGE-TO-PAGE NAVIGATION
+         MAIN PHYSICAL NAVIGATION
     ==================================================== -->
 
-    <nav class="world-routes" aria-label="Portfolio areas">
+    <nav
+      class="world-routes"
+      aria-label="Portfolio areas"
+    >
 
       <a
         class="world-button world-button--environment"
@@ -62,8 +67,8 @@ description: Geography, GIS, environmental research, cultural resources, and spa
         >
 
         <span>
-          ENVIRONMENTAL<br>
-          GEOGRAPHY
+          <small>ENVIRONMENTAL</small>
+          <strong>GEOGRAPHY</strong>
         </span>
 
       </a>
@@ -82,8 +87,8 @@ description: Geography, GIS, environmental research, cultural resources, and spa
         >
 
         <span>
-          GIS &amp;<br>
-          SPATIAL ANALYSIS
+          <small>GIS &amp;</small>
+          <strong>SPATIAL ANALYSIS</strong>
         </span>
 
       </a>
@@ -102,28 +107,8 @@ description: Geography, GIS, environmental research, cultural resources, and spa
         >
 
         <span>
-          CULTURAL<br>
-          RESOURCES
-        </span>
-
-      </a>
-
-
-      <a
-        class="world-button world-button--data"
-        href="{{ '/data-programming.html' | relative_url }}"
-        data-soft-button
-      >
-
-        <img
-          src="{{ '/assets/art/ui-orange-felt.png' | relative_url }}"
-          alt=""
-          aria-hidden="true"
-        >
-
-        <span>
-          DATA &amp;<br>
-          PROGRAMMING
+          <small>CULTURAL</small>
+          <strong>RESOURCES</strong>
         </span>
 
       </a>
@@ -131,48 +116,33 @@ description: Geography, GIS, environmental research, cultural resources, and spa
     </nav>
 
 
-    <!-- SMALL PROFESSIONAL LINKS -->
-
-    <nav class="hero-links" aria-label="Profile links">
-
-      <a href="{{ '/about.html' | relative_url }}">
-        ABOUT
-      </a>
-
-      <span>·</span>
-
-      <a href="{{ '/professional-experience.html' | relative_url }}">
-        EXPERIENCE
-      </a>
-
-      <span>·</span>
-
-      <a href="{{ '/resume.html' | relative_url }}">
-        RÉSUMÉ ↗
-      </a>
-
-    </nav>
-
-
-    <!-- ONE SMALL AMBIENT CREATURE -->
+    <!-- ===================================================
+         INTERACTIVE CREATURE
+    ==================================================== -->
 
     <img
       class="hero-creature"
+      id="hero-creature"
       src="{{ '/assets/art/creature-resin-dragonfly.png' | relative_url }}"
       alt=""
       aria-hidden="true"
     >
 
 
-    <!-- SCROLL -->
+    <!-- ===================================================
+         SCROLL CUE
+    ==================================================== -->
 
     <a
       class="continue-down"
       href="#featured-work"
-      aria-label="Continue to featured work"
+      aria-label="View selected work"
     >
+
       <span>SELECTED WORK</span>
-      <i></i>
+
+      <i aria-hidden="true"></i>
+
     </a>
 
   </section>
@@ -180,7 +150,7 @@ description: Geography, GIS, environmental research, cultural resources, and spa
 
 
   <!-- =====================================================
-       SCREEN 02 — FEATURED WORK + CONTACT
+       SCREEN 02 — SELECTED WORK
   ====================================================== -->
 
   <section
@@ -196,8 +166,15 @@ description: Geography, GIS, environmental research, cultural resources, and spa
       aria-hidden="true"
     >
 
-    <div class="work-shade" aria-hidden="true"></div>
+    <div
+      class="work-shade"
+      aria-hidden="true"
+    ></div>
 
+
+    <!-- ===================================================
+         HEADING
+    ==================================================== -->
 
     <header class="featured-heading">
 
@@ -208,13 +185,15 @@ description: Geography, GIS, environmental research, cultural resources, and spa
         </p>
 
         <h2 id="featured-heading">
-          A few things I've built.
+          Projects in the field.
         </h2>
 
       </div>
 
+
       <p>
-        Click any piece to open the full case study.
+        Three examples across environmental geography,
+        GIS, and cultural resources.
       </p>
 
     </header>
@@ -222,7 +201,7 @@ description: Geography, GIS, environmental research, cultural resources, and spa
 
 
     <!-- ===================================================
-         PROJECT PRINTS
+         PROJECTS
     ==================================================== -->
 
     <div class="artifact-table">
@@ -231,7 +210,7 @@ description: Geography, GIS, environmental research, cultural resources, and spa
       <!-- GHOST RIVERS -->
 
       <a
-        class="artifact-print artifact-print--ghost"
+        class="artifact-print artifact-print--featured"
         href="{{ '/projects/ghost-rivers-governed-land/' | relative_url }}"
         data-artifact
       >
@@ -245,15 +224,28 @@ description: Geography, GIS, environmental research, cultural resources, and spa
 
         </div>
 
+
         <div class="artifact-label">
 
-          <strong>
-            Ghost Rivers &amp; Governed Land
-          </strong>
-
-          <span>
-            ENVIRONMENTAL GEOGRAPHY · GIS
+          <span class="artifact-number">
+            01
           </span>
+
+          <div>
+
+            <strong>
+              Ghost Rivers &amp; Governed Land
+            </strong>
+
+            <small>
+              ENVIRONMENTAL GEOGRAPHY · GIS
+            </small>
+
+          </div>
+
+          <b>
+            OPEN ↗
+          </b>
 
         </div>
 
@@ -278,15 +270,28 @@ description: Geography, GIS, environmental research, cultural resources, and spa
 
         </div>
 
+
         <div class="artifact-label">
 
-          <strong>
-            Iceland Systems
-          </strong>
-
-          <span>
-            VOLCANISM · GLACIERS · GIS
+          <span class="artifact-number">
+            02
           </span>
+
+          <div>
+
+            <strong>
+              Iceland Systems
+            </strong>
+
+            <small>
+              VOLCANISM · GLACIERS · GIS
+            </small>
+
+          </div>
+
+          <b>
+            OPEN ↗
+          </b>
 
         </div>
 
@@ -311,15 +316,28 @@ description: Geography, GIS, environmental research, cultural resources, and spa
 
         </div>
 
+
         <div class="artifact-label">
 
-          <strong>
-            NAGPRA Web Resource
-          </strong>
-
-          <span>
-            CULTURAL RESOURCES · WEB
+          <span class="artifact-number">
+            03
           </span>
+
+          <div>
+
+            <strong>
+              NAGPRA Web Resource
+            </strong>
+
+            <small>
+              CULTURAL RESOURCES · WEB
+            </small>
+
+          </div>
+
+          <b>
+            OPEN ↗
+          </b>
 
         </div>
 
@@ -330,25 +348,40 @@ description: Geography, GIS, environmental research, cultural resources, and spa
 
 
     <!-- ===================================================
-         END / CONTACT
+         CONTACT / END
     ==================================================== -->
 
     <footer class="set-contact">
 
-      <div class="contact-intro">
+      <div class="contact-name">
 
-        <span>
-          LET'S CONNECT
-        </span>
+        <small>
+          BRYAN RAMOS-MORALES
+        </small>
 
         <strong>
-          Bryan Ramos-Morales
+          Geography · GIS · Environmental Resources
         </strong>
 
       </div>
 
 
-      <div class="contact-links">
+      <nav
+        class="contact-links"
+        aria-label="Profile and contact links"
+      >
+
+        <a href="{{ '/professional-experience.html' | relative_url }}">
+          EXPERIENCE
+        </a>
+
+        <a href="{{ '/about.html' | relative_url }}">
+          ABOUT
+        </a>
+
+        <a href="{{ '/resume.html' | relative_url }}">
+          RÉSUMÉ ↗
+        </a>
 
         <a href="mailto:bramosmorales@outlook.com">
           EMAIL ↗
@@ -362,15 +395,7 @@ description: Geography, GIS, environmental research, cultural resources, and spa
           LINKEDIN ↗
         </a>
 
-        <a href="{{ '/resume.html' | relative_url }}">
-          RÉSUMÉ ↗
-        </a>
-
-        <a href="{{ '/contact.html' | relative_url }}">
-          CONTACT
-        </a>
-
-      </div>
+      </nav>
 
     </footer>
 
