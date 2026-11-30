@@ -4,1822 +4,93 @@ title: Home
 description: Geography, GIS, environmental research, cultural resources, and spatial analysis portfolio by Bryan Ramos-Morales.
 ---
 
-<style>
-
-.home {
-  --gap: clamp(120px, 13vw, 200px);
-}
-
-
-/* =========================================================
-   STATIC COLLAGE
-========================================================= */
-
-.static-collage {
-  z-index: 2;
-}
-
-
-/* make the actual artwork visible */
-
-.static-collage .collage-item {
-  opacity: var(--o, 0.52);
-}
-
-
-/* ---------------------------------------------------------
-   COLLAGE LAYOUT A
---------------------------------------------------------- */
-
-.layout-a .collage-item:nth-child(1) {
-  --x: -3%;
-  --y: 1%;
-  --w: 320px;
-  --r: -11deg;
-  --o: .58;
-}
-
-.layout-a .collage-item:nth-child(2) {
-  --x: 15%;
-  --y: 68%;
-  --w: 150px;
-  --r: 8deg;
-  --o: .48;
-}
-
-.layout-a .collage-item:nth-child(3) {
-  --x: 78%;
-  --y: 2%;
-  --w: 250px;
-  --r: 10deg;
-  --o: .56;
-}
-
-.layout-a .collage-item:nth-child(4) {
-  --x: 88%;
-  --y: 58%;
-  --w: 270px;
-  --r: -10deg;
-  --o: .57;
-}
-
-.layout-a .collage-item:nth-child(5) {
-  --x: 2%;
-  --y: 66%;
-  --w: 210px;
-  --r: 4deg;
-  --o: .50;
-}
-
-.layout-a .collage-item:nth-child(6) {
-  --x: 44%;
-  --y: 3%;
-  --w: 110px;
-  --r: -5deg;
-  --o: .62;
-}
-
-.layout-a .collage-item:nth-child(7) {
-  --x: 58%;
-  --y: 72%;
-  --w: 120px;
-  --r: 7deg;
-  --o: .47;
-}
-
-.layout-a .collage-item:nth-child(8) {
-  --x: 68%;
-  --y: 31%;
-  --w: 245px;
-  --r: -12deg;
-  --o: .38;
-}
-
-.layout-a .collage-item:nth-child(9) {
-  --x: 25%;
-  --y: 8%;
-  --w: 105px;
-  --r: 9deg;
-  --o: .54;
-}
-
-.layout-a .collage-item:nth-child(10) {
-  --x: 37%;
-  --y: 77%;
-  --w: 95px;
-  --r: -9deg;
-  --o: .48;
-}
-
-
-/* ---------------------------------------------------------
-   COLLAGE LAYOUT B
---------------------------------------------------------- */
-
-.layout-b .collage-item:nth-child(1) {
-  --x: 4%;
-  --y: 4%;
-  --w: 250px;
-  --r: 6deg;
-  --o: .62;
-}
-
-.layout-b .collage-item:nth-child(2) {
-  --x: 26%;
-  --y: 58%;
-  --w: 250px;
-  --r: -7deg;
-  --o: .55;
-}
-
-.layout-b .collage-item:nth-child(3) {
-  --x: 55%;
-  --y: 5%;
-  --w: 260px;
-  --r: 6deg;
-  --o: .49;
-}
-
-.layout-b .collage-item:nth-child(4) {
-  --x: 77%;
-  --y: 47%;
-  --w: 280px;
-  --r: -7deg;
-  --o: .64;
-}
-
-.layout-b .collage-item:nth-child(5) {
-  --x: 88%;
-  --y: 2%;
-  --w: 160px;
-  --r: 12deg;
-  --o: .46;
-}
-
-.layout-b .collage-item:nth-child(6) {
-  --x: -4%;
-  --y: 65%;
-  --w: 250px;
-  --r: -7deg;
-  --o: .54;
-}
-
-.layout-b .collage-item:nth-child(7) {
-  --x: 41%;
-  --y: 27%;
-  --w: 155px;
-  --r: 9deg;
-  --o: .44;
-}
-
-.layout-b .collage-item:nth-child(8) {
-  --x: 67%;
-  --y: 76%;
-  --w: 120px;
-  --r: -8deg;
-  --o: .53;
-}
-
-.layout-b .collage-item:nth-child(9) {
-  --x: 16%;
-  --y: 21%;
-  --w: 115px;
-  --r: 11deg;
-  --o: .51;
-}
-
-.layout-b .collage-item:nth-child(10) {
-  --x: 47%;
-  --y: 79%;
-  --w: 150px;
-  --r: 4deg;
-  --o: .43;
-}
-
-
-/* ---------------------------------------------------------
-   COLLAGE LAYOUT C
---------------------------------------------------------- */
-
-.layout-c .collage-item:nth-child(1) {
-  --x: -5%;
-  --y: 42%;
-  --w: 380px;
-  --r: 8deg;
-  --o: .62;
-}
-
-.layout-c .collage-item:nth-child(2) {
-  --x: 9%;
-  --y: 0%;
-  --w: 210px;
-  --r: -10deg;
-  --o: .54;
-}
-
-.layout-c .collage-item:nth-child(3) {
-  --x: 34%;
-  --y: 65%;
-  --w: 180px;
-  --r: 12deg;
-  --o: .55;
-}
-
-.layout-c .collage-item:nth-child(4) {
-  --x: 51%;
-  --y: 4%;
-  --w: 300px;
-  --r: -8deg;
-  --o: .56;
-}
-
-.layout-c .collage-item:nth-child(5) {
-  --x: 82%;
-  --y: 14%;
-  --w: 300px;
-  --r: 7deg;
-  --o: .63;
-}
-
-.layout-c .collage-item:nth-child(6) {
-  --x: 75%;
-  --y: 72%;
-  --w: 150px;
-  --r: -12deg;
-  --o: .53;
-}
-
-.layout-c .collage-item:nth-child(7) {
-  --x: 24%;
-  --y: 31%;
-  --w: 120px;
-  --r: 4deg;
-  --o: .47;
-}
-
-.layout-c .collage-item:nth-child(8) {
-  --x: 60%;
-  --y: 54%;
-  --w: 115px;
-  --r: -6deg;
-  --o: .58;
-}
-
-.layout-c .collage-item:nth-child(9) {
-  --x: 42%;
-  --y: 18%;
-  --w: 105px;
-  --r: 9deg;
-  --o: .46;
-}
-
-.layout-c .collage-item:nth-child(10) {
-  --x: 91%;
-  --y: 58%;
-  --w: 125px;
-  --r: -10deg;
-  --o: .49;
-}
-
-
-/* =========================================================
-   HERO
-========================================================= */
-
-.home-hero {
-
-  position: relative;
-
-  min-height:
-    calc(
-      100vh - 88px
-    );
-
-  display: flex;
-
-  align-items: center;
-
-  padding:
-    70px 0
-    100px;
-
-}
-
-
-.hero-content {
-
-  width:
-    min(
-      920px,
-      100%
-    );
-
-  padding: 42px;
-
-}
-
-
-.hero-meta {
-
-  display: flex;
-
-  flex-wrap: wrap;
-
-  gap:
-    8px 20px;
-
-  margin-bottom: 24px;
-
-  color: var(--red);
-
-  font-family: var(--pixel);
-
-  font-size: 0.61rem;
-
-}
-
-
-.hero-name {
-
-  margin: 0;
-
-  font-family: var(--display);
-
-  font-size:
-    clamp(
-      4.5rem,
-      8vw,
-      8.8rem
-    );
-
-  letter-spacing: -0.078em;
-
-  line-height: 0.82;
-
-}
-
-
-.hero-name span {
-  display: block;
-}
-
-
-.hero-name-red {
-  color: var(--red);
-}
-
-
-.hero-role {
-
-  max-width: 810px;
-
-  margin-top: 34px;
-
-  color: white;
-
-  font-size:
-    clamp(
-      1.15rem,
-      2vw,
-      1.65rem
-    );
-
-  font-weight: 700;
-
-  line-height: 1.42;
-
-}
-
-
-.hero-description {
-
-  max-width: 720px;
-
-  margin:
-    18px 0 0;
-
-  color: #aaa39d;
-
-  line-height: 1.8;
-
-}
-
-
-.hero-actions {
-
-  display: flex;
-
-  flex-wrap: wrap;
-
-  gap: 13px;
-
-  margin-top: 30px;
-
-}
-
-
-.hero-fields {
-
-  display: flex;
-
-  flex-wrap: wrap;
-
-  gap: 8px;
-
-  margin-top: 38px;
-
-}
-
-
-.hero-field {
-
-  padding:
-    6px 9px;
-
-  background:
-    rgba(0,0,0,0.72);
-
-  border:
-    1px solid
-    var(--line);
-
-  color: #928b86;
-
-  font-family: var(--pixel);
-
-  font-size: 0.54rem;
-
-}
-
-
-
-/* =========================================================
-   LANDSCAPE
-========================================================= */
-
-.landscape-band {
-
-  position: relative;
-
-  min-height: 520px;
-
-  margin:
-    0
-    calc(
-      50% - 50vw
-    );
-
-  overflow: hidden;
-
-}
-
-
-.landscape-band
-.static-collage {
-
-  top: 0;
-
-  right: 0;
-
-  bottom: 0;
-
-  left: 0;
-
-}
-
-
-.landscape-main {
-
-  position: absolute;
-
-  right: 0;
-
-  bottom: 0;
-
-  left: 0;
-
-  z-index: 4;
-
-  width: 100%;
-
-  min-width: 1150px;
-
-  margin: auto;
-
-  opacity: .88;
-
-  mix-blend-mode: screen;
-
-  pointer-events: none;
-
-}
-
-
-.landscape-band::before {
-
-  position: absolute;
-
-  inset: 0;
-
-  z-index: 5;
-
-  pointer-events: none;
-
-  background:
-
-    linear-gradient(
-      to bottom,
-
-      rgba(0,0,0,.92),
-      transparent 25%,
-      transparent 73%,
-      rgba(0,0,0,.93)
-    );
-
-  content: "";
-
-}
-
-
-
-/* =========================================================
-   SECTION HEADINGS
-========================================================= */
-
-.section-heading {
-
-  position: relative;
-
-  z-index: 12;
-
-  display: flex;
-
-  align-items: end;
-
-  justify-content: space-between;
-
-  gap: 30px;
-
-  margin-bottom: 38px;
-
-}
-
-
-.section-heading-left {
-
-  display: flex;
-
-  align-items: end;
-
-  gap: 18px;
-
-}
-
-
-.section-number {
-
-  padding-bottom: 8px;
-
-  color: var(--red);
-
-  font-family: var(--pixel);
-
-  font-size: .62rem;
-
-}
-
-
-.section-heading h2 {
-
-  margin: 0;
-
-  font-family: var(--display);
-
-  font-size:
-    clamp(
-      3rem,
-      6vw,
-      6rem
-    );
-
-  letter-spacing: -.07em;
-
-  line-height: .9;
-
-}
-
-
-.section-note {
-
-  color: #77716c;
-
-  font-family: var(--pixel);
-
-  font-size: .54rem;
-
-}
-
-
-
-/* =========================================================
-   SELECTED WORK
-========================================================= */
-
-.selected-work {
-
-  position: relative;
-
-  padding:
-    140px 0;
-
-}
-
-
-.selected-safe-zone {
-
-  position: relative;
-
-  z-index: 10;
-
-  padding:
-    65px 55px
-    55px;
-
-  background:
-
-    linear-gradient(
-      110deg,
-
-      rgba(0,0,0,.97),
-      rgba(0,0,0,.91) 62%,
-      rgba(0,0,0,.78)
-    );
-
-  border:
-    1px solid
-    var(--line);
-
-}
-
-
-.selected-grid {
-
-  display: grid;
-
-  grid-template-columns:
-    minmax(0,1.32fr)
-    minmax(300px,.68fr);
-
-  gap: 22px;
-
-}
-
-
-.selected-primary {
-
-  min-height: 570px;
-
-}
-
-
-.selected-stack {
-
-  display: grid;
-
-  grid-template-rows:
-    repeat(
-      2,
-      minmax(0,1fr)
-    );
-
-  gap: 22px;
-
-}
-
-
-.work-feature {
-
-  position: relative;
-
-  display: block;
-
-  height: 100%;
-
-  min-height: 270px;
-
-  padding: 8px;
-
-  overflow: hidden;
-
-  background: black;
-
-  border:
-    1px solid
-    var(--line);
-
-  color: white;
-
-  text-decoration: none;
-
-  transition:
-    border-color 160ms ease,
-    box-shadow 160ms ease;
-
-}
-
-
-.work-feature:hover {
-
-  border-color: var(--red);
-
-  box-shadow:
-
-    0 0 35px
-    rgba(223,16,29,.24),
-
-    9px 9px 0
-    rgba(100,0,8,.46);
-
-}
-
-
-.project-image {
-
-  width: 100%;
-
-  height: 100%;
-
-  object-fit: cover;
-
-  filter:
-    grayscale(.88)
-    brightness(.59)
-    contrast(1.11);
-
-  transition:
-    filter 190ms ease,
-    transform 240ms ease;
-
-}
-
-
-.work-feature:hover
-.project-image {
-
-  filter: none;
-
-  transform:
-    scale(1.02);
-
-}
-
-
-.work-number {
-
-  position: absolute;
-
-  top: 17px;
-
-  left: 17px;
-
-  z-index: 7;
-
-  padding:
-    5px 8px;
-
-  background: black;
-
-  border:
-    1px solid
-    white;
-
-  color: var(--red);
-
-  font-family: var(--pixel);
-
-  font-size: .56rem;
-
-}
-
-
-.work-info {
-
-  position: absolute;
-
-  right: 18px;
-
-  bottom: 18px;
-
-  left: 18px;
-
-  z-index: 8;
-
-  display: grid;
-
-  grid-template-columns:
-    1fr
-    auto;
-
-  align-items: end;
-
-  gap: 20px;
-
-  padding: 18px;
-
-  background:
-    rgba(0,0,0,.9);
-
-  border-left:
-    3px solid
-    var(--red);
-
-  backdrop-filter:
-    blur(12px);
-
-}
-
-
-.work-title {
-
-  margin: 0;
-
-  font-size:
-    clamp(
-      1.25rem,
-      2.3vw,
-      2.2rem
-    );
-
-  font-weight: 800;
-
-  letter-spacing: -.05em;
-
-  line-height: 1;
-
-}
-
-
-.work-meta {
-
-  margin-top: 8px;
-
-  color: #918a85;
-
-  font-family: var(--pixel);
-
-  font-size: .5rem;
-
-}
-
-
-.work-view {
-
-  color: var(--red);
-
-  font-family: var(--pixel);
-
-  font-size: .58rem;
-
-}
-
-
-
-/* =========================================================
-   COLLAGE BREAK
-========================================================= */
-
-.collage-break {
-
-  position: relative;
-
-  min-height: 470px;
-
-  margin:
-    0
-    calc(
-      50% - 50vw
-    );
-
-  overflow: hidden;
-
-}
-
-
-.collage-break::before,
-.collage-break::after {
-
-  position: absolute;
-
-  right: 0;
-
-  left: 0;
-
-  z-index: 5;
-
-  height: 90px;
-
-  content: "";
-
-  pointer-events: none;
-
-}
-
-
-.collage-break::before {
-
-  top: 0;
-
-  background:
-    linear-gradient(
-      black,
-      transparent
-    );
-
-}
-
-
-.collage-break::after {
-
-  bottom: 0;
-
-  background:
-    linear-gradient(
-      transparent,
-      black
-    );
-
-}
-
-
-
-/* =========================================================
-   BROWSE
-========================================================= */
-
-.browse-section {
-
-  position: relative;
-
-  padding:
-    120px 0
-    140px;
-
-}
-
-
-.browse-safe-zone {
-
-  position: relative;
-
-  z-index: 10;
-
-  padding: 55px;
-
-  background:
-    rgba(0,0,0,.90);
-
-  border:
-    1px solid
-    var(--line);
-
-}
-
-
-.browse-layout {
-
-  display: grid;
-
-  grid-template-columns:
-    minmax(0,.9fr)
-    minmax(390px,1.1fr);
-
-  gap: 55px;
-
-}
-
-
-.browse-list {
-
-  border-top:
-    1px solid
-    var(--line);
-
-}
-
-
-.browse-row {
-
-  display: grid;
-
-  grid-template-columns:
-    40px 1fr 25px;
-
-  gap: 16px;
-
-  align-items: center;
-
-  min-height: 120px;
-
-  padding:
-    18px 0;
-
-  border-bottom:
-    1px solid
-    var(--line);
-
-  text-decoration: none;
-
-  transition:
-    background 150ms ease,
-    padding 150ms ease;
-
-}
-
-
-.browse-row:hover,
-.browse-row.active {
-
-  padding-right: 15px;
-
-  padding-left: 15px;
-
-  background:
-    rgba(95,0,7,.42);
-
-}
-
-
-.browse-number {
-
-  color: var(--red);
-
-  font-family: var(--pixel);
-
-  font-size: .57rem;
-
-}
-
-
-.browse-name {
-
-  margin: 0;
-
-  font-size:
-    clamp(
-      1.4rem,
-      2.5vw,
-      2.5rem
-    );
-
-  font-weight: 800;
-
-  letter-spacing: -.05em;
-
-}
-
-
-.browse-sub {
-
-  margin-top: 7px;
-
-  color: #7e7772;
-
-  font-size: .76rem;
-
-}
-
-
-.browse-arrow {
-
-  color: var(--red);
-
-}
-
-
-.browse-preview {
-
-  position: sticky;
-
-  top: 125px;
-
-  min-height: 520px;
-
-  overflow: hidden;
-
-  background: black;
-
-  border:
-    1px solid
-    var(--line);
-
-}
-
-
-.browse-preview-image {
-
-  position: absolute;
-
-  inset: 0;
-
-  width: 100%;
-
-  height: 100%;
-
-  object-fit: cover;
-
-  filter:
-    grayscale(1)
-    brightness(.52);
-
-  transition:
-    filter 200ms ease,
-    transform 220ms ease,
-    opacity 200ms ease;
-
-}
-
-
-.browse-preview:hover
-.browse-preview-image {
-
-  filter: none;
-
-  transform:
-    scale(1.02);
-
-}
-
-
-.browse-preview.empty {
-
-  background:
-
-    repeating-linear-gradient(
-      45deg,
-
-      rgba(223,16,29,.05) 0,
-      rgba(223,16,29,.05) 8px,
-
-      transparent 8px,
-      transparent 18px
-    ),
-
-    black;
-
-}
-
-
-.browse-preview.empty
-.browse-preview-image {
-
-  opacity: 0;
-
-}
-
-
-.browse-preview-info {
-
-  position: absolute;
-
-  right: 18px;
-
-  bottom: 18px;
-
-  left: 18px;
-
-  z-index: 4;
-
-  padding: 20px;
-
-  background:
-    rgba(0,0,0,.9);
-
-  border-left:
-    3px solid
-    var(--red);
-
-}
-
-
-.browse-preview-info span {
-
-  color: var(--red);
-
-  font-family: var(--pixel);
-
-  font-size: .53rem;
-
-}
-
-
-.browse-preview-info h3 {
-
-  margin:
-    7px 0;
-
-  font-size:
-    clamp(
-      1.5rem,
-      2.3vw,
-      2.3rem
-    );
-
-  letter-spacing: -.045em;
-
-}
-
-
-.browse-preview-info p {
-
-  margin: 0;
-
-  color: #938c86;
-
-  font-size: .78rem;
-
-}
-
-
-
-/* =========================================================
-   OTHER WORK
-========================================================= */
-
-.other-section {
-
-  position: relative;
-
-  padding:
-    120px 0;
-
-}
-
-
-.other-safe-zone {
-
-  position: relative;
-
-  z-index: 10;
-
-  padding: 48px;
-
-  background:
-    rgba(0,0,0,.9);
-
-  border:
-    1px solid
-    var(--line);
-
-}
-
-
-.other-intro {
-
-  display: grid;
-
-  grid-template-columns:
-    .7fr
-    1.3fr;
-
-  gap: 45px;
-
-  margin-bottom: 34px;
-
-}
-
-
-.other-intro h2 {
-
-  margin: 0;
-
-  font-family: var(--display);
-
-  font-size:
-    clamp(
-      2.8rem,
-      5vw,
-      5rem
-    );
-
-  letter-spacing: -.06em;
-
-}
-
-
-.other-intro p {
-
-  margin: 0;
-
-  color: #928b85;
-
-}
-
-
-.other-grid {
-
-  display: grid;
-
-  grid-template-columns:
-    repeat(
-      3,
-      1fr
-    );
-
-  gap: 15px;
-
-}
-
-
-.other-item {
-
-  position: relative;
-
-  display: block;
-
-  min-height: 260px;
-
-  overflow: hidden;
-
-  border:
-    1px solid
-    var(--line);
-
-  text-decoration: none;
-
-}
-
-
-.other-item img {
-
-  width: 100%;
-
-  height: 100%;
-
-  object-fit: cover;
-
-  filter:
-    grayscale(1)
-    brightness(.5);
-
-  transition:
-    filter 180ms ease,
-    transform 220ms ease;
-
-}
-
-
-.other-item:hover img {
-
-  filter: none;
-
-  transform:
-    scale(1.035);
-
-}
-
-
-.other-label {
-
-  position: absolute;
-
-  right: 10px;
-
-  bottom: 10px;
-
-  left: 10px;
-
-  padding: 10px;
-
-  background:
-    rgba(0,0,0,.89);
-
-  border-left:
-    2px solid
-    var(--red);
-
-  font-family: var(--pixel);
-
-  font-size: .55rem;
-
-}
-
-
-
-/* =========================================================
-   CONTACT
-========================================================= */
-
-.home-contact {
-
-  position: relative;
-
-  padding:
-    120px 0
-    150px;
-
-}
-
-
-.contact-safe-zone {
-
-  position: relative;
-
-  z-index: 10;
-
-  display: grid;
-
-  grid-template-columns:
-    1fr auto;
-
-  align-items: center;
-
-  gap: 45px;
-
-  padding: 48px;
-
-  background:
-    rgba(0,0,0,.91);
-
-  border:
-    1px solid
-    var(--red);
-
-}
-
-
-.contact-label {
-
-  color: var(--red);
-
-  font-family: var(--pixel);
-
-  font-size: .56rem;
-
-}
-
-
-.contact-safe-zone h2 {
-
-  max-width: 900px;
-
-  margin:
-    8px 0 0;
-
-  font-family: var(--display);
-
-  font-size:
-    clamp(
-      2.8rem,
-      5vw,
-      5rem
-    );
-
-  letter-spacing: -.06em;
-
-  line-height: .95;
-
-}
-
-
-
-/* =========================================================
-   RESPONSIVE
-========================================================= */
-
-@media (max-width: 1050px) {
-
-  .selected-grid {
-
-    grid-template-columns: 1fr;
-
-  }
-
-
-  .selected-primary {
-
-    min-height: 460px;
-
-  }
-
-
-  .selected-stack {
-
-    grid-template-columns:
-      1fr 1fr;
-
-    grid-template-rows: auto;
-
-  }
-
-
-  .selected-stack
-  .work-feature {
-
-    min-height: 330px;
-
-  }
-
-
-  .browse-layout {
-
-    grid-template-columns: 1fr;
-
-  }
-
-
-  .browse-preview {
-
-    position: relative;
-
-    top: auto;
-
-    min-height: 420px;
-
-  }
-
-}
-
-
-@media (max-width: 720px) {
-
-  .home-hero {
-
-    min-height: auto;
-
-    padding:
-      45px 0
-      90px;
-
-  }
-
-
-  .hero-content {
-
-    padding: 26px;
-
-  }
-
-
-  .hero-name {
-
-    font-size:
-      clamp(
-        4rem,
-        19vw,
-        6rem
-      );
-
-  }
-
-
-  .landscape-band {
-
-    min-height: 300px;
-
-  }
-
-
-  .landscape-main {
-
-    left: 50%;
-
-    width: auto;
-
-    height: 100%;
-
-    max-width: none;
-
-    transform:
-      translateX(-50%);
-
-  }
-
-
-  .section-heading {
-
-    align-items: start;
-
-    flex-direction: column;
-
-  }
-
-
-  .selected-safe-zone,
-  .browse-safe-zone,
-  .other-safe-zone {
-
-    padding: 24px;
-
-  }
-
-
-  .selected-primary {
-
-    min-height: 340px;
-
-  }
-
-
-  .selected-stack {
-
-    grid-template-columns: 1fr;
-
-  }
-
-
-  .collage-break {
-
-    min-height: 300px;
-
-  }
-
-
-  .browse-sub {
-
-    display: none;
-
-  }
-
-
-  .other-intro {
-
-    grid-template-columns: 1fr;
-
-    gap: 18px;
-
-  }
-
-
-  .other-grid {
-
-    grid-template-columns: 1fr;
-
-  }
-
-
-  .contact-safe-zone {
-
-    grid-template-columns: 1fr;
-
-    padding: 26px;
-
-  }
-
-}
-
-</style>
-
-
-<div class="home">
+<div class="handmade-home" id="handmade-home">
+
+  <!-- =====================================================
+       FIXED HANDMADE WORLD
+  ====================================================== -->
+
+  <div class="handmade-world" aria-hidden="true">
+    <div class="handmade-world__image" data-parallax="0.18"></div>
+    <div class="handmade-world__wash"></div>
+    <div class="handmade-world__grain"></div>
+
+    <img
+      class="ambient ambient--dragonfly"
+      src="{{ '/assets/art/creature-resin-dragonfly.png' | relative_url }}"
+      alt=""
+      data-depth="0.55"
+    >
+
+    <img
+      class="ambient ambient--moth"
+      src="{{ '/assets/art/creature-field-moth.png' | relative_url }}"
+      alt=""
+      data-depth="0.35"
+    >
+  </div>
 
 
   <!-- =====================================================
        HERO
   ====================================================== -->
 
-  <section class="home-hero collage-host">
+  <section class="world-hero" aria-labelledby="home-title">
+
+    <div class="world-hero__inner">
+
+      <div class="hero-copy reveal">
+
+        <div class="hero-kicker">
+          GEOGRAPHY · GIS · ENVIRONMENTAL RESOURCES
+        </div>
+
+        <h1 class="hero-title" id="home-title">
+          <span>BRYAN</span>
+          <span>RAMOS-MORALES</span>
+        </h1>
+
+        <p class="hero-lead">
+          Geography and Environmental Resources student building work across GIS,
+          environmental analysis, cultural resources, cartography, and spatial research.
+        </p>
+
+        <div class="hero-actions">
+
+          <a
+            class="world-button world-button--primary"
+            href="#selected-work"
+          >
+            Explore selected work
+          </a>
+
+          <a
+            class="world-button"
+            href="{{ '/resume.html' | relative_url }}"
+          >
+            Résumé ↗
+          </a>
+
+        </div>
+
+        <div class="hero-tags" aria-label="Focus areas">
+          <span>GIS</span>
+          <span>Environmental Geography</span>
+          <span>Cultural Resources</span>
+          <span>Cartography</span>
+        </div>
+
+      </div>
 
 
-    <div
-      class="collage-zone static-collage layout-a"
-      aria-hidden="true"
-    >
-
-      <img class="collage-item" src="{{ '/assets/art/topography-03.png' | relative_url }}" alt="">
-      <img class="collage-item" src="{{ '/assets/art/compass-star-01.png' | relative_url }}" alt="">
-      <img class="collage-item" src="{{ '/assets/art/orbit-01.png' | relative_url }}" alt="">
-      <img class="collage-item" src="{{ '/assets/art/root-network-01.png' | relative_url }}" alt="">
-      <img class="collage-item" src="{{ '/assets/art/fern-01.png' | relative_url }}" alt="">
-      <img class="collage-item" src="{{ '/assets/art/small-stars-01.png' | relative_url }}" alt="">
-      <img class="collage-item" src="{{ '/assets/art/pixel-cluster-01.png' | relative_url }}" alt="">
-      <img class="collage-item" src="{{ '/assets/art/branching-tree-01.png' | relative_url }}" alt="">
-      <img class="collage-item" src="{{ '/assets/art/circle-x-01.png' | relative_url }}" alt="">
-      <img class="collage-item" src="{{ '/assets/art/diamond-star-01.png' | relative_url }}" alt="">
+      <div class="hero-note reveal" aria-hidden="true">
+        <span class="hero-note__line"></span>
+        <span>FIELD / MAP / SYSTEM</span>
+      </div>
 
     </div>
-
-
-
-    <div class="hero-content reading-panel reveal">
-
-
-      <div class="hero-meta">
-
-        <span>GEOGRAPHY</span>
-        <span>GIS</span>
-        <span>ENVIRONMENTAL RESOURCES</span>
-        <span>CULTURAL RESOURCES</span>
-
-      </div>
-
-
-      <h1 class="hero-name">
-
-        <span>
-          BRYAN
-        </span>
-
-        <span class="hero-name-red">
-          RAMOS-MORALES
-        </span>
-
-      </h1>
-
-
-      <div class="hero-role">
-
-        Geography &amp; Environmental Resources student
-        working across GIS, environmental analysis,
-        cultural resources, cartography, and spatial research.
-
-      </div>
-
-
-      <p class="hero-description">
-
-        This portfolio includes university work,
-        independent GIS projects, cultural-resource
-        communication, environmental research,
-        and an expanding collection of field-based
-        and technical work.
-
-      </p>
-
-
-      <div class="hero-actions">
-
-        <a
-          class="button"
-          href="#selected-work"
-        >
-          VIEW SELECTED WORK ↓
-        </a>
-
-        <a
-          class="button secondary"
-          href="{{ '/resume.html' | relative_url }}"
-        >
-          RÉSUMÉ ↗
-        </a>
-
-      </div>
-
-
-      <div class="hero-fields">
-
-        <span class="hero-field">GIS</span>
-        <span class="hero-field">CARTOGRAPHY</span>
-        <span class="hero-field">WATER</span>
-        <span class="hero-field">PHYSICAL GEOGRAPHY</span>
-        <span class="hero-field">CULTURAL RESOURCES</span>
-        <span class="hero-field">SPATIAL ANALYSIS</span>
-
-      </div>
-
-
-    </div>
-
 
   </section>
-
-
-
-  <!-- =====================================================
-       LANDSCAPE COLLAGE
-  ====================================================== -->
-
-  <section class="landscape-band collage-host">
-
-
-    <div
-      class="collage-zone static-collage layout-b"
-      aria-hidden="true"
-    >
-
-      <img class="collage-item" src="{{ '/assets/art/mountain-range-01.png' | relative_url }}" alt="">
-      <img class="collage-item" src="{{ '/assets/art/volcano-01.png' | relative_url }}" alt="">
-      <img class="collage-item" src="{{ '/assets/art/strata-01.png' | relative_url }}" alt="">
-      <img class="collage-item" src="{{ '/assets/art/cliff-01.png' | relative_url }}" alt="">
-      <img class="collage-item" src="{{ '/assets/art/rock-01.png' | relative_url }}" alt="">
-      <img class="collage-item" src="{{ '/assets/art/cracked-earth-01.png' | relative_url }}" alt="">
-      <img class="collage-item" src="{{ '/assets/art/stump-01.png' | relative_url }}" alt="">
-      <img class="collage-item" src="{{ '/assets/art/drainage-tree-01.png' | relative_url }}" alt="">
-      <img class="collage-item" src="{{ '/assets/art/river-network-01.png' | relative_url }}" alt="">
-      <img class="collage-item" src="{{ '/assets/art/river-network-02.png' | relative_url }}" alt="">
-
-    </div>
-
-
-    <img
-      class="landscape-main"
-      src="{{ '/assets/art/section-transition-land-water.png' | relative_url }}"
-      alt=""
-      aria-hidden="true"
-    >
-
-
-  </section>
-
 
 
   <!-- =====================================================
@@ -1827,813 +98,485 @@ description: Geography, GIS, environmental research, cultural resources, and spa
   ====================================================== -->
 
   <section
-    class="selected-work collage-host"
+    class="selected-world"
     id="selected-work"
+    aria-labelledby="selected-title"
   >
 
-
-    <div
-      class="collage-zone static-collage layout-c"
-      aria-hidden="true"
-    >
-
-      <img class="collage-item" src="{{ '/assets/art/corner-brackets-01.png' | relative_url }}" alt="">
-      <img class="collage-item" src="{{ '/assets/art/corner-brackets-02.png' | relative_url }}" alt="">
-      <img class="collage-item" src="{{ '/assets/art/rough-frame-01.png' | relative_url }}" alt="">
-      <img class="collage-item" src="{{ '/assets/art/rough-frame-02.png' | relative_url }}" alt="">
-      <img class="collage-item" src="{{ '/assets/art/target-01.png' | relative_url }}" alt="">
-      <img class="collage-item" src="{{ '/assets/art/target-x-01.png' | relative_url }}" alt="">
-      <img class="collage-item" src="{{ '/assets/art/skew-frame-01.png' | relative_url }}" alt="">
-      <img class="collage-item" src="{{ '/assets/art/stripe-mark-01.png' | relative_url }}" alt="">
-      <img class="collage-item" src="{{ '/assets/art/x-mark-01.png' | relative_url }}" alt="">
-      <img class="collage-item" src="{{ '/assets/art/crosshair-01.png' | relative_url }}" alt="">
-
-    </div>
-
-
-
-    <div class="selected-safe-zone">
-
-
-      <header class="section-heading reveal">
-
-
-        <div class="section-heading-left">
-
-          <span class="section-number">
-            01 /
-          </span>
-
-          <h2>
-            SELECTED WORK
-          </h2>
-
-        </div>
-
-
-        <span class="section-note">
-          CURRENT FEATURED PROJECTS
-        </span>
-
-
-      </header>
-
-
-
-      <div class="selected-grid">
-
-
-        <div
-          class="selected-primary reveal"
-          data-tilt
-        >
-
-          <a
-            class="work-feature"
-            data-discover
-            href="{{ '/projects/ghost-rivers-governed-land/' | relative_url }}"
-          >
-
-            <img
-              class="project-image"
-              src="{{ '/ghost-rivers-governed-land-poster-2026.png' | relative_url }}"
-              alt="Ghost Rivers and Governed Land"
-            >
-
-
-            <span class="work-number">
-              01
-            </span>
-
-
-            <div class="work-info">
-
-
-              <div>
-
-                <h3 class="work-title">
-
-                  Ghost Rivers &amp;
-                  Governed Land
-
-                </h3>
-
-
-                <div class="work-meta">
-
-                  ENVIRONMENTAL GEOGRAPHY /
-                  WATER / GIS
-
-                </div>
-
-              </div>
-
-
-              <span class="work-view">
-                VIEW ↗
-              </span>
-
-
-            </div>
-
-          </a>
-
-        </div>
-
-
-
-        <div class="selected-stack">
-
-
-          <div
-            class="reveal"
-            data-tilt
-          >
-
-            <a
-              class="work-feature"
-              data-discover
-              href="{{ '/projects/iceland-volcanic-glacial-systems/' | relative_url }}"
-            >
-
-              <img
-                class="project-image"
-                src="{{ '/iceland-volcanic-glacial-systems-enhanced.png' | relative_url }}"
-                alt="Iceland volcanic and glacial systems"
-              >
-
-
-              <span class="work-number">
-                02
-              </span>
-
-
-              <div class="work-info">
-
-
-                <div>
-
-                  <h3 class="work-title">
-                    Iceland Systems
-                  </h3>
-
-
-                  <div class="work-meta">
-
-                    VOLCANISM /
-                    GLACIERS /
-                    GIS
-
-                  </div>
-
-                </div>
-
-
-                <span class="work-view">
-                  VIEW ↗
-                </span>
-
-
-              </div>
-
-            </a>
-
-          </div>
-
-
-
-          <div
-            class="reveal"
-            data-tilt
-          >
-
-            <a
-              class="work-feature"
-              data-discover
-              href="{{ '/projects/smudging-space-plaque/' | relative_url }}"
-            >
-
-              <img
-                class="project-image"
-                src="{{ '/smudging-space-plaque.png' | relative_url }}"
-                alt="Smudging Space commemorative plaque"
-              >
-
-
-              <span class="work-number">
-                03
-              </span>
-
-
-              <div class="work-info">
-
-
-                <div>
-
-                  <h3 class="work-title">
-                    Smudging Space
-                  </h3>
-
-
-                  <div class="work-meta">
-
-                    CULTURAL RESOURCES /
-                    DESIGN
-
-                  </div>
-
-                </div>
-
-
-                <span class="work-view">
-                  VIEW ↗
-                </span>
-
-
-              </div>
-
-            </a>
-
-          </div>
-
-
-        </div>
-
-
-      </div>
-
-
-    </div>
-
-
-  </section>
-
-
-
-  <!-- =====================================================
-       ROOT / PLANT COLLAGE
-  ====================================================== -->
-
-  <section class="collage-break collage-host">
-
-
-    <div
-      class="collage-zone static-collage layout-a"
-      aria-hidden="true"
-    >
-
-      <img class="collage-item" src="{{ '/assets/art/roots-large-01.png' | relative_url }}" alt="">
-      <img class="collage-item" src="{{ '/assets/art/roots-large-02.png' | relative_url }}" alt="">
-      <img class="collage-item" src="{{ '/assets/art/fern-large-01.png' | relative_url }}" alt="">
-      <img class="collage-item" src="{{ '/assets/art/terrain-large-01.png' | relative_url }}" alt="">
-      <img class="collage-item" src="{{ '/assets/art/pine-branch-01.png' | relative_url }}" alt="">
-      <img class="collage-item" src="{{ '/assets/art/hanging-plant-01.png' | relative_url }}" alt="">
-      <img class="collage-item" src="{{ '/assets/art/leaf-vine-01.png' | relative_url }}" alt="">
-      <img class="collage-item" src="{{ '/assets/art/thorn-vine-01.png' | relative_url }}" alt="">
-      <img class="collage-item" src="{{ '/assets/art/cattails-01.png' | relative_url }}" alt="">
-      <img class="collage-item" src="{{ '/assets/art/reeds-01.png' | relative_url }}" alt="">
-
-    </div>
-
-
-  </section>
-
-
-
-  <!-- =====================================================
-       BROWSE
-  ====================================================== -->
-
-  <section class="browse-section collage-host">
-
-
-    <div
-      class="collage-zone static-collage layout-b"
-      aria-hidden="true"
-    >
-
-      <img class="collage-item" src="{{ '/assets/art/moon-pair-01.png' | relative_url }}" alt="">
-      <img class="collage-item" src="{{ '/assets/art/moon-phases-01.png' | relative_url }}" alt="">
-      <img class="collage-item" src="{{ '/assets/art/sunburst-01.png' | relative_url }}" alt="">
-      <img class="collage-item" src="{{ '/assets/art/starburst-01.png' | relative_url }}" alt="">
-      <img class="collage-item" src="{{ '/assets/art/celestial-cross-01.png' | relative_url }}" alt="">
-      <img class="collage-item" src="{{ '/assets/art/small-star-01.png' | relative_url }}" alt="">
-      <img class="collage-item" src="{{ '/assets/art/contour-symbol-01.png' | relative_url }}" alt="">
-      <img class="collage-item" src="{{ '/assets/art/grid-cluster-01.png' | relative_url }}" alt="">
-      <img class="collage-item" src="{{ '/assets/art/location-pin-01.png' | relative_url }}" alt="">
-      <img class="collage-item" src="{{ '/assets/art/survey-tripod-01.png' | relative_url }}" alt="">
-
-    </div>
-
-
-
-    <div class="browse-safe-zone">
-
-
-      <header class="section-heading reveal">
-
-
-        <div class="section-heading-left">
-
-          <span class="section-number">
-            02 /
-          </span>
-
-
-          <h2>
-            BROWSE BY AREA
-          </h2>
-
-        </div>
-
-
-        <span class="section-note">
-          HOVER TO PREVIEW
-        </span>
-
-
-      </header>
-
-
-
-      <div class="browse-layout">
-
-
-        <div class="browse-list">
-
-
-          <a
-            class="browse-row reveal"
-            href="{{ '/environmental-geography.html' | relative_url }}"
-            data-preview-title="Environmental Geography"
-            data-preview-text="Water systems, landscape change, environmental interpretation, hazards, and physical geography."
-            data-preview-image="/ghost-rivers-governed-land-poster-2026.png"
-          >
-
-            <span class="browse-number">
-              01
-            </span>
-
-
-            <div>
-
-              <h3 class="browse-name">
-                Environmental Geography
-              </h3>
-
-
-              <div class="browse-sub">
-
-                Water, landscapes,
-                hazards, physical systems.
-
-              </div>
-
-            </div>
-
-
-            <span class="browse-arrow">
-              ↗
-            </span>
-
-          </a>
-
-
-
-          <a
-            class="browse-row reveal"
-            href="{{ '/geography-spatial-analysis.html' | relative_url }}"
-            data-preview-title="Geography & Spatial Analysis"
-            data-preview-text="Cartography, distribution, spatial relationships, mapping, and geographic comparison."
-            data-preview-image="/california-casino-distribution-map.png"
-          >
-
-            <span class="browse-number">
-              02
-            </span>
-
-
-            <div>
-
-              <h3 class="browse-name">
-
-                Geography &amp;
-                Spatial Analysis
-
-              </h3>
-
-
-              <div class="browse-sub">
-
-                Mapping, distribution,
-                patterns, spatial relationships.
-
-              </div>
-
-            </div>
-
-
-            <span class="browse-arrow">
-              ↗
-            </span>
-
-          </a>
-
-
-
-          <a
-            class="browse-row reveal"
-            href="{{ '/cultural-resources.html' | relative_url }}"
-            data-preview-title="Cultural Resources"
-            data-preview-text="NAGPRA and CalNAGPRA communication, historical geography, public resources, and interpretation."
-            data-preview-image="/smudging-space-plaque.png"
-          >
-
-            <span class="browse-number">
-              03
-            </span>
-
-
-            <div>
-
-              <h3 class="browse-name">
-                Cultural Resources
-              </h3>
-
-
-              <div class="browse-sub">
-
-                NAGPRA, historical geography,
-                communication, interpretation.
-
-              </div>
-
-            </div>
-
-
-            <span class="browse-arrow">
-              ↗
-            </span>
-
-          </a>
-
-
-
-          <a
-            class="browse-row reveal"
-            href="{{ '/data-programming.html' | relative_url }}"
-            data-preview-title="Data & Programming"
-            data-preview-text="Python, ArcPy, automation, data workflows, and technical projects currently in development."
-            data-preview-image="none"
-          >
-
-            <span class="browse-number">
-              04
-            </span>
-
-
-            <div>
-
-              <h3 class="browse-name">
-                Data &amp; Programming
-              </h3>
-
-
-              <div class="browse-sub">
-
-                Technical work
-                currently in development.
-
-              </div>
-
-            </div>
-
-
-            <span class="browse-arrow">
-              ↗
-            </span>
-
-          </a>
-
-
-        </div>
-
-
-
-        <div
-          class="browse-preview"
-          id="browse-preview"
-        >
-
-
-          <img
-            class="browse-preview-image"
-            id="browse-preview-image"
-            src="/ghost-rivers-governed-land-poster-2026.png"
-            alt=""
-          >
-
-
-          <div class="browse-preview-info">
-
-
-            <span>
-              PORTFOLIO AREA /
-            </span>
-
-
-            <h3 id="browse-preview-title">
-
-              Environmental Geography
-
-            </h3>
-
-
-            <p id="browse-preview-text">
-
-              Water systems, landscape change,
-              environmental interpretation,
-              hazards, and physical geography.
-
-            </p>
-
-
-          </div>
-
-
-        </div>
-
-
-      </div>
-
-
-    </div>
-
-
-  </section>
-
-
-
-  <!-- =====================================================
-       LARGE OVERLAY COLLAGE
-  ====================================================== -->
-
-  <section class="collage-break collage-host">
-
-
-    <div
-      class="collage-zone static-collage layout-c"
-      aria-hidden="true"
-    >
-
-      <img class="collage-item" src="{{ '/assets/art/overlay-topography-01.png' | relative_url }}" alt="">
-      <img class="collage-item" src="{{ '/assets/art/overlay-topography-02.png' | relative_url }}" alt="">
-      <img class="collage-item" src="{{ '/assets/art/overlay-topography-03.png' | relative_url }}" alt="">
-      <img class="collage-item" src="{{ '/assets/art/overlay-topography-04.png' | relative_url }}" alt="">
-      <img class="collage-item" src="{{ '/assets/art/overlay-topography-05.png' | relative_url }}" alt="">
-      <img class="collage-item" src="{{ '/assets/art/overlay-terrain-left.png' | relative_url }}" alt="">
-      <img class="collage-item" src="{{ '/assets/art/overlay-terrain-center.png' | relative_url }}" alt="">
-      <img class="collage-item" src="{{ '/assets/art/overlay-terrain-right.png' | relative_url }}" alt="">
-      <img class="collage-item" src="{{ '/assets/art/overlay-celestial-left.png' | relative_url }}" alt="">
-      <img class="collage-item" src="{{ '/assets/art/overlay-celestial-right.png' | relative_url }}" alt="">
-
-    </div>
-
-
-  </section>
-
-
-
-  <!-- =====================================================
-       OTHER WORK
-  ====================================================== -->
-
-  <section class="other-section collage-host">
-
-
-    <div
-      class="collage-zone static-collage layout-a"
-      aria-hidden="true"
-    >
-
-      <img class="collage-item" src="{{ '/assets/art/moth-02.png' | relative_url }}" alt="">
-      <img class="collage-item" src="{{ '/assets/art/beetle-01.png' | relative_url }}" alt="">
-      <img class="collage-item" src="{{ '/assets/art/bird-01.png' | relative_url }}" alt="">
-      <img class="collage-item" src="{{ '/assets/art/firefly-01.png' | relative_url }}" alt="">
-      <img class="collage-item" src="{{ '/assets/art/wildflower-01.png' | relative_url }}" alt="">
-      <img class="collage-item" src="{{ '/assets/art/field-arrow-01.png' | relative_url }}" alt="">
-      <img class="collage-item" src="{{ '/assets/art/arrow-02.png' | relative_url }}" alt="">
-      <img class="collage-item" src="{{ '/assets/art/triangle-01.png' | relative_url }}" alt="">
-      <img class="collage-item" src="{{ '/assets/art/survey-hash-01.png' | relative_url }}" alt="">
-      <img class="collage-item" src="{{ '/assets/art/slash-marks-01.png' | relative_url }}" alt="">
-
-    </div>
-
-
-
-    <div class="other-safe-zone reveal">
-
-
-      <div class="other-intro">
-
-
-        <h2>
-          OTHER WORK
-        </h2>
-
-
-        <p>
-
-          Additional projects in cartography,
-          cultural-resource communication,
-          historical geography, and spatial analysis.
-
-        </p>
-
-
-      </div>
-
-
-
-      <div class="other-grid">
-
-
-        <a
-          class="other-item"
-          data-discover
-          href="{{ '/projects/california-casino-distribution-map/' | relative_url }}"
-        >
-
-          <img
-            src="{{ '/california-casino-distribution-map.png' | relative_url }}"
-            alt="California casino distribution map"
-          >
-
-
-          <div class="other-label">
-
-            CALIFORNIA CASINO DISTRIBUTION ↗
-
-          </div>
-
-        </a>
-
-
-
-        <a
-          class="other-item"
-          data-discover
-          href="{{ '/projects/nagpra-educational-media/' | relative_url }}"
-        >
-
-          <img
-            src="{{ '/nagpra-brochure-outside.png' | relative_url }}"
-            alt="NAGPRA educational media"
-          >
-
-
-          <div class="other-label">
-
-            NAGPRA EDUCATIONAL MEDIA ↗
-
-          </div>
-
-        </a>
-
-
-
-        <a
-          class="other-item"
-          data-discover
-          href="{{ '/projects/crows-landing-mew-ko/' | relative_url }}"
-        >
-
-          <img
-            src="{{ '/crows-landing-map.jpg' | relative_url }}"
-            alt="Crows Landing and Mew-ko Geography"
-          >
-
-
-          <div class="other-label">
-
-            CROWS LANDING / MEW-KO ↗
-
-          </div>
-
-        </a>
-
-
-      </div>
-
-
-    </div>
-
-
-  </section>
-
-
-
-  <!-- =====================================================
-       BOTANICAL / MARK COLLAGE
-  ====================================================== -->
-
-  <section class="collage-break collage-host">
-
-
-    <div
-      class="collage-zone static-collage layout-b"
-      aria-hidden="true"
-    >
-
-      <img class="collage-item" src="{{ '/assets/art/overlay-botanical-left.png' | relative_url }}" alt="">
-      <img class="collage-item" src="{{ '/assets/art/overlay-botanical-center.png' | relative_url }}" alt="">
-      <img class="collage-item" src="{{ '/assets/art/overlay-botanical-right.png' | relative_url }}" alt="">
-      <img class="collage-item" src="{{ '/assets/art/overlay-botanical-far-right.png' | relative_url }}" alt="">
-      <img class="collage-item" src="{{ '/assets/art/overlay-bottom-creatures.png' | relative_url }}" alt="">
-      <img class="collage-item" src="{{ '/assets/art/overlay-marks-left.png' | relative_url }}" alt="">
-      <img class="collage-item" src="{{ '/assets/art/overlay-marks-right.png' | relative_url }}" alt="">
-      <img class="collage-item" src="{{ '/assets/art/star-pixel-cluster-01.png' | relative_url }}" alt="">
-      <img class="collage-item" src="{{ '/assets/art/halftone-dots-01.png' | relative_url }}" alt="">
-      <img class="collage-item" src="{{ '/assets/art/pixel-steps-01.png' | relative_url }}" alt="">
-
-    </div>
-
-
-  </section>
-
-
-
-  <!-- =====================================================
-       FINAL MAP / MARK COLLAGE
-  ====================================================== -->
-
-  <section class="collage-break collage-host">
-
-
-    <div
-      class="collage-zone static-collage layout-c"
-      aria-hidden="true"
-    >
-
-      <img class="collage-item" src="{{ '/assets/art/topography-01.png' | relative_url }}" alt="">
-      <img class="collage-item" src="{{ '/assets/art/topography-02.png' | relative_url }}" alt="">
-      <img class="collage-item" src="{{ '/assets/art/topography-04.png' | relative_url }}" alt="">
-      <img class="collage-item" src="{{ '/assets/art/topography-05.png' | relative_url }}" alt="">
-      <img class="collage-item" src="{{ '/assets/art/blur-lines-01.png' | relative_url }}" alt="">
-      <img class="collage-item" src="{{ '/assets/art/cross-marks-01.png' | relative_url }}" alt="">
-      <img class="collage-item" src="{{ '/assets/art/scribble-lines-01.png' | relative_url }}" alt="">
-      <img class="collage-item" src="{{ '/assets/art/scribble-oval-01.png' | relative_url }}" alt="">
-      <img class="collage-item" src="{{ '/assets/art/waveform-01.png' | relative_url }}" alt="">
-      <img class="collage-item" src="{{ '/assets/art/terrain-large-01.png' | relative_url }}" alt="">
-
-    </div>
-
-
-  </section>
-
-
-
-  <!-- =====================================================
-       CONTACT
-  ====================================================== -->
-
-  <section class="home-contact collage-host">
-
-
-    <div class="contact-safe-zone reveal">
-
+    <div class="world-section-head reveal">
 
       <div>
+        <span class="world-section-index">01</span>
+        <h2 id="selected-title">Selected work</h2>
+      </div>
 
-        <div class="contact-label">
-          CONTACT /
+      <p>
+        Three projects that best show how I work across environmental systems,
+        GIS, and cultural-resource communication.
+      </p>
+
+    </div>
+
+
+    <!-- ===================================================
+         GHOST RIVERS — MAIN INTERACTIVE REVEAL
+    ==================================================== -->
+
+    <article
+      class="peel-project reveal"
+      data-reveal-card
+    >
+
+      <a
+        class="peel-project__link"
+        href="{{ '/projects/ghost-rivers-governed-land/' | relative_url }}"
+        aria-label="View Ghost Rivers and Governed Land case study"
+      >
+
+        <div class="peel-project__poster-wrap">
+
+          <img
+            class="peel-project__poster"
+            src="{{ '/ghost-rivers-governed-land-poster-2026.png' | relative_url }}"
+            alt="Ghost Rivers and Governed Land GIS poster"
+          >
+
         </div>
 
 
-        <h2>
+        <!-- BASE TERRAIN -->
 
-          QUESTIONS, PROJECTS,
-          OR OPPORTUNITIES?
+        <img
+          class="peel-layer peel-layer--base"
+          src="{{ '/assets/art/reveal-base.png' | relative_url }}"
+          alt=""
+          aria-hidden="true"
+        >
 
-        </h2>
 
-      </div>
+        <!-- RESIN RIVER -->
 
+        <img
+          class="peel-layer peel-layer--river"
+          src="{{ '/assets/art/reveal-river.png' | relative_url }}"
+          alt=""
+          aria-hidden="true"
+        >
+
+
+        <!-- REACTIVE DETAILS -->
+
+        <img
+          class="peel-layer peel-layer--details"
+          src="{{ '/assets/art/reveal-details.png' | relative_url }}"
+          alt=""
+          aria-hidden="true"
+        >
+
+
+        <!-- PEELING FLAP -->
+
+        <img
+          class="peel-layer peel-layer--flap"
+          src="{{ '/assets/art/reveal-flap.png' | relative_url }}"
+          alt=""
+          aria-hidden="true"
+          data-reveal-flap
+        >
+
+
+        <div class="peel-project__copy">
+
+          <span class="project-number">
+            01 / ENVIRONMENTAL GEOGRAPHY
+          </span>
+
+          <h3>
+            Ghost Rivers &amp; Governed Land
+          </h3>
+
+          <p>
+            Historic landscape, flood risk, water districts, and the geography
+            still shaping Stanislaus County.
+          </p>
+
+          <span class="project-open">
+            Open case study ↗
+          </span>
+
+        </div>
+
+      </a>
+
+    </article>
+
+
+    <!-- ===================================================
+         SECONDARY PROJECTS
+    ==================================================== -->
+
+    <div class="secondary-projects">
+
+
+      <!-- ICELAND -->
 
       <a
-        class="button"
-        href="{{ '/contact.html' | relative_url }}"
+        class="material-project reveal"
+        href="{{ '/projects/iceland-volcanic-glacial-systems/' | relative_url }}"
+        data-material-card
       >
 
-        GET IN TOUCH ↗
+        <div class="material-project__image-shell">
+
+          <img
+            class="material-project__image"
+            src="{{ '/iceland-volcanic-glacial-systems-enhanced.png' | relative_url }}"
+            alt="Iceland volcanic and glacial systems GIS poster"
+          >
+
+        </div>
+
+        <img
+          class="material-project__frame"
+          src="{{ '/assets/art/frame-root-river-ecology.png' | relative_url }}"
+          alt=""
+          aria-hidden="true"
+        >
+
+        <div class="material-project__copy">
+
+          <span>
+            02 / PHYSICAL GEOGRAPHY + GIS
+          </span>
+
+          <h3>
+            Iceland Systems
+          </h3>
+
+          <p>
+            Volcanoes, glaciers, geothermal features, tectonic structure,
+            and spatial analysis.
+          </p>
+
+        </div>
+
+      </a>
+
+
+      <!-- NAGPRA -->
+
+      <a
+        class="material-project reveal"
+        href="{{ '/projects/stanislaus-nagpra-website/' | relative_url }}"
+        data-material-card
+      >
+
+        <div
+          class="material-project__image-shell material-project__image-shell--cultural"
+        >
+
+          <img
+            class="material-project__image"
+            src="{{ '/stanislaus-nagpra-landing-page.png' | relative_url }}"
+            alt="Stanislaus State NAGPRA website screenshot"
+          >
+
+        </div>
+
+        <img
+          class="material-project__frame"
+          src="{{ '/assets/art/frame-cultural-map-collage.png' | relative_url }}"
+          alt=""
+          aria-hidden="true"
+        >
+
+        <div class="material-project__copy">
+
+          <span>
+            03 / CULTURAL RESOURCES
+          </span>
+
+          <h3>
+            NAGPRA Web Resource
+          </h3>
+
+          <p>
+            Public-facing information architecture, educational resources,
+            and ongoing content maintenance.
+          </p>
+
+        </div>
+
+      </a>
+
+    </div>
+
+  </section>
+
+
+  <!-- =====================================================
+       GEOGRAPHIC SEAM TRANSITION
+  ====================================================== -->
+
+  <div
+    class="geographic-seam"
+    id="geographic-seam"
+    aria-hidden="true"
+  >
+
+    <img
+      src="{{ '/assets/art/seam-geographic-fabric-river.png' | relative_url }}"
+      alt=""
+    >
+
+    <img
+      class="seam-beetle"
+      src="{{ '/assets/art/creature-topographic-beetle.png' | relative_url }}"
+      alt=""
+    >
+
+  </div>
+
+
+  <!-- =====================================================
+       EXPLORE BY AREA
+  ====================================================== -->
+
+  <section
+    class="areas-world"
+    aria-labelledby="areas-title"
+  >
+
+    <div class="world-section-head reveal">
+
+      <div>
+        <span class="world-section-index">02</span>
+        <h2 id="areas-title">Explore by area</h2>
+      </div>
+
+      <p>
+        The full portfolio stays organized underneath the strange stuff.
+      </p>
+
+    </div>
+
+
+    <div class="area-grid">
+
+
+      <!-- ENVIRONMENTAL GEOGRAPHY -->
+
+      <a
+        class="area-patch area-patch--env reveal"
+        href="{{ '/environmental-geography.html' | relative_url }}"
+      >
+
+        <span class="area-patch__index">
+          01
+        </span>
+
+        <h3>
+          Environmental Geography
+        </h3>
+
+        <p>
+          Water, hazards, landscapes, climate, and physical systems.
+        </p>
+
+        <span class="area-patch__arrow">
+          ↗
+        </span>
+
+      </a>
+
+
+      <!-- SPATIAL ANALYSIS -->
+
+      <a
+        class="area-patch area-patch--spatial reveal"
+        href="{{ '/geography-spatial-analysis.html' | relative_url }}"
+      >
+
+        <span class="area-patch__index">
+          02
+        </span>
+
+        <h3>
+          Geography &amp; Spatial Analysis
+        </h3>
+
+        <p>
+          Mapping, distribution, spatial relationships, and cartography.
+        </p>
+
+        <span class="area-patch__arrow">
+          ↗
+        </span>
+
+      </a>
+
+
+      <!-- CULTURAL RESOURCES -->
+
+      <a
+        class="area-patch area-patch--cultural reveal"
+        href="{{ '/cultural-resources.html' | relative_url }}"
+      >
+
+        <span class="area-patch__index">
+          03
+        </span>
+
+        <h3>
+          Cultural Resources
+        </h3>
+
+        <p>
+          NAGPRA, historical geography, public communication,
+          and interpretation.
+        </p>
+
+        <span class="area-patch__arrow">
+          ↗
+        </span>
+
+      </a>
+
+
+      <!-- DATA -->
+
+      <a
+        class="area-patch area-patch--data reveal"
+        href="{{ '/data-programming.html' | relative_url }}"
+      >
+
+        <span class="area-patch__index">
+          04
+        </span>
+
+        <h3>
+          Data &amp; Programming
+        </h3>
+
+        <p>
+          Python, ArcPy, automation, and technical work as it develops.
+        </p>
+
+        <span class="area-patch__status">
+          IN DEVELOPMENT
+        </span>
+
+        <span class="area-patch__arrow">
+          ↗
+        </span>
 
       </a>
 
 
     </div>
 
+  </section>
+
+
+  <!-- =====================================================
+       END / PROFESSIONAL PATHS
+  ====================================================== -->
+
+  <section class="home-end reveal">
+
+    <div>
+
+      <span class="home-end__label">
+        WORK / FIELD / QUESTIONS
+      </span>
+
+      <h2>
+        Want the clean version of me?
+      </h2>
+
+      <p>
+        The résumé, experience page, and contact page are still
+        straightforward when you need them.
+      </p>
+
+    </div>
+
+
+    <div class="home-end__actions">
+
+      <a
+        class="world-button world-button--primary"
+        href="{{ '/professional-experience.html' | relative_url }}"
+      >
+        Experience
+      </a>
+
+      <a
+        class="world-button"
+        href="{{ '/contact.html' | relative_url }}"
+      >
+        Contact ↗
+      </a>
+
+    </div>
+
+
+    <img
+      class="home-end__moth"
+      src="{{ '/assets/art/creature-field-moth.png' | relative_url }}"
+      alt=""
+      aria-hidden="true"
+    >
 
   </section>
 
 
+  <!-- =====================================================
+       CURSOR THREAD
+  ====================================================== -->
+
+  <svg
+    class="cursor-thread"
+    id="cursor-thread"
+    aria-hidden="true"
+    viewBox="0 0 100 100"
+    preserveAspectRatio="none"
+  >
+    <path
+      id="cursor-thread-path"
+      d=""
+    ></path>
+  </svg>
+
+
+  <!-- =====================================================
+       GEOGRAPHIC PROBE CURSOR
+  ====================================================== -->
+
+  <div
+    class="geo-probe"
+    id="geo-probe"
+    aria-hidden="true"
+  >
+
+    <img
+      id="geo-probe-image"
+      src="{{ '/assets/art/cursor-neutral.png' | relative_url }}"
+      alt=""
+    >
+
+  </div>
+
+
 </div>
+
+
+<link
+  rel="stylesheet"
+  href="{{ '/assets/css/home-world.css' | relative_url }}"
+>
+
+<script
+  src="{{ '/assets/js/home-world.js' | relative_url }}"
+  defer
+></script>
