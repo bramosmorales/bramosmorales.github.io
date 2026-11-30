@@ -1,308 +1,1259 @@
-
 /* =========================================================
-   HANDMADE WORLD HOMEPAGE — 2026 REBUILD
+   BRYAN RAMOS-MORALES
+   SOFT HANDMADE WORLD
 ========================================================= */
 
 (() => {
-  const home = document.getElementById('handmade-home');
+
+  const home =
+    document.getElementById(
+      "soft-world-home"
+    );
+
   if (!home) return;
 
-  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const finePointer = window.matchMedia('(pointer: fine)').matches;
-  const desktop = window.matchMedia('(min-width: 851px)').matches;
 
-  const root = document.documentElement;
-  const worldImage = home.querySelector('.handmade-world__image');
-  const depthItems = home.querySelectorAll('[data-depth]');
+  const reducedMotion =
+    window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
 
-  let mouseX = window.innerWidth * 0.38;
-  let mouseY = window.innerHeight * 0.42;
-  let targetX = mouseX;
-  let targetY = mouseY;
-  let previousTargetX = targetX;
-  let previousTargetY = targetY;
-  let velocityX = 0;
-  let velocityY = 0;
 
-  function clamp(value, min, max) {
-    return Math.max(min, Math.min(max, value));
-  }
+  const finePointer =
+    window.matchMedia(
+      "(pointer: fine)"
+    ).matches;
 
-  function setWorldParallax(x, y) {
-    const nx = (x / window.innerWidth) - 0.5;
-    const ny = (y / window.innerHeight) - 0.5;
 
-    root.style.setProperty('--world-x', String(nx * -18) + 'px');
-    root.style.setProperty('--world-y', String(ny * -12) + 'px');
+  const desktop =
+    window.matchMedia(
+      "(min-width: 861px)"
+    ).matches;
 
-    depthItems.forEach((item) => {
-      const depth = Number(item.dataset.depth || 0.3);
-      item.style.translate = String(nx * 32 * depth) + 'px ' + String(ny * 24 * depth) + 'px';
-    });
-  }
 
-  if (!prefersReducedMotion) {
-    window.addEventListener('pointermove', (event) => {
-      if (event.pointerType === 'touch') return;
-      targetX = event.clientX;
-      targetY = event.clientY;
-      setWorldParallax(targetX, targetY);
-    }, { passive: true });
-  }
+  const clamp =
+    (value, min, max) =>
+      Math.max(
+        min,
+        Math.min(max, value)
+      );
 
-  /* ---------------------------------------------------------
-     CUSTOM GEOGRAPHIC PROBE CURSOR
-  --------------------------------------------------------- */
 
-  const probe = document.getElementById('geo-probe');
-  const probeImage = document.getElementById('geo-probe-image');
-  const threadSvg = document.getElementById('cursor-thread');
-  const threadPath = document.getElementById('cursor-thread-path');
+  /* =======================================================
+     HEADER
+  ======================================================= */
 
-  const cursorAssets = {
-    neutral: '/assets/art/cursor-neutral.png',
-    left: '/assets/art/cursor-left.png',
-    right: '/assets/art/cursor-right.png'
+  const updateHeader = () => {
+
+    document.body.classList.toggle(
+      "home-scrolled",
+      window.scrollY > 34
+    );
+
   };
 
-  const trailPoints = Array.from({ length: 13 }, () => ({ x: targetX, y: targetY }));
-  let cursorVisible = false;
-  let currentCursorState = 'neutral';
-  let idleTimer = 0;
+  updateHeader();
 
-  function setCursorState(state) {
-    if (!probeImage || state === currentCursorState) return;
-    currentCursorState = state;
-    probeImage.src = cursorAssets[state];
+  window.addEventListener(
+    "scroll",
+    updateHeader,
+    { passive: true }
+  );
+
+
+  /* =======================================================
+     REVEALS
+  ======================================================= */
+
+  if (!reducedMotion) {
+
+    home.classList.add(
+      "soft-motion-ready"
+    );
+
+
+    const observer =
+      new IntersectionObserver(
+
+        entries => {
+
+          entries.forEach(
+            entry => {
+
+              if (
+                entry.isIntersecting
+              ) {
+
+                entry.target.classList.add(
+                  "is-in"
+                );
+
+                observer.unobserve(
+                  entry.target
+                );
+
+              }
+
+            }
+          );
+
+        },
+
+        {
+          threshold: .12,
+          rootMargin:
+            "0px 0px -6% 0px"
+        }
+
+      );
+
+
+    home
+      .querySelectorAll(
+        ".soft-reveal"
+      )
+      .forEach(
+        item =>
+          observer.observe(item)
+      );
+
   }
+
+
+  /* =======================================================
+     HERO PARALLAX
+  ======================================================= */
+
+  const hero =
+    home.querySelector(
+      ".soft-hero"
+    );
+
+
+  let pointerX =
+    window.innerWidth * .4;
+
+
+  let pointerY =
+    window.innerHeight * .45;
+
+
+  if (
+    hero &&
+    !reducedMotion &&
+    finePointer
+  ) {
+
+    hero.addEventListener(
+
+      "pointermove",
+
+      event => {
+
+        if (
+          event.pointerType === "touch"
+        ) return;
+
+
+        const rect =
+          hero.getBoundingClientRect();
+
+
+        const nx =
+          (
+            event.clientX -
+            rect.left
+          ) /
+          rect.width -
+          .5;
+
+
+        const ny =
+          (
+            event.clientY -
+            rect.top
+          ) /
+          rect.height -
+          .5;
+
+
+        hero.style.setProperty(
+          "--hero-x",
+          `${nx * -18}px`
+        );
+
+
+        hero.style.setProperty(
+          "--hero-y",
+          `${ny * -12}px`
+        );
+
+      },
+
+      { passive: true }
+
+    );
+
+  }
+
+
+  /* =======================================================
+     SCROLL DEPTH
+  ======================================================= */
+
+  const workscape =
+    home.querySelector(
+      ".soft-workscape"
+    );
+
+
+  const paths =
+    home.querySelector(
+      ".soft-paths"
+    );
+
+
+  const seam =
+    document.getElementById(
+      "soft-seam"
+    );
+
+
+  let scrollTicking = false;
+
+
+  function updateDepth() {
+
+    scrollTicking = false;
+
+
+    if (
+      !reducedMotion &&
+      workscape
+    ) {
+
+      const rect =
+        workscape.getBoundingClientRect();
+
+
+      const offset =
+        clamp(
+          (
+            window.innerHeight -
+            rect.top
+          ) * -.035,
+          -45,
+          28
+        );
+
+
+      workscape.style.setProperty(
+        "--work-scroll",
+        `${offset}px`
+      );
+
+    }
+
+
+    if (
+      !reducedMotion &&
+      paths
+    ) {
+
+      const rect =
+        paths.getBoundingClientRect();
+
+
+      const offset =
+        clamp(
+          (
+            window.innerHeight -
+            rect.top
+          ) * -.025,
+          -34,
+          24
+        );
+
+
+      paths.style.setProperty(
+        "--paths-scroll",
+        `${offset}px`
+      );
+
+    }
+
+
+    if (
+      !reducedMotion &&
+      seam
+    ) {
+
+      const rect =
+        seam.getBoundingClientRect();
+
+
+      const center =
+        rect.top +
+        rect.height / 2;
+
+
+      const distance =
+        Math.abs(
+          center -
+          window.innerHeight / 2
+        );
+
+
+      const proximity =
+        clamp(
+          1 -
+          distance /
+          (
+            window.innerHeight *
+            .85
+          ),
+          0,
+          1
+        );
+
+
+      seam.style.setProperty(
+        "--seam-y",
+        `${(proximity - .5) * 10}px`
+      );
+
+
+      seam.style.setProperty(
+        "--seam-stretch",
+        String(
+          .99 +
+          proximity * .025
+        )
+      );
+
+
+      seam.style.setProperty(
+        "--beetle-x",
+        `${20 + proximity * 48}%`
+      );
+
+
+      seam.style.setProperty(
+        "--beetle-r",
+        `${-10 + proximity * 17}deg`
+      );
+
+    }
+
+  }
+
+
+  function requestDepth() {
+
+    if (
+      scrollTicking
+    ) return;
+
+
+    scrollTicking = true;
+
+
+    requestAnimationFrame(
+      updateDepth
+    );
+
+  }
+
+
+  updateDepth();
+
+
+  window.addEventListener(
+    "scroll",
+    requestDepth,
+    { passive: true }
+  );
+
+
+  window.addEventListener(
+    "resize",
+    requestDepth
+  );
+
+
+  /* =======================================================
+     PHYSICAL PROJECT TILT
+  ======================================================= */
+
+  if (
+    finePointer &&
+    !reducedMotion
+  ) {
+
+    home
+      .querySelectorAll(
+        "[data-physical-project]"
+      )
+      .forEach(
+        project => {
+
+          project.addEventListener(
+
+            "pointermove",
+
+            event => {
+
+              if (
+                event.pointerType ===
+                "touch"
+              ) return;
+
+
+              const rect =
+                project
+                  .getBoundingClientRect();
+
+
+              const x =
+                (
+                  event.clientX -
+                  rect.left
+                ) /
+                rect.width -
+                .5;
+
+
+              const y =
+                (
+                  event.clientY -
+                  rect.top
+                ) /
+                rect.height -
+                .5;
+
+
+              project.style.setProperty(
+                "--tilt-y",
+                `${x * 4.5}deg`
+              );
+
+
+              project.style.setProperty(
+                "--tilt-x",
+                `${y * -3.5}deg`
+              );
+
+
+              project.style.setProperty(
+                "--object-x",
+                `${x * 5}px`
+              );
+
+
+              project.style.setProperty(
+                "--object-y",
+                `${y * 4}px`
+              );
+
+            }
+
+          );
+
+
+          project.addEventListener(
+
+            "pointerleave",
+
+            () => {
+
+              project.style.setProperty(
+                "--tilt-y",
+                "0deg"
+              );
+
+
+              project.style.setProperty(
+                "--tilt-x",
+                "0deg"
+              );
+
+
+              project.style.setProperty(
+                "--object-x",
+                "0px"
+              );
+
+
+              project.style.setProperty(
+                "--object-y",
+                "0px"
+              );
+
+            }
+
+          );
+
+        }
+      );
+
+  }
+
+
+  /* =======================================================
+     GHOST RIVERS PHYSICAL PEEL
+  ======================================================= */
+
+  const ghostProject =
+    home.querySelector(
+      "[data-reveal-project]"
+    );
+
+
+  if (
+    ghostProject &&
+    finePointer &&
+    !reducedMotion
+  ) {
+
+    ghostProject.addEventListener(
+
+      "pointermove",
+
+      event => {
+
+        if (
+          event.pointerType === "touch"
+        ) return;
+
+
+        const rect =
+          ghostProject
+            .getBoundingClientRect();
+
+
+        const x =
+          clamp(
+            (
+              event.clientX -
+              rect.left
+            ) /
+            rect.width,
+            0,
+            1
+          );
+
+
+        const y =
+          clamp(
+            (
+              event.clientY -
+              rect.top
+            ) /
+            rect.height,
+            0,
+            1
+          );
+
+
+        const nearFlap =
+          x > .47 &&
+          y < .58;
+
+
+        ghostProject.style.setProperty(
+          "--flap-y",
+          nearFlap
+            ? `${-10 - (x - .47) * 26}deg`
+            : "-2deg"
+        );
+
+
+        ghostProject.style.setProperty(
+          "--flap-x",
+          nearFlap
+            ? `${5 + (.58 - y) * 18}deg`
+            : "1deg"
+        );
+
+
+        ghostProject.style.setProperty(
+          "--flap-tx",
+          nearFlap
+            ? `${(x - .67) * 18}px`
+            : "0px"
+        );
+
+
+        ghostProject.style.setProperty(
+          "--flap-ty",
+          nearFlap
+            ? "-11px"
+            : "0px"
+        );
+
+
+        ghostProject.style.setProperty(
+          "--poster-lift",
+          nearFlap
+            ? "-12px"
+            : "0px"
+        );
+
+
+        ghostProject.style.setProperty(
+          "--river-x",
+          `${(x - .5) * 8}px`
+        );
+
+
+        ghostProject.style.setProperty(
+          "--river-y",
+          `${(y - .5) * 5}px`
+        );
+
+
+        ghostProject.style.setProperty(
+          "--detail-x",
+          `${(x - .5) * -6}px`
+        );
+
+
+        ghostProject.style.setProperty(
+          "--detail-y",
+          `${(y - .5) * -5}px`
+        );
+
+      }
+
+    );
+
+
+    ghostProject.addEventListener(
+
+      "pointerleave",
+
+      () => {
+
+        [
+          "--flap-y",
+          "--flap-x"
+        ].forEach(
+          key =>
+            ghostProject
+              .style
+              .setProperty(
+                key,
+                "0deg"
+              )
+        );
+
+
+        [
+          "--flap-tx",
+          "--flap-ty",
+          "--poster-lift",
+          "--river-x",
+          "--river-y",
+          "--detail-x",
+          "--detail-y"
+        ].forEach(
+          key =>
+            ghostProject
+              .style
+              .setProperty(
+                key,
+                "0px"
+              )
+        );
+
+      }
+
+    );
+
+  }
+
+
+  /* =======================================================
+     CUSTOM CURSOR
+     SYSTEM POINTER STAYS UNTIL THIS IS VERIFIED LOADED
+  ======================================================= */
+
+  const probe =
+    document.getElementById(
+      "geo-probe"
+    );
+
+
+  const probeImage =
+    document.getElementById(
+      "geo-probe-image"
+    );
+
+
+  const thread =
+    document.getElementById(
+      "probe-thread"
+    );
+
+
+  const threadPath =
+    document.getElementById(
+      "probe-thread-path"
+    );
+
+
+  const cursorAssets = {
+
+    neutral:
+      "/assets/art/cursor-neutral.png",
+
+    left:
+      "/assets/art/cursor-left.png",
+
+    right:
+      "/assets/art/cursor-right.png"
+
+  };
+
+
+  let assetsLoaded = false;
+
+
+  let customCursorActive = false;
+
+
+  let visualX =
+    pointerX;
+
+
+  let visualY =
+    pointerY;
+
+
+  let previousX =
+    pointerX;
+
+
+  let previousY =
+    pointerY;
+
+
+  let currentState =
+    "neutral";
+
+
+  let idleTimer = null;
+
+
+  const trail =
+    Array.from(
+      { length: 12 },
+      () => ({
+        x: pointerX,
+        y: pointerY
+      })
+    );
+
+
+  function preloadCursorAssets() {
+
+    const promises =
+      Object
+        .values(
+          cursorAssets
+        )
+        .map(
+          src =>
+            new Promise(
+              resolve => {
+
+                const image =
+                  new Image();
+
+
+                image.onload =
+                  () =>
+                    resolve(true);
+
+
+                image.onerror =
+                  () =>
+                    resolve(false);
+
+
+                image.src =
+                  src;
+
+              }
+            )
+        );
+
+
+    Promise
+      .all(promises)
+      .then(
+        results => {
+
+          assetsLoaded =
+            results.some(Boolean);
+
+        }
+      );
+
+  }
+
+
+  preloadCursorAssets();
+
+
+  function activateCursor() {
+
+    if (
+      customCursorActive ||
+      !assetsLoaded ||
+      !probe
+    ) return;
+
+
+    customCursorActive = true;
+
+
+    document.body.classList.add(
+      "probe-ready"
+    );
+
+
+    probe.classList.add(
+      "is-visible"
+    );
+
+
+    if (thread) {
+
+      thread.classList.add(
+        "is-visible"
+      );
+
+    }
+
+  }
+
+
+  function setCursorState(
+    state
+  ) {
+
+    if (
+      !probeImage ||
+      state === currentState
+    ) return;
+
+
+    currentState =
+      state;
+
+
+    probeImage.src =
+      cursorAssets[state];
+
+  }
+
 
   function drawThread() {
-    if (!threadPath || trailPoints.length < 2) return;
 
-    const w = Math.max(window.innerWidth, 1);
-    const h = Math.max(window.innerHeight, 1);
-    let d = '';
+    if (
+      !threadPath
+    ) return;
 
-    for (let i = trailPoints.length - 1; i >= 0; i -= 1) {
-      const p = trailPoints[i];
-      const x = (p.x / w) * 100;
-      const y = (p.y / h) * 100;
 
-      if (i === trailPoints.length - 1) {
-        d += 'M ' + x.toFixed(2) + ' ' + y.toFixed(2) + ' ';
+    let d = "";
+
+
+    for (
+      let i =
+        trail.length - 1;
+
+      i >= 0;
+
+      i -= 1
+    ) {
+
+      const p =
+        trail[i];
+
+
+      if (
+        i ===
+        trail.length - 1
+      ) {
+
+        d +=
+          `M ${p.x.toFixed(1)} ${p.y.toFixed(1)} `;
+
       } else {
-        const next = trailPoints[i + 1];
-        const nx = (next.x / w) * 100;
-        const ny = (next.y / h) * 100;
-        const cx = ((x + nx) / 2).toFixed(2);
-        const cy = ((y + ny) / 2).toFixed(2);
-        d += 'Q ' + nx.toFixed(2) + ' ' + ny.toFixed(2) + ' ' + cx + ' ' + cy + ' ';
+
+        const next =
+          trail[i + 1];
+
+
+        const midX =
+          (p.x + next.x) / 2;
+
+
+        const midY =
+          (p.y + next.y) / 2;
+
+
+        d +=
+          `Q ${next.x.toFixed(1)} ${next.y.toFixed(1)} ${midX.toFixed(1)} ${midY.toFixed(1)} `;
+
       }
+
     }
 
-    threadPath.setAttribute('d', d.trim());
+
+    threadPath.setAttribute(
+      "d",
+      d.trim()
+    );
+
   }
 
-  function animateProbe() {
-    if (!(probe && finePointer && desktop && !prefersReducedMotion)) return;
 
-    mouseX += (targetX - mouseX) * 0.32;
-    mouseY += (targetY - mouseY) * 0.32;
+  function animateCursor() {
 
-    velocityX = targetX - previousTargetX;
-    velocityY = targetY - previousTargetY;
-    previousTargetX = targetX;
-    previousTargetY = targetY;
+    if (
+      !probe ||
+      !finePointer ||
+      !desktop ||
+      reducedMotion
+    ) return;
 
-    const speed = Math.hypot(velocityX, velocityY);
-    const tilt = clamp(velocityY * 0.7, -18, 18);
-    const bankThreshold = 2.1;
 
-    if (velocityX > bankThreshold) setCursorState('right');
-    else if (velocityX < -bankThreshold) setCursorState('left');
-    else if (speed < 1.4) setCursorState('neutral');
+    visualX +=
+      (
+        pointerX -
+        visualX
+      ) * .34;
 
-    probe.style.transform = 'translate3d(' + mouseX + 'px,' + mouseY + 'px,0) translate(-38%,-44%)';
-    probe.style.setProperty('--probe-tilt', String(tilt) + 'deg');
-    probe.style.setProperty('--probe-scale', String(1 + clamp(speed / 220, 0, 0.12)));
 
-    trailPoints[0].x += (mouseX - trailPoints[0].x) * 0.42;
-    trailPoints[0].y += (mouseY - trailPoints[0].y) * 0.42;
+    visualY +=
+      (
+        pointerY -
+        visualY
+      ) * .34;
 
-    for (let i = 1; i < trailPoints.length; i += 1) {
-      const lead = trailPoints[i - 1];
-      const point = trailPoints[i];
-      const drag = 0.25 - (i * 0.008);
-      point.x += (lead.x - point.x) * Math.max(drag, 0.1);
-      point.y += (lead.y - point.y) * Math.max(drag, 0.1);
-      point.y += i * 0.015;
+
+    const dx =
+      pointerX -
+      previousX;
+
+
+    const dy =
+      pointerY -
+      previousY;
+
+
+    previousX =
+      pointerX;
+
+
+    previousY =
+      pointerY;
+
+
+    const speed =
+      Math.hypot(
+        dx,
+        dy
+      );
+
+
+    if (
+      dx > 2.2
+    ) {
+
+      setCursorState(
+        "right"
+      );
+
+    } else if (
+      dx < -2.2
+    ) {
+
+      setCursorState(
+        "left"
+      );
+
+    } else if (
+      speed < 1.25
+    ) {
+
+      setCursorState(
+        "neutral"
+      );
+
     }
+
+
+    probe.style.transform =
+      `translate3d(${visualX}px, ${visualY}px, 0) translate(-43%, -48%)`;
+
+
+    probe.style.setProperty(
+      "--probe-tilt",
+      `${clamp(dy * .55, -15, 15)}deg`
+    );
+
+
+    probe.style.setProperty(
+      "--probe-scale",
+      String(
+        1 +
+        clamp(
+          speed / 260,
+          0,
+          .11
+        )
+      )
+    );
+
+
+    trail[0].x +=
+      (
+        visualX -
+        trail[0].x
+      ) * .42;
+
+
+    trail[0].y +=
+      (
+        visualY -
+        trail[0].y
+      ) * .42;
+
+
+    for (
+      let i = 1;
+      i < trail.length;
+      i += 1
+    ) {
+
+      const leader =
+        trail[i - 1];
+
+
+      const point =
+        trail[i];
+
+
+      const drag =
+        Math.max(
+          .11,
+          .25 -
+          i * .009
+        );
+
+
+      point.x +=
+        (
+          leader.x -
+          point.x
+        ) * drag;
+
+
+      point.y +=
+        (
+          leader.y -
+          point.y
+        ) * drag;
+
+    }
+
 
     drawThread();
-    requestAnimationFrame(animateProbe);
+
+
+    requestAnimationFrame(
+      animateCursor
+    );
+
   }
 
-  if (probe && finePointer && desktop && !prefersReducedMotion) {
-    window.addEventListener('pointermove', (event) => {
-      if (event.pointerType === 'touch') return;
 
-      targetX = event.clientX;
-      targetY = event.clientY;
+  if (
+    probe &&
+    probeImage &&
+    finePointer &&
+    desktop &&
+    !reducedMotion
+  ) {
 
-      if (!cursorVisible) {
-        cursorVisible = true;
-        probe.classList.add('is-visible');
-        if (threadSvg) threadSvg.classList.add('is-visible');
+    window.addEventListener(
+
+      "pointermove",
+
+      event => {
+
+        if (
+          event.pointerType ===
+          "touch"
+        ) return;
+
+
+        pointerX =
+          event.clientX;
+
+
+        pointerY =
+          event.clientY;
+
+
+        activateCursor();
+
+
+        if (
+          customCursorActive
+        ) {
+
+          probe.classList.add(
+            "is-visible"
+          );
+
+
+          if (thread) {
+
+            thread.classList.add(
+              "is-visible"
+            );
+
+          }
+
+        }
+
+
+        window.clearTimeout(
+          idleTimer
+        );
+
+
+        idleTimer =
+          window.setTimeout(
+            () =>
+              setCursorState(
+                "neutral"
+              ),
+            150
+          );
+
+      },
+
+      { passive: true }
+
+    );
+
+
+    window.addEventListener(
+
+      "pointerdown",
+
+      () =>
+        probe.classList.add(
+          "is-pressed"
+        )
+
+    );
+
+
+    window.addEventListener(
+
+      "pointerup",
+
+      () =>
+        probe.classList.remove(
+          "is-pressed"
+        )
+
+    );
+
+
+    window.addEventListener(
+
+      "blur",
+
+      () => {
+
+        probe.classList.remove(
+          "is-visible"
+        );
+
+
+        if (thread) {
+
+          thread.classList.remove(
+            "is-visible"
+          );
+
+        }
+
       }
 
-      window.clearTimeout(idleTimer);
-      idleTimer = window.setTimeout(() => setCursorState('neutral'), 150);
-    }, { passive: true });
+    );
 
-    window.addEventListener('pointerdown', () => probe.classList.add('is-pressed'));
-    window.addEventListener('pointerup', () => probe.classList.remove('is-pressed'));
-    window.addEventListener('blur', () => {
-      probe.classList.remove('is-visible');
-      if (threadSvg) threadSvg.classList.remove('is-visible');
-      cursorVisible = false;
-    });
 
-    home.querySelectorAll('a, button, [data-reveal-card], [data-material-card]').forEach((element) => {
-      element.addEventListener('pointerenter', () => probe.classList.add('is-hot'));
-      element.addEventListener('pointerleave', () => probe.classList.remove('is-hot'));
-    });
+    home
+      .querySelectorAll(
+        "a, button, [data-physical-project]"
+      )
+      .forEach(
+        element => {
 
-    animateProbe();
+          element.addEventListener(
+
+            "pointerenter",
+
+            () =>
+              probe.classList.add(
+                "is-hot"
+              )
+
+          );
+
+
+          element.addEventListener(
+
+            "pointerleave",
+
+            () =>
+              probe.classList.remove(
+                "is-hot"
+              )
+
+          );
+
+        }
+      );
+
+
+    animateCursor();
+
   }
 
-  /* ---------------------------------------------------------
-     GHOST RIVERS PHYSICAL REVEAL
-  --------------------------------------------------------- */
 
-  const revealCard = home.querySelector('[data-reveal-card]');
-  const revealFlap = home.querySelector('[data-reveal-flap]');
+  /* =======================================================
+     RESIZE
+  ======================================================= */
 
-  if (revealCard && revealFlap && !prefersReducedMotion) {
-    revealCard.addEventListener('pointermove', (event) => {
-      if (event.pointerType === 'touch') return;
+  window.addEventListener(
 
-      const rect = revealCard.getBoundingClientRect();
-      const px = clamp((event.clientX - rect.left) / rect.width, 0, 1);
-      const py = clamp((event.clientY - rect.top) / rect.height, 0, 1);
+    "resize",
 
-      const nearFlap = px > 0.46 && py < 0.62;
-      const flapY = nearFlap ? (-16 - ((px - 0.46) * 24)) : -6;
-      const flapX = nearFlap ? (8 + ((0.52 - py) * 18)) : 3;
-      const flapTX = nearFlap ? ((px - 0.65) * 18) : 0;
-      const flapTY = nearFlap ? -10 : -3;
+    () => {
 
-      revealCard.style.setProperty('--flap-y', String(flapY) + 'deg');
-      revealCard.style.setProperty('--flap-x', String(flapX) + 'deg');
-      revealCard.style.setProperty('--flap-tx', String(flapTX) + 'px');
-      revealCard.style.setProperty('--flap-ty', String(flapTY) + 'px');
-      revealCard.style.setProperty('--poster-lift', nearFlap ? '-12px' : '-4px');
-      revealCard.style.setProperty('--river-x', String((px - 0.5) * 9) + 'px');
-      revealCard.style.setProperty('--river-y', String((py - 0.5) * 5) + 'px');
-      revealCard.style.setProperty('--detail-x', String((px - 0.5) * -7) + 'px');
-      revealCard.style.setProperty('--detail-y', String((py - 0.5) * -5) + 'px');
-    });
+      updateDepth();
 
-    revealCard.addEventListener('pointerleave', () => {
-      revealCard.style.setProperty('--flap-y', '0deg');
-      revealCard.style.setProperty('--flap-x', '0deg');
-      revealCard.style.setProperty('--flap-tx', '0px');
-      revealCard.style.setProperty('--flap-ty', '0px');
-      revealCard.style.setProperty('--poster-lift', '0px');
-      revealCard.style.setProperty('--river-x', '0px');
-      revealCard.style.setProperty('--river-y', '0px');
-      revealCard.style.setProperty('--detail-x', '0px');
-      revealCard.style.setProperty('--detail-y', '0px');
-    });
-  }
-
-  /* ---------------------------------------------------------
-     SECONDARY FRAME DEPTH
-  --------------------------------------------------------- */
-
-  if (!prefersReducedMotion) {
-    home.querySelectorAll('[data-material-card]').forEach((card, index) => {
-      card.addEventListener('pointermove', (event) => {
-        if (event.pointerType === 'touch') return;
-
-        const rect = card.getBoundingClientRect();
-        const x = ((event.clientX - rect.left) / rect.width) - 0.5;
-        const y = ((event.clientY - rect.top) / rect.height) - 0.5;
-
-        card.style.setProperty('--card-x', String(x * 10) + 'px');
-        card.style.setProperty('--card-y', String(y * 8) + 'px');
-        card.style.setProperty('--card-r', String((x * 1.2) + (index ? 0.4 : -0.4)) + 'deg');
-        card.style.transform = 'perspective(1300px) rotateX(' + String(y * -2.3) + 'deg) rotateY(' + String(x * 3.1) + 'deg) translateY(-4px)';
-      });
-
-      card.addEventListener('pointerleave', () => {
-        card.style.removeProperty('--card-x');
-        card.style.removeProperty('--card-y');
-        card.style.removeProperty('--card-r');
-        card.style.transform = '';
-      });
-    });
-  }
-
-  /* ---------------------------------------------------------
-     GEOGRAPHIC SEAM + BEETLE
-  --------------------------------------------------------- */
-
-  const seam = document.getElementById('geographic-seam');
-  const seamBeetle = seam ? seam.querySelector('.seam-beetle') : null;
-
-  function updateSeam() {
-    if (!seam || prefersReducedMotion) return;
-
-    const rect = seam.getBoundingClientRect();
-    const center = rect.top + (rect.height / 2);
-    const viewportCenter = window.innerHeight / 2;
-    const distance = Math.abs(center - viewportCenter);
-    const proximity = clamp(1 - (distance / (window.innerHeight * 0.85)), 0, 1);
-
-    seam.style.setProperty('--seam-y', String((0.5 - proximity) * 8) + 'px');
-    seam.style.setProperty('--seam-scale', String(0.985 + (proximity * 0.035)));
-
-    if (seamBeetle) {
-      seam.style.setProperty('--beetle-x', String(18 + (proximity * 46)) + '%');
-      seam.style.setProperty('--beetle-r', String(-12 + (proximity * 20)) + 'deg');
     }
-  }
 
-  updateSeam();
-  window.addEventListener('scroll', updateSeam, { passive: true });
-  window.addEventListener('resize', updateSeam);
+  );
 
-  /* ---------------------------------------------------------
-     SMALL AMBIENT REACTIONS
-  --------------------------------------------------------- */
-
-  const dragonfly = home.querySelector('.ambient--dragonfly');
-  const moth = home.querySelector('.ambient--moth');
-
-  if (!prefersReducedMotion && dragonfly) {
-    dragonfly.addEventListener('pointerenter', () => {
-      dragonfly.style.transform = 'translate3d(-80px,-24px,0) rotate(-16deg)';
-    });
-  }
-
-  if (!prefersReducedMotion && moth && revealCard) {
-    revealCard.addEventListener('pointerenter', () => {
-      moth.style.opacity = '.68';
-    });
-    revealCard.addEventListener('pointerleave', () => {
-      moth.style.opacity = '.4';
-    });
-  }
-
-  /* ---------------------------------------------------------
-     KEEP BACKGROUND CORRECT AFTER RESIZE
-  --------------------------------------------------------- */
-
-  window.addEventListener('resize', () => setWorldParallax(targetX, targetY));
-  setWorldParallax(targetX, targetY);
 })();
