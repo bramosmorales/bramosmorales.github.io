@@ -1,11 +1,11 @@
 /* =========================================================
-   HANDMADE DIORAMA HOMEPAGE
-   THREE ROOMS ONLY
+   BRYAN RAMOS-MORALES
+   TWO-SCREEN HANDMADE SET
 ========================================================= */
 
 
 /* =========================================================
-   REMOVE NORMAL WEBSITE SHELL FROM HOMEPAGE
+   REMOVE STANDARD SITE SHELL ON HOMEPAGE
 ========================================================= */
 
 .is-home .site-header,
@@ -19,6 +19,15 @@
 }
 
 
+.is-home {
+  margin: 0;
+
+  background: #101f35;
+
+  color: #fff;
+}
+
+
 .is-home .site-main {
   width: 100%;
   max-width: none;
@@ -26,14 +35,7 @@
   margin: 0;
   padding: 0;
 
-  overflow: hidden;
-}
-
-
-.is-home {
-  background: #122642;
-
-  color: #fff;
+  overflow: visible;
 }
 
 
@@ -42,90 +44,99 @@
    ROOT
 ========================================================= */
 
-.diorama-home {
-  --navy: #122642;
-  --navy-dark: #09182d;
+.set-home {
+  --navy: #10243d;
+  --navy-deep: #09182a;
 
-  --cream: #f2dec3;
-  --cream-light: #fff0d6;
+  --cream: #f1dfc5;
+  --cream-light: #fff0d7;
 
-  --orange: #e98a39;
-  --red: #ca5047;
-
-  --teal: #54c6ce;
-
-  position: relative;
+  --orange: #e88939;
+  --coral: #d75c4c;
 
   width: 100%;
 
-  overflow: clip;
-
   background:
-    var(--navy-dark);
+    var(--navy-deep);
 
   font-family:
     Inter,
     sans-serif;
+
+  scroll-snap-type:
+    y proximity;
 }
 
 
-.diorama-home *,
-.diorama-home *::before,
-.diorama-home *::after {
+.set-home *,
+.set-home *::before,
+.set-home *::after {
   box-sizing: border-box;
 }
 
 
-.diorama-home a {
-  color: inherit;
+html {
+  scroll-behavior: smooth;
 }
 
 
 
 /* =========================================================
-   ROOM SYSTEM
+   FULL-SCREEN SET
 ========================================================= */
 
-.diorama-room {
+.set-screen {
   position: relative;
 
   width: 100%;
 
-  min-height: 100svh;
-
-  display: grid;
-  place-items: center;
+  height: 100svh;
+  min-height: 680px;
 
   overflow: hidden;
 
   isolation: isolate;
+
+  scroll-snap-align: start;
 }
 
 
-/* fills ultrawide / weird browser space
-   with a soft continuation of the same world */
-
-.room-bleed {
+.set-background {
   position: absolute;
 
-  inset: -70px;
+  inset: -2%;
 
   z-index: 0;
 
-  background-size: cover;
-  background-position: center;
+  width: 104%;
+  height: 104%;
 
-  filter:
-    blur(28px)
-    saturate(.84)
-    brightness(.66);
+  object-fit: cover;
+  object-position: center;
+
+  pointer-events: none;
+
+  user-select: none;
 
   transform:
-    scale(1.12);
+    translate3d(
+      var(--scene-x, 0px),
+      var(--scene-y, 0px),
+      0
+    )
+    scale(1.025);
+
+  transition:
+    transform 130ms linear;
 }
 
 
-.room-edge-shade {
+
+/* =========================================================
+   HERO
+========================================================= */
+
+.hero-soft-shade {
   position: absolute;
 
   inset: 0;
@@ -138,82 +149,53 @@
 
     linear-gradient(
       90deg,
-      rgba(7,17,31,.34),
-      transparent 14%,
-      transparent 86%,
-      rgba(7,17,31,.34)
+      rgba(8,22,39,.65) 0%,
+      rgba(8,22,39,.32) 26%,
+      transparent 52%
     ),
 
     linear-gradient(
-      180deg,
-      rgba(7,17,31,.18),
-      transparent 17%,
-      transparent 84%,
-      rgba(7,17,31,.3)
+      0deg,
+      rgba(8,22,39,.28) 0%,
+      transparent 35%
     );
-}
-
-
-/* actual artwork stays intact */
-
-.room-stage {
-  position: relative;
-
-  z-index: 2;
-
-  width:
-    min(
-      100vw,
-      calc(100svh * 1.75)
-    );
-
-  aspect-ratio:
-    7 / 4;
-
-  overflow: hidden;
-
-  box-shadow:
-    0 0 70px
-    rgba(4,10,22,.35);
-
-  transform:
-    translate3d(
-      var(--stage-x, 0px),
-      var(--stage-y, 0px),
-      0
-    );
-
-  transition:
-    transform 120ms linear;
-}
-
-
-.room-art {
-  position: absolute;
-
-  inset: 0;
-
-  width: 100%;
-  height: 100%;
-
-  object-fit: contain;
-
-  pointer-events: none;
-
-  user-select: none;
 }
 
 
 
 /* =========================================================
-   TEXT LANGUAGE
+   HERO IDENTITY
 ========================================================= */
 
-.world-kicker {
+.hero-identity {
+  position: absolute;
+
+  z-index: 8;
+
+  left: clamp(34px, 6vw, 110px);
+  top: clamp(75px, 12vh, 135px);
+
+  width:
+    min(
+      590px,
+      42vw
+    );
+
+  text-shadow:
+    0 4px 18px
+    rgba(7,14,26,.48);
+}
+
+
+.set-kicker {
   margin: 0;
 
   font-size:
-    clamp(.55rem, .72vw, .72rem);
+    clamp(
+      .58rem,
+      .72vw,
+      .76rem
+    );
 
   font-weight: 850;
 
@@ -221,39 +203,14 @@
 
   color:
     var(--cream-light);
-
-  text-shadow:
-    0 2px 8px
-    rgba(0,0,0,.35);
 }
 
 
-
-/* =========================================================
-   ROOM 01
-========================================================= */
-
-.intro-copy {
-  position: absolute;
-
-  z-index: 10;
-
-  left: 6.5%;
-  top: 19%;
-
-  width: 42%;
-
-  text-shadow:
-    0 3px 18px
-    rgba(11,18,35,.55);
-}
-
-
-.intro-copy h1 {
+.hero-identity h1 {
   margin:
     10px
     0
-    16px;
+    17px;
 
   font-family:
     "Archivo Black",
@@ -261,46 +218,50 @@
 
   font-size:
     clamp(
-      3rem,
-      5.5vw,
-      7rem
+      4rem,
+      6.7vw,
+      8rem
     );
 
-  line-height: .82;
+  line-height: .79;
 
-  letter-spacing: -.06em;
+  letter-spacing: -.065em;
 
   color:
     var(--cream-light);
 }
 
 
-.intro-copy h1 span {
+.hero-identity h1 span {
   display: block;
 }
 
 
-.intro-copy h1 span:last-child {
+.hero-identity h1 span:last-child {
   color:
-    #ee9957;
+    #ee9755;
 }
 
 
-.intro-description {
-  width: 82%;
+.hero-description {
+  width:
+    min(
+      540px,
+      100%
+    );
 
   margin: 0;
 
   font-size:
     clamp(
-      .82rem,
-      1.05vw,
-      1.13rem
+      .9rem,
+      1.08vw,
+      1.16rem
     );
 
-  line-height: 1.52;
+  line-height: 1.5;
 
-  font-weight: 650;
+  font-weight: 620;
 
   color:
     rgba(255,255,255,.92);
@@ -309,50 +270,60 @@
 
 
 /* =========================================================
-   PHYSICAL BUTTON BASE
+   WORLD ROUTES
 ========================================================= */
 
-.physical-button {
+.world-routes {
+  position: absolute;
+
+  inset: 0;
+
+  z-index: 10;
+}
+
+
+.world-button {
+  --press: 1;
+  --move-x: 0px;
+  --move-y: 0px;
+
   position: absolute;
 
   display: block;
 
   text-decoration: none;
 
+  filter:
+    drop-shadow(
+      0 14px 16px
+      rgba(4,10,20,.27)
+    );
+
   transform:
     translate3d(
-      var(--object-x, 0px),
-      var(--object-y, 0px),
+      var(--move-x),
+      var(--move-y),
       0
     )
     rotate(
-      var(--object-rotate, 0deg)
+      var(--angle)
     )
     scale(
-      var(--object-scale, 1)
+      var(--press)
     );
 
   transform-origin:
-    50% 55%;
+    50% 60%;
 
   transition:
     transform
-    180ms
+    170ms
     cubic-bezier(.2,.75,.2,1),
-    filter 180ms ease;
-
-  filter:
-    drop-shadow(
-      0 13px 15px
-      rgba(7,13,25,.25)
-    );
-
-  will-change:
-    transform;
+    filter 170ms ease;
 }
 
 
-.physical-button > img {
+.world-button img {
   display: block;
 
   width: 100%;
@@ -363,20 +334,19 @@
   user-select: none;
 
   transition:
-    transform 160ms ease,
-    filter 160ms ease;
+    transform 170ms ease;
 }
 
 
-.physical-button > span {
+.world-button span {
   position: absolute;
 
   left: 50%;
   top: 50%;
 
-  z-index: 4;
+  z-index: 3;
 
-  width: 70%;
+  width: 68%;
 
   transform:
     translate(-50%,-50%);
@@ -385,147 +355,235 @@
 
   font-size:
     clamp(
-      .58rem,
-      .76vw,
-      .82rem
+      .52rem,
+      .68vw,
+      .78rem
     );
 
-  line-height: 1.1;
+  line-height: 1.12;
 
   font-weight: 900;
 
-  letter-spacing: .07em;
+  letter-spacing: .075em;
 
   color:
-    #183150;
+    #18304e;
 
   pointer-events: none;
 }
 
 
-.physical-button:hover,
-.physical-button:focus-visible {
-  --object-scale: 1.045;
+.world-button:hover,
+.world-button:focus-visible {
+  --press: 1.05;
 
   filter:
     drop-shadow(
-      0 19px 18px
-      rgba(7,13,25,.31)
+      0 20px 20px
+      rgba(4,10,20,.33)
     );
 }
 
 
-.physical-button:hover > img,
-.physical-button:focus-visible > img {
+.world-button:hover img {
   transform:
-    scaleY(.965)
-    scaleX(1.01);
+    scaleY(.972)
+    scaleX(1.008);
 }
 
 
-.physical-button.is-pressed {
-  --object-scale: .94;
+.world-button.is-pressed {
+  --press: .94;
 }
 
 
-.physical-button:focus-visible {
+.world-button:focus-visible {
   outline:
     3px solid
-    rgba(255,240,214,.9);
+    rgba(255,240,215,.9);
 
   outline-offset: 8px;
 }
 
 
 
-/* =========================================================
-   INTRO BUTTON POSITIONS
-========================================================= */
+/* route positioning */
 
-.intro-controls {
-  position: absolute;
+.world-button--environment {
+  width:
+    clamp(
+      185px,
+      15vw,
+      290px
+    );
 
-  inset: 0;
+  right: 7%;
+  top: 23%;
 
-  z-index: 12;
-
-  pointer-events: none;
+  --angle: -2deg;
 }
 
 
-.intro-controls .physical-button {
-  pointer-events: auto;
-}
-
-
-.physical-button--enter {
-  width: 16%;
-
-  left: 60%;
-  top: 49%;
-
-  --object-rotate: -2deg;
-}
-
-
-.physical-button--resume {
-  width: 13%;
-
-  left: 74%;
-  top: 66%;
-
-  --object-rotate: 2deg;
-}
-
-
-.physical-button--about {
-  width: 13%;
-
-  left: 54%;
-  top: 71%;
-
-  --object-rotate: -1deg;
-}
-
-
-.physical-button--about span {
-  color:
-    white;
+.world-button--environment span {
+  color: white;
 
   text-shadow:
     0 2px 7px
-    rgba(0,71,94,.42);
+    rgba(0,0,0,.42);
+}
+
+
+.world-button--spatial {
+  width:
+    clamp(
+      195px,
+      16vw,
+      305px
+    );
+
+  right: 24%;
+  top: 45%;
+
+  --angle: 2deg;
+}
+
+
+.world-button--cultural {
+  width:
+    clamp(
+      190px,
+      15.5vw,
+      300px
+    );
+
+  right: 5%;
+  bottom: 17%;
+
+  --angle: -1deg;
+}
+
+
+.world-button--data {
+  width:
+    clamp(
+      170px,
+      13vw,
+      250px
+    );
+
+  left: 52%;
+  bottom: 10%;
+
+  --angle: 2deg;
 }
 
 
 
-.intro-dragonfly {
+/* =========================================================
+   SMALL HERO LINKS
+========================================================= */
+
+.hero-links {
   position: absolute;
 
-  z-index: 8;
+  left: clamp(34px, 6vw, 110px);
+  bottom: 48px;
 
-  width: 7%;
+  z-index: 10;
 
-  right: 8%;
-  top: 20%;
+  display: flex;
+  align-items: center;
+
+  gap: 12px;
+
+  padding:
+    11px
+    16px;
+
+  background:
+    rgba(20,37,60,.7);
+
+  border:
+    1px dashed
+    rgba(241,223,197,.38);
+
+  border-radius:
+    20px 16px 22px 15px;
+
+  backdrop-filter:
+    blur(7px);
+
+  transform:
+    rotate(-1deg);
+
+  box-shadow:
+    0 8px 18px
+    rgba(0,0,0,.16);
+}
+
+
+.hero-links a {
+  color:
+    var(--cream-light);
+
+  text-decoration: none;
+
+  font-size: .62rem;
+  font-weight: 850;
+
+  letter-spacing: .08em;
+}
+
+
+.hero-links a:hover {
+  color:
+    #f2a05c;
+}
+
+
+.hero-links span {
+  color:
+    rgba(255,255,255,.38);
+}
+
+
+
+/* =========================================================
+   HERO CREATURE
+========================================================= */
+
+.hero-creature {
+  position: absolute;
+
+  z-index: 6;
+
+  right: 12%;
+  top: 13%;
+
+  width:
+    clamp(
+      70px,
+      6vw,
+      118px
+    );
 
   pointer-events: none;
 
   filter:
     drop-shadow(
-      0 12px 15px
-      rgba(0,0,0,.2)
+      0 11px 13px
+      rgba(0,0,0,.22)
     );
 
   animation:
-    floatDragonfly
-    10s
+    creatureFloat
+    9s
     ease-in-out
     infinite;
 }
 
 
-@keyframes floatDragonfly {
+@keyframes creatureFloat {
 
   0%,
   100% {
@@ -534,525 +592,113 @@
       rotate(-4deg);
   }
 
-  48% {
+  50% {
     transform:
-      translate3d(-18px,9px,0)
+      translate3d(-14px,9px,0)
       rotate(3deg);
   }
 
 }
 
 
-.room-scroll {
+
+/* =========================================================
+   CONTINUE DOWN
+========================================================= */
+
+.continue-down {
   position: absolute;
 
   z-index: 12;
 
   left: 50%;
-  bottom: 3.5%;
+  bottom: 22px;
+
+  transform:
+    translateX(-50%);
 
   display: flex;
   flex-direction: column;
   align-items: center;
 
-  gap: 8px;
-
-  transform:
-    translateX(-50%);
+  gap: 6px;
 
   color:
-    rgba(255,255,255,.82);
-
-  font-size: .57rem;
-  font-weight: 850;
-
-  letter-spacing: .14em;
+    rgba(255,255,255,.85);
 
   text-decoration: none;
+
+  font-size: .54rem;
+  font-weight: 850;
+
+  letter-spacing: .15em;
 
   text-shadow:
     0 2px 7px
-    rgba(0,0,0,.36);
+    rgba(0,0,0,.4);
 }
 
 
-.room-scroll i {
+.continue-down i {
   width: 2px;
-  height: 28px;
+  height: 24px;
 
   background:
     linear-gradient(
-      180deg,
       var(--cream),
       transparent
     );
-
-  animation:
-    scrollThread
-    1.8s
-    ease-in-out
-    infinite;
-}
-
-
-@keyframes scrollThread {
-
-  50% {
-    transform:
-      scaleY(.7);
-
-    opacity: .5;
-  }
-
 }
 
 
 
 /* =========================================================
-   MATERIAL TRANSITIONS
+   SCREEN 02
 ========================================================= */
 
-.material-transition {
-  position: relative;
-
-  z-index: 30;
-
-  width: 108%;
-
-  height:
-    clamp(
-      90px,
-      13vw,
-      210px
-    );
-
-  margin:
-    calc(
-      clamp(
-        90px,
-        13vw,
-        210px
-      ) * -.42
-    )
-    -4%;
-
-  pointer-events: none;
-
-  overflow: visible;
-}
-
-
-.material-transition img {
-  position: absolute;
-
-  left: 0;
-  top: 50%;
-
-  width: 100%;
-  height: auto;
-
-  transform:
-    translateY(-50%);
-
-  filter:
-    drop-shadow(
-      0 12px 16px
-      rgba(0,0,0,.2)
-    );
-}
-
-
-.material-transition--two img {
-  transform:
-    translateY(-50%)
-    rotate(1deg);
-}
-
-
-
-/* =========================================================
-   ROOM 02 — SELECTED WORK
-========================================================= */
-
-.work-room-title {
-  position: absolute;
-
-  z-index: 12;
-
-  top: 8%;
-  left: 6%;
-
-  display: flex;
-  align-items: flex-start;
-
-  gap: 14px;
-
-  text-shadow:
-    0 3px 15px
-    rgba(0,0,0,.5);
-}
-
-
-.work-room-title > span {
-  display: grid;
-  place-items: center;
-
-  width: 38px;
-  height: 38px;
-
-  border-radius:
-    48% 52% 44% 56%
-    /
-    54% 46% 58% 42%;
-
-  background:
-    var(--cream);
-
-  color:
-    var(--navy);
-
-  font-size: .64rem;
-  font-weight: 900;
-
-  transform:
-    rotate(-5deg);
-
-  box-shadow:
-    inset 0 -3px 0
-    rgba(91,61,42,.12);
-}
-
-
-.work-room-title h2 {
-  margin:
-    4px
-    0
-    0;
-
-  font-family:
-    "Archivo Black",
-    sans-serif;
-
-  font-size:
-    clamp(
-      2.2rem,
-      4vw,
-      5rem
-    );
-
-  line-height: .9;
-
-  letter-spacing: -.05em;
-
-  color:
-    white;
-}
-
-
-
-/* =========================================================
-   PHYSICAL PROJECTS
-========================================================= */
-
-.physical-project {
-  position: absolute;
-
-  z-index: 10;
-
-  display: block;
-
-  text-decoration: none;
-
-  color:
-    white;
-
-  transform:
-    perspective(1200px)
-    rotateX(
-      var(--tilt-x, 0deg)
-    )
-    rotateY(
-      var(--tilt-y, 0deg)
-    )
-    translate3d(
-      var(--project-x, 0px),
-      var(--project-y, 0px),
-      0
-    );
-
-  transition:
-    transform 170ms ease;
-
-  will-change:
-    transform;
-}
-
-
-.physical-project__visual {
-  position: relative;
-
-  width: 100%;
-
-  aspect-ratio:
-    1.15 / 1;
-
-  filter:
-    drop-shadow(
-      0 19px 20px
-      rgba(0,0,0,.28)
-    );
-}
-
-
-.physical-project__frame {
+.work-shade {
   position: absolute;
 
   inset: 0;
 
-  z-index: 4;
-
-  width: 100%;
-  height: 100%;
-
-  object-fit: contain;
-
-  pointer-events: none;
-
-  transition:
-    transform 240ms ease;
-}
-
-
-.physical-project__screen {
-  position: absolute;
-
-  left: 17%;
-  right: 17%;
-
-  top: 19%;
-  bottom: 20%;
-
-  z-index: 2;
-
-  overflow: hidden;
-
-  border-radius:
-    16px;
+  z-index: 1;
 
   background:
-    #0d1f35;
+    linear-gradient(
+      180deg,
+      rgba(8,22,39,.72) 0%,
+      rgba(8,22,39,.25) 28%,
+      rgba(8,22,39,.21) 67%,
+      rgba(8,22,39,.88) 100%
+    );
 
-  box-shadow:
-    inset 0 0 18px
-    rgba(0,0,0,.27);
-}
-
-
-.physical-project__screen img {
-  width: 100%;
-  height: 100%;
-
-  object-fit: cover;
-
-  transition:
-    transform 320ms ease,
-    filter 320ms ease;
-}
-
-
-.physical-project:hover
-.physical-project__screen img {
-  transform:
-    scale(1.055);
-
-  filter:
-    saturate(1.04);
-}
-
-
-.physical-project:hover
-.physical-project__frame {
-  transform:
-    scale(1.012);
-}
-
-
-
-/* project positions */
-
-.project-ghost {
-  width: 34%;
-
-  left: 8%;
-  top: 26%;
-}
-
-
-.project-iceland {
-  width: 27%;
-
-  right: 7%;
-  top: 16%;
-}
-
-
-.project-nagpra {
-  width: 27%;
-
-  right: 15%;
-  bottom: 5%;
+  pointer-events: none;
 }
 
 
 
 /* =========================================================
-   PROJECT LABELS
+   FEATURED HEADING
 ========================================================= */
 
-.physical-project__label {
+.featured-heading {
   position: absolute;
 
   z-index: 8;
 
-  min-width: 58%;
+  left: 5%;
+  right: 5%;
+  top: 5.5%;
 
-  left: 12%;
-  bottom: -5%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
 
-  padding:
-    11px
-    15px;
-
-  color:
-    #1b304a;
-
-  background:
-    var(--cream);
-
-  border-radius:
-    16px 19px 14px 20px;
-
-  box-shadow:
-    inset 0 -3px 0
-    rgba(105,72,47,.13),
-    0 9px 16px
-    rgba(0,0,0,.2);
-
-  transform:
-    rotate(-1deg);
+  gap: 32px;
 }
 
 
-.physical-project__label strong {
-  display: block;
-
-  font-family:
-    "Archivo Black",
-    sans-serif;
-
-  font-size:
-    clamp(
-      .82rem,
-      1.2vw,
-      1.35rem
-    );
-
-  line-height: 1;
-}
-
-
-.physical-project__label span {
-  display: block;
-
-  margin-top: 5px;
-
-  font-size:
-    clamp(
-      .48rem,
-      .58vw,
-      .62rem
-    );
-
-  font-weight: 800;
-
-  letter-spacing: .08em;
-
-  opacity: .72;
-}
-
-
-.physical-project__label b {
-  display: block;
-
-  margin-top: 7px;
-
-  font-size:
-    clamp(
-      .48rem,
-      .56vw,
-      .6rem
-    );
-
-  letter-spacing: .09em;
-
-  color:
-    #bf4b41;
-}
-
-
-
-/* =========================================================
-   AMBIENT CREATURES
-========================================================= */
-
-.ambient-creature {
-  pointer-events: none;
-
-  user-select: none;
-}
-
-
-.work-beetle {
-  position: absolute;
-
-  z-index: 8;
-
-  width: 5%;
-
-  left: 47%;
-  bottom: 12%;
-
-  transform:
-    rotate(-12deg);
-
-  filter:
-    drop-shadow(
-      0 12px 12px
-      rgba(0,0,0,.23)
-    );
-}
-
-
-
-/* =========================================================
-   ROOM 03
-========================================================= */
-
-.explore-title {
-  position: absolute;
-
-  z-index: 12;
-
-  left: 6%;
-  top: 8%;
-
-  text-shadow:
-    0 3px 14px
-    rgba(0,0,0,.44);
-}
-
-
-.explore-title h2 {
+.featured-heading h2 {
   margin:
     5px
     0
@@ -1064,419 +710,483 @@
 
   font-size:
     clamp(
-      2.5rem,
-      4.8vw,
-      5.7rem
+      2.7rem,
+      4.5vw,
+      5.6rem
     );
 
-  line-height: .9;
+  line-height: .88;
 
   letter-spacing: -.055em;
+
+  color:
+    var(--cream-light);
+
+  text-shadow:
+    0 3px 14px
+    rgba(0,0,0,.42);
+}
+
+
+.featured-heading > p {
+  max-width: 280px;
+
+  margin: 0;
+
+  padding-bottom: 5px;
+
+  text-align: right;
+
+  font-size:
+    clamp(
+      .7rem,
+      .82vw,
+      .9rem
+    );
+
+  line-height: 1.45;
+
+  color:
+    rgba(255,255,255,.78);
 }
 
 
 
 /* =========================================================
-   WORLD NAVIGATION
+   PROJECT ARTIFACT TABLE
 ========================================================= */
 
-.world-navigation {
-  position: absolute;
-
-  inset: 0;
-
-  z-index: 10;
-}
-
-
-.world-nav {
-  width: 18%;
-}
-
-
-.world-nav > span {
-  width: 72%;
-
-  font-size:
-    clamp(
-      .52rem,
-      .72vw,
-      .8rem
-    );
-}
-
-
-.world-nav--environment {
-  left: 10%;
-  top: 30%;
-
-  --object-rotate:
-    -3deg;
-}
-
-
-.world-nav--environment span {
-  color:
-    white;
-
-  text-shadow:
-    0 2px 5px
-    rgba(0,0,0,.35);
-}
-
-
-.world-nav--spatial {
-  left: 36%;
-  top: 23%;
-
-  --object-rotate:
-    2deg;
-}
-
-
-.world-nav--cultural {
-  right: 13%;
-  top: 33%;
-
-  --object-rotate:
-    -1deg;
-}
-
-
-.world-nav--data {
-  left: 40%;
-  top: 56%;
-
-  width: 16%;
-
-  --object-rotate:
-    1deg;
-}
-
-
-.world-nav small {
-  position: absolute;
-
-  left: 50%;
-  bottom: 15%;
-
-  transform:
-    translateX(-50%);
-
-  font-size:
-    clamp(
-      .38rem,
-      .45vw,
-      .5rem
-    );
-
-  font-weight: 850;
-
-  letter-spacing: .1em;
-
-  color:
-    rgba(49,30,24,.65);
-}
-
-
-
-/* =========================================================
-   SECONDARY PROFILE PROPS
-========================================================= */
-
-.profile-props {
-  position: absolute;
-
-  inset: 0;
-
-  z-index: 11;
-}
-
-
-.profile-prop {
-  width: 12%;
-}
-
-
-.profile-prop > span {
-  font-size:
-    clamp(
-      .48rem,
-      .62vw,
-      .68rem
-    );
-}
-
-
-.profile-prop--experience {
-  left: 7%;
-  bottom: 7%;
-
-  --object-rotate:
-    2deg;
-}
-
-
-.profile-prop--about {
-  left: 25%;
-  bottom: 8%;
-
-  width: 11%;
-
-  --object-rotate:
-    -2deg;
-}
-
-
-.profile-prop--about span {
-  color:
-    white;
-
-  text-shadow:
-    0 2px 5px
-    rgba(0,63,86,.4);
-}
-
-
-.profile-prop--contact {
-  right: 21%;
-  bottom: 7%;
-
-  --object-rotate:
-    1deg;
-}
-
-
-.profile-prop--resume {
-  right: 6%;
-  bottom: 9%;
-
-  --object-rotate:
-    -2deg;
-}
-
-
-
-.explore-footer-mark {
-  position: absolute;
-
-  z-index: 9;
-
-  right: 5%;
-  top: 9%;
-
-  font-size:
-    clamp(
-      .48rem,
-      .58vw,
-      .62rem
-    );
-
-  font-weight: 850;
-
-  letter-spacing: .12em;
-
-  color:
-    rgba(255,255,255,.76);
-
-  text-shadow:
-    0 2px 7px
-    rgba(0,0,0,.4);
-}
-
-
-.explore-waterbug {
+.artifact-table {
   position: absolute;
 
   z-index: 8;
 
-  width: 5%;
-
+  left: 4%;
   right: 4%;
-  top: 49%;
 
-  transform:
-    rotate(12deg);
+  top: 23%;
+  bottom: 20%;
 
-  filter:
-    drop-shadow(
-      0 11px 12px
-      rgba(0,0,0,.23)
+  display: grid;
+
+  grid-template-columns:
+    1.15fr
+    1fr
+    1fr;
+
+  align-items: center;
+
+  gap:
+    clamp(
+      18px,
+      2vw,
+      38px
     );
 }
 
 
+.artifact-print {
+  --artifact-angle: 0deg;
+  --artifact-scale: 1;
+  --artifact-x: 0px;
+  --artifact-y: 0px;
 
-/* =========================================================
-   REVEAL MOTION
-========================================================= */
+  position: relative;
 
-.motion-enabled
-.room-reveal {
-  opacity: 0;
+  display: block;
+
+  text-decoration: none;
+
+  color:
+    #172c46;
 
   transform:
-    translateY(16px);
+    perspective(1200px)
+    translate3d(
+      var(--artifact-x),
+      var(--artifact-y),
+      0
+    )
+    rotateX(
+      var(--artifact-tilt-x, 0deg)
+    )
+    rotateY(
+      var(--artifact-tilt-y, 0deg)
+    )
+    rotateZ(
+      var(--artifact-angle)
+    )
+    scale(
+      var(--artifact-scale)
+    );
 
   transition:
-    opacity
-    600ms
-    ease,
     transform
-    600ms
-    cubic-bezier(.2,.72,.2,1);
-}
-
-
-.motion-enabled
-.room-reveal.is-visible {
-  opacity: 1;
-
-  transform:
-    translateY(0);
-}
-
-
-
-/* =========================================================
-   CURSOR COMPANION
-   NORMAL CURSOR STAYS
-========================================================= */
-
-.geo-companion {
-  position: fixed;
-
-  left: 0;
-  top: 0;
-
-  z-index: 20000;
-
-  width:
-    clamp(
-      56px,
-      4vw,
-      76px
-    );
-
-  height:
-    clamp(
-      56px,
-      4vw,
-      76px
-    );
-
-  pointer-events: none;
-
-  opacity: 0;
-
-  transform:
-    translate3d(
-      -150px,
-      -150px,
-      0
-    );
+    180ms
+    cubic-bezier(.2,.75,.2,1);
 
   will-change:
     transform;
 }
 
 
-.geo-companion.is-visible {
-  opacity: .92;
+.artifact-print--ghost {
+  --artifact-angle: -1.5deg;
 }
 
 
-.geo-companion img {
+.artifact-print--iceland {
+  --artifact-angle: 1.2deg;
+}
+
+
+.artifact-print--nagpra {
+  --artifact-angle: -1deg;
+}
+
+
+
+/* actual print */
+
+.artifact-paper {
+  position: relative;
+
+  width: 100%;
+
+  aspect-ratio:
+    4 / 3;
+
+  padding:
+    clamp(
+      10px,
+      .9vw,
+      16px
+    );
+
+  overflow: hidden;
+
+  background:
+    #ead8bd;
+
+  border-radius:
+    15px 11px 17px 12px;
+
+  box-shadow:
+    inset
+    0
+    0
+    0
+    2px
+    rgba(255,255,255,.28),
+
+    inset
+    0
+    -5px
+    8px
+    rgba(111,76,54,.12),
+
+    0
+    20px
+    26px
+    rgba(3,9,18,.28);
+}
+
+
+.artifact-paper::before,
+.artifact-paper::after {
+  content: "";
+
+  position: absolute;
+
+  z-index: 5;
+
+  width: 54px;
+  height: 17px;
+
+  background:
+    rgba(238,220,193,.82);
+
+  border:
+    1px dashed
+    rgba(128,87,61,.28);
+
+  box-shadow:
+    0 2px 4px
+    rgba(0,0,0,.12);
+}
+
+
+.artifact-paper::before {
+  left: 24px;
+  top: 4px;
+
+  transform:
+    rotate(-4deg);
+}
+
+
+.artifact-paper::after {
+  right: 23px;
+  bottom: 4px;
+
+  transform:
+    rotate(4deg);
+}
+
+
+.artifact-paper img {
   width: 100%;
   height: 100%;
 
+  display: block;
+
   object-fit: contain;
 
-  transform:
-    rotate(
-      var(--companion-tilt, 0deg)
-    )
-    scale(
-      var(--companion-scale, 1)
-    );
+  background:
+    #f2eadf;
 
   transition:
-    transform 80ms linear;
+    transform 250ms ease;
+}
 
-  filter:
-    drop-shadow(
-      0 9px 9px
-      rgba(0,0,0,.26)
+
+.artifact-print:hover {
+  --artifact-scale: 1.035;
+}
+
+
+.artifact-print:hover
+.artifact-paper img {
+  transform:
+    scale(1.018);
+}
+
+
+
+/* labels */
+
+.artifact-label {
+  position: relative;
+
+  width: 88%;
+
+  margin:
+    -7px
+    auto
+    0;
+
+  padding:
+    11px
+    15px
+    12px;
+
+  z-index: 7;
+
+  background:
+    linear-gradient(
+      145deg,
+      #f4e4ca,
+      #dfc6a2
     );
+
+  border-radius:
+    12px 18px 11px 17px;
+
+  box-shadow:
+    inset
+    0
+    -3px
+    0
+    rgba(105,72,47,.1),
+
+    0
+    8px
+    14px
+    rgba(0,0,0,.17);
 }
 
 
-.companion-thread {
-  position: fixed;
+.artifact-label strong {
+  display: block;
 
-  inset: 0;
+  font-family:
+    "Archivo Black",
+    sans-serif;
 
-  z-index: 19990;
-
-  width: 100vw;
-  height: 100vh;
-
-  pointer-events: none;
-
-  opacity: 0;
-
-  overflow: visible;
-}
-
-
-.companion-thread.is-visible {
-  opacity: .9;
-}
-
-
-.companion-thread path {
-  fill: none;
-
-  stroke:
-    #d6544a;
-
-  stroke-width: 3px;
-
-  stroke-linecap: round;
-
-  filter:
-    drop-shadow(
-      0 1px 1px
-      rgba(0,0,0,.3)
+  font-size:
+    clamp(
+      .75rem,
+      1vw,
+      1.1rem
     );
+
+  line-height: 1.05;
+}
+
+
+.artifact-label span {
+  display: block;
+
+  margin-top: 5px;
+
+  font-size:
+    clamp(
+      .45rem,
+      .54vw,
+      .6rem
+    );
+
+  font-weight: 850;
+
+  letter-spacing: .08em;
+
+  opacity: .66;
 }
 
 
 
 /* =========================================================
-   DESKTOP SMALLER
+   CONTACT END
 ========================================================= */
 
-@media (max-width: 1180px) {
+.set-contact {
+  position: absolute;
 
-  .intro-copy {
-    width: 46%;
+  z-index: 10;
+
+  left: 4%;
+  right: 4%;
+  bottom: 3.3%;
+
+  min-height: 100px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 40px;
+
+  padding:
+    18px
+    24px;
+
+  background:
+    rgba(13,31,51,.82);
+
+  backdrop-filter:
+    blur(12px);
+
+  border:
+    1px dashed
+    rgba(241,223,197,.34);
+
+  border-radius:
+    27px 20px 28px 18px;
+
+  box-shadow:
+    0 15px 28px
+    rgba(0,0,0,.2);
+
+  color:
+    white;
+}
+
+
+.contact-intro span {
+  display: block;
+
+  margin-bottom: 4px;
+
+  font-size: .56rem;
+  font-weight: 850;
+
+  letter-spacing: .14em;
+
+  color:
+    #eda05c;
+}
+
+
+.contact-intro strong {
+  font-family:
+    "Archivo Black",
+    sans-serif;
+
+  font-size:
+    clamp(
+      1.2rem,
+      1.7vw,
+      2rem
+    );
+}
+
+
+.contact-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+
+  justify-content: flex-end;
+
+  gap:
+    8px
+    19px;
+}
+
+
+.contact-links a {
+  color:
+    var(--cream-light);
+
+  text-decoration: none;
+
+  font-size:
+    clamp(
+      .55rem,
+      .65vw,
+      .72rem
+    );
+
+  font-weight: 850;
+
+  letter-spacing: .08em;
+
+  border-bottom:
+    1px dashed
+    rgba(241,223,197,.35);
+
+  padding-bottom: 3px;
+}
+
+
+.contact-links a:hover {
+  color:
+    #ef9d5a;
+
+  border-color:
+    #ef9d5a;
+}
+
+
+
+/* =========================================================
+   RESPONSIVE DESKTOP
+========================================================= */
+
+@media (max-width: 1200px) {
+
+  .world-button--environment {
+    right: 4%;
   }
 
 
-  .project-ghost {
-    width: 36%;
+  .world-button--spatial {
+    right: 21%;
   }
 
 
-  .project-iceland,
-  .project-nagpra {
-    width: 29%;
-  }
-
-
-  .world-nav {
-    width: 19%;
+  .hero-identity {
+    width: 46vw;
   }
 
 }
@@ -1484,251 +1194,188 @@
 
 
 /* =========================================================
-   MOBILE / TABLET
+   MOBILE
 ========================================================= */
 
-@media (max-width: 820px) {
+@media (max-width: 800px) {
 
-  .diorama-room {
-    min-height: auto;
-
-    display: block;
-
-    padding: 0;
+  .set-home {
+    scroll-snap-type: none;
   }
 
 
-  .room-stage {
-    width: 100%;
-
-    min-height:
-      820px;
-
-    aspect-ratio: auto;
-
-    box-shadow: none;
+  .set-screen {
+    height: auto;
+    min-height: 100svh;
   }
 
 
-  .room-art {
-    object-fit: cover;
+  .hero-set {
+    min-height: 930px;
   }
 
 
-  .intro-stage {
-    min-height:
-      880px;
+  .set-background {
+    object-position:
+      56% center;
   }
 
 
-  .intro-copy {
-    left: 24px;
-    right: 24px;
-    top: 135px;
+  .hero-soft-shade {
+    background:
+      linear-gradient(
+        180deg,
+        rgba(8,22,39,.45),
+        rgba(8,22,39,.18) 38%,
+        rgba(8,22,39,.78) 100%
+      );
+  }
+
+
+  .hero-identity {
+    left: 22px;
+    right: 22px;
+    top: 85px;
 
     width: auto;
   }
 
 
-  .intro-copy h1 {
+  .hero-identity h1 {
     font-size:
       clamp(
-        3.3rem,
+        3.7rem,
         16vw,
         6rem
       );
   }
 
 
-  .intro-description {
-    width: 92%;
-  }
-
-
-  .intro-controls {
+  .world-routes {
     position: static;
   }
 
 
-  .intro-controls
-  .physical-button {
-    width: 180px;
+  .world-button {
+    width:
+      min(
+        210px,
+        55vw
+      ) !important;
 
-    left: 24px !important;
+    left: 22px !important;
     right: auto !important;
   }
 
 
-  .physical-button--enter {
-    top: 500px;
+  .world-button--environment {
+    top: 470px;
   }
 
 
-  .physical-button--resume {
-    top: 625px;
+  .world-button--spatial {
+    top: 590px;
   }
 
 
-  .physical-button--about {
-    top: 740px;
+  .world-button--cultural {
+    top: 710px;
   }
 
 
-  .intro-dragonfly,
-  .room-scroll {
+  .world-button--data {
+    top: 825px;
+  }
+
+
+  .hero-links {
     display: none;
   }
 
 
-  .material-transition {
-    margin-top: -30px;
-    margin-bottom: -30px;
+  .hero-creature,
+  .continue-down {
+    display: none;
   }
 
 
-  /* selected projects stack */
 
-  .work-stage {
-    min-height:
-      1650px;
+  /* work screen */
+
+  .work-set {
+    min-height: 1720px;
   }
 
 
-  .work-room-title {
-    top: 85px;
-    left: 24px;
+  .featured-heading {
+    position: relative;
+
+    left: auto;
+    right: auto;
+    top: auto;
+
+    padding:
+      70px
+      22px
+      20px;
+
+    display: block;
   }
 
 
-  .physical-project {
-    left: 50% !important;
-    right: auto !important;
+  .featured-heading > p {
+    margin-top: 13px;
 
+    text-align: left;
+  }
+
+
+  .artifact-table {
+    position: relative;
+
+    left: auto;
+    right: auto;
+    top: auto;
+    bottom: auto;
+
+    display: block;
+
+    padding:
+      20px
+      22px
+      200px;
+  }
+
+
+  .artifact-print {
     width:
       min(
-        380px,
-        82vw
-      ) !important;
+        480px,
+        94%
+      );
 
-    transform:
-      translateX(-50%) !important;
+    margin:
+      0 auto
+      70px;
   }
 
 
-  .project-ghost {
-    top: 270px;
+  .set-contact {
+    left: 18px;
+    right: 18px;
+    bottom: 24px;
+
+    display: block;
+
+    padding:
+      18px;
   }
 
 
-  .project-iceland {
-    top: 760px;
-  }
+  .contact-links {
+    justify-content: flex-start;
 
-
-  .project-nagpra {
-    top: 1190px;
-  }
-
-
-  .work-beetle {
-    display: none;
-  }
-
-
-  /* explore room */
-
-  .explore-stage {
-    min-height:
-      1550px;
-  }
-
-
-  .explore-title {
-    top: 80px;
-    left: 24px;
-  }
-
-
-  .world-navigation,
-  .profile-props {
-    position: static;
-  }
-
-
-  .world-nav,
-  .profile-prop {
-    width:
-      min(
-        250px,
-        68vw
-      ) !important;
-
-    left: 50% !important;
-    right: auto !important;
-
-    transform:
-      translateX(-50%) !important;
-  }
-
-
-  .world-nav--environment {
-    top: 270px;
-  }
-
-
-  .world-nav--spatial {
-    top: 480px;
-  }
-
-
-  .world-nav--cultural {
-    top: 690px;
-  }
-
-
-  .world-nav--data {
-    top: 900px;
-  }
-
-
-  .profile-prop {
-    width:
-      min(
-        185px,
-        50vw
-      ) !important;
-  }
-
-
-  .profile-prop--experience {
-    top: 1110px;
-  }
-
-
-  .profile-prop--about {
-    top: 1230px;
-  }
-
-
-  .profile-prop--contact {
-    top: 1350px;
-  }
-
-
-  .profile-prop--resume {
-    display: none;
-  }
-
-
-  .explore-waterbug,
-  .explore-footer-mark {
-    display: none;
-  }
-
-
-  .geo-companion,
-  .companion-thread {
-    display: none !important;
+    margin-top: 17px;
   }
 
 }
@@ -1741,24 +1388,21 @@
 
 @media (prefers-reduced-motion: reduce) {
 
-  .intro-dragonfly,
-  .room-scroll i {
-    animation: none !important;
+  html {
+    scroll-behavior: auto;
   }
 
 
-  .room-stage,
-  .physical-button,
-  .physical-project,
-  .physical-project__frame,
-  .physical-project__screen img {
+  .hero-creature {
+    animation: none;
+  }
+
+
+  .set-background,
+  .world-button,
+  .artifact-print,
+  .artifact-paper img {
     transition: none !important;
-  }
-
-
-  .geo-companion,
-  .companion-thread {
-    display: none !important;
   }
 
 }
