@@ -4,204 +4,224 @@ title: Home
 description: Geography, GIS, environmental research, cultural resources, and spatial analysis portfolio by Bryan Ramos-Morales.
 ---
 
-<div class="handmade-home" id="handmade-home">
+<div class="soft-world-home" id="soft-world-home">
 
   <!-- =====================================================
-       FIXED HANDMADE WORLD
+       HERO — THE WEBSITE OPENS INSIDE THE HANDMADE WORLD
   ====================================================== -->
 
-  <div class="handmade-world" aria-hidden="true">
-    <div class="handmade-world__image" data-parallax="0.18"></div>
-    <div class="handmade-world__wash"></div>
-    <div class="handmade-world__grain"></div>
+  <section class="soft-hero" id="top">
 
     <img
-      class="ambient ambient--dragonfly"
+      class="soft-hero__scene"
+      src="{{ '/assets/art/bg-alt-sunset-floating-islands.png' | relative_url }}"
+      alt=""
+      aria-hidden="true"
+    >
+
+    <div class="soft-hero__local-shade" aria-hidden="true"></div>
+
+    <img
+      class="hero-dragonfly"
       src="{{ '/assets/art/creature-resin-dragonfly.png' | relative_url }}"
       alt=""
-      data-depth="0.55"
+      aria-hidden="true"
     >
 
-    <img
-      class="ambient ambient--moth"
-      src="{{ '/assets/art/creature-field-moth.png' | relative_url }}"
-      alt=""
-      data-depth="0.35"
-    >
-  </div>
+    <div class="soft-hero__copy soft-reveal">
 
+      <p class="soft-eyebrow">
+        GEOGRAPHY · GIS · ENVIRONMENTAL RESOURCES
+      </p>
 
-  <!-- =====================================================
-       HERO
-  ====================================================== -->
+      <h1 class="soft-title">
+        <span>BRYAN</span>
+        <span>RAMOS-MORALES</span>
+      </h1>
 
-  <section class="world-hero" aria-labelledby="home-title">
+      <p class="soft-intro">
+        GIS, environmental geography, cultural resources,
+        cartography, and spatial research.
+      </p>
 
-    <div class="world-hero__inner">
+      <div class="soft-actions">
 
-      <div class="hero-copy reveal">
+        <a
+          class="soft-button soft-button--cream"
+          href="#selected-work"
+        >
+          Explore work
+        </a>
 
-        <div class="hero-kicker">
-          GEOGRAPHY · GIS · ENVIRONMENTAL RESOURCES
-        </div>
+        <a
+          class="soft-button soft-button--resin"
+          href="{{ '/resume.html' | relative_url }}"
+        >
+          Résumé ↗
+        </a>
 
-        <h1 class="hero-title" id="home-title">
-          <span>BRYAN</span>
-          <span>RAMOS-MORALES</span>
-        </h1>
-
-        <p class="hero-lead">
-          Geography and Environmental Resources student building work across GIS,
-          environmental analysis, cultural resources, cartography, and spatial research.
-        </p>
-
-        <div class="hero-actions">
-
-          <a
-            class="world-button world-button--primary"
-            href="#selected-work"
-          >
-            Explore selected work
-          </a>
-
-          <a
-            class="world-button"
-            href="{{ '/resume.html' | relative_url }}"
-          >
-            Résumé ↗
-          </a>
-
-        </div>
-
-        <div class="hero-tags" aria-label="Focus areas">
-          <span>GIS</span>
-          <span>Environmental Geography</span>
-          <span>Cultural Resources</span>
-          <span>Cartography</span>
-        </div>
-
-      </div>
-
-
-      <div class="hero-note reveal" aria-hidden="true">
-        <span class="hero-note__line"></span>
-        <span>FIELD / MAP / SYSTEM</span>
       </div>
 
     </div>
+
+
+    <div class="hero-field-note soft-reveal" aria-hidden="true">
+      <span>FIELD</span>
+      <i></i>
+      <span>MAP</span>
+      <i></i>
+      <span>SYSTEM</span>
+    </div>
+
+
+    <a
+      class="soft-scroll-cue"
+      href="#selected-work"
+      aria-label="Scroll to selected work"
+    >
+      <span>SCROLL</span>
+      <i></i>
+    </a>
 
   </section>
 
 
   <!-- =====================================================
-       SELECTED WORK
+       CLOTH / RESIN TRANSITION
+  ====================================================== -->
+
+  <div class="hero-transition" aria-hidden="true">
+
+    <img
+      src="{{ '/assets/art/seam-geographic-fabric-river.png' | relative_url }}"
+      alt=""
+    >
+
+  </div>
+
+
+  <!-- =====================================================
+       SELECTED WORK — OBJECTS INSIDE A LANDSCAPE
   ====================================================== -->
 
   <section
-    class="selected-world"
+    class="soft-workscape"
     id="selected-work"
-    aria-labelledby="selected-title"
+    aria-labelledby="selected-work-title"
   >
 
-    <div class="world-section-head reveal">
+    <img
+      class="soft-workscape__scene"
+      src="{{ '/assets/art/bg-main-handmade-world.png' | relative_url }}"
+      alt=""
+      aria-hidden="true"
+    >
+
+    <div class="soft-workscape__fade" aria-hidden="true"></div>
+
+
+    <header class="workscape-heading soft-reveal">
+
+      <span class="soft-section-number">
+        01
+      </span>
 
       <div>
-        <span class="world-section-index">01</span>
-        <h2 id="selected-title">Selected work</h2>
+
+        <p class="soft-eyebrow">
+          SELECTED WORK
+        </p>
+
+        <h2 id="selected-work-title">
+          Work inside the landscape.
+        </h2>
+
       </div>
 
-      <p>
-        Three projects that best show how I work across environmental systems,
-        GIS, and cultural-resource communication.
-      </p>
-
-    </div>
+    </header>
 
 
     <!-- ===================================================
-         GHOST RIVERS — MAIN INTERACTIVE REVEAL
+         GHOST RIVERS
     ==================================================== -->
 
     <article
-      class="peel-project reveal"
-      data-reveal-card
+      class="project-object project-object--ghost soft-reveal"
+      data-physical-project
+      data-reveal-project
     >
 
       <a
-        class="peel-project__link"
+        class="project-object__link"
         href="{{ '/projects/ghost-rivers-governed-land/' | relative_url }}"
-        aria-label="View Ghost Rivers and Governed Land case study"
+        aria-label="View Ghost Rivers and Governed Land"
       >
 
-        <div class="peel-project__poster-wrap">
+        <div class="ghost-object">
+
+          <div class="ghost-object__poster">
+
+            <img
+              src="{{ '/ghost-rivers-governed-land-poster-2026.png' | relative_url }}"
+              alt="Ghost Rivers and Governed Land GIS poster"
+            >
+
+          </div>
+
 
           <img
-            class="peel-project__poster"
-            src="{{ '/ghost-rivers-governed-land-poster-2026.png' | relative_url }}"
-            alt="Ghost Rivers and Governed Land GIS poster"
+            class="ghost-layer ghost-layer--base"
+            src="{{ '/assets/art/reveal-base.png' | relative_url }}"
+            alt=""
+            aria-hidden="true"
+          >
+
+
+          <img
+            class="ghost-layer ghost-layer--river"
+            src="{{ '/assets/art/reveal-river.png' | relative_url }}"
+            alt=""
+            aria-hidden="true"
+          >
+
+
+          <img
+            class="ghost-layer ghost-layer--details"
+            src="{{ '/assets/art/reveal-details.png' | relative_url }}"
+            alt=""
+            aria-hidden="true"
+          >
+
+
+          <img
+            class="ghost-layer ghost-layer--flap"
+            src="{{ '/assets/art/reveal-flap.png' | relative_url }}"
+            alt=""
+            aria-hidden="true"
           >
 
         </div>
 
 
-        <!-- BASE TERRAIN -->
+        <div class="project-caption project-caption--ghost">
 
-        <img
-          class="peel-layer peel-layer--base"
-          src="{{ '/assets/art/reveal-base.png' | relative_url }}"
-          alt=""
-          aria-hidden="true"
-        >
-
-
-        <!-- RESIN RIVER -->
-
-        <img
-          class="peel-layer peel-layer--river"
-          src="{{ '/assets/art/reveal-river.png' | relative_url }}"
-          alt=""
-          aria-hidden="true"
-        >
-
-
-        <!-- REACTIVE DETAILS -->
-
-        <img
-          class="peel-layer peel-layer--details"
-          src="{{ '/assets/art/reveal-details.png' | relative_url }}"
-          alt=""
-          aria-hidden="true"
-        >
-
-
-        <!-- PEELING FLAP -->
-
-        <img
-          class="peel-layer peel-layer--flap"
-          src="{{ '/assets/art/reveal-flap.png' | relative_url }}"
-          alt=""
-          aria-hidden="true"
-          data-reveal-flap
-        >
-
-
-        <div class="peel-project__copy">
-
-          <span class="project-number">
-            01 / ENVIRONMENTAL GEOGRAPHY
+          <span class="material-label">
+            ENVIRONMENTAL GEOGRAPHY · GIS
           </span>
 
           <h3>
-            Ghost Rivers &amp; Governed Land
+            Ghost Rivers &amp;<br>
+            Governed Land
           </h3>
 
           <p>
-            Historic landscape, flood risk, water districts, and the geography
-            still shaping Stanislaus County.
+            Historic landscape, modern flood risk,
+            water management, and the geography
+            still carried by Stanislaus County.
           </p>
 
-          <span class="project-open">
-            Open case study ↗
+          <span class="project-enter">
+            OPEN CASE STUDY ↗
           </span>
 
         </div>
@@ -212,41 +232,45 @@ description: Geography, GIS, environmental research, cultural resources, and spa
 
 
     <!-- ===================================================
-         SECONDARY PROJECTS
+         ICELAND
     ==================================================== -->
 
-    <div class="secondary-projects">
-
-
-      <!-- ICELAND -->
+    <article
+      class="project-object project-object--iceland soft-reveal"
+      data-physical-project
+    >
 
       <a
-        class="material-project reveal"
+        class="project-object__link"
         href="{{ '/projects/iceland-volcanic-glacial-systems/' | relative_url }}"
-        data-material-card
+        aria-label="View Iceland Volcanic and Glacial Systems"
       >
 
-        <div class="material-project__image-shell">
+        <div class="organic-frame organic-frame--iceland">
+
+          <div class="organic-frame__window">
+
+            <img
+              src="{{ '/iceland-volcanic-glacial-systems-enhanced.png' | relative_url }}"
+              alt="Iceland volcanic and glacial systems GIS poster"
+            >
+
+          </div>
 
           <img
-            class="material-project__image"
-            src="{{ '/iceland-volcanic-glacial-systems-enhanced.png' | relative_url }}"
-            alt="Iceland volcanic and glacial systems GIS poster"
+            class="organic-frame__art"
+            src="{{ '/assets/art/frame-root-river-ecology.png' | relative_url }}"
+            alt=""
+            aria-hidden="true"
           >
 
         </div>
 
-        <img
-          class="material-project__frame"
-          src="{{ '/assets/art/frame-root-river-ecology.png' | relative_url }}"
-          alt=""
-          aria-hidden="true"
-        >
 
-        <div class="material-project__copy">
+        <div class="project-caption project-caption--iceland">
 
-          <span>
-            02 / PHYSICAL GEOGRAPHY + GIS
+          <span class="material-label material-label--blue">
+            PHYSICAL GEOGRAPHY · GIS
           </span>
 
           <h3>
@@ -254,46 +278,61 @@ description: Geography, GIS, environmental research, cultural resources, and spa
           </h3>
 
           <p>
-            Volcanoes, glaciers, geothermal features, tectonic structure,
-            and spatial analysis.
+            Volcanoes, glaciers, geothermal features,
+            tectonic structure, and spatial analysis.
           </p>
+
+          <span class="project-enter">
+            OPEN CASE STUDY ↗
+          </span>
 
         </div>
 
       </a>
 
+    </article>
 
-      <!-- NAGPRA -->
+
+    <!-- ===================================================
+         NAGPRA
+    ==================================================== -->
+
+    <article
+      class="project-object project-object--nagpra soft-reveal"
+      data-physical-project
+    >
 
       <a
-        class="material-project reveal"
+        class="project-object__link"
         href="{{ '/projects/stanislaus-nagpra-website/' | relative_url }}"
-        data-material-card
+        aria-label="View Stanislaus State NAGPRA Website project"
       >
 
-        <div
-          class="material-project__image-shell material-project__image-shell--cultural"
-        >
+        <div class="organic-frame organic-frame--nagpra">
+
+          <div class="organic-frame__window">
+
+            <img
+              src="{{ '/stanislaus-nagpra-landing-page.png' | relative_url }}"
+              alt="Stanislaus State NAGPRA website"
+            >
+
+          </div>
 
           <img
-            class="material-project__image"
-            src="{{ '/stanislaus-nagpra-landing-page.png' | relative_url }}"
-            alt="Stanislaus State NAGPRA website screenshot"
+            class="organic-frame__art"
+            src="{{ '/assets/art/frame-cultural-map-collage.png' | relative_url }}"
+            alt=""
+            aria-hidden="true"
           >
 
         </div>
 
-        <img
-          class="material-project__frame"
-          src="{{ '/assets/art/frame-cultural-map-collage.png' | relative_url }}"
-          alt=""
-          aria-hidden="true"
-        >
 
-        <div class="material-project__copy">
+        <div class="project-caption project-caption--nagpra">
 
-          <span>
-            03 / CULTURAL RESOURCES
+          <span class="material-label material-label--orange">
+            CULTURAL RESOURCES
           </span>
 
           <h3>
@@ -301,36 +340,59 @@ description: Geography, GIS, environmental research, cultural resources, and spa
           </h3>
 
           <p>
-            Public-facing information architecture, educational resources,
-            and ongoing content maintenance.
+            Public-facing information architecture,
+            educational resources, and ongoing
+            content maintenance.
           </p>
+
+          <span class="project-enter">
+            OPEN CASE STUDY ↗
+          </span>
 
         </div>
 
       </a>
 
-    </div>
+    </article>
+
+
+    <!-- AMBIENT CREATURES -->
+
+    <img
+      class="world-creature world-creature--moth"
+      src="{{ '/assets/art/creature-field-moth.png' | relative_url }}"
+      alt=""
+      aria-hidden="true"
+    >
+
+    <img
+      class="world-creature world-creature--caterpillar"
+      src="{{ '/assets/art/creature-contour-caterpillar.png' | relative_url }}"
+      alt=""
+      aria-hidden="true"
+    >
 
   </section>
 
 
   <!-- =====================================================
-       GEOGRAPHIC SEAM TRANSITION
+       GIANT PHYSICAL SEAM
   ====================================================== -->
 
   <div
-    class="geographic-seam"
-    id="geographic-seam"
+    class="soft-seam"
+    id="soft-seam"
     aria-hidden="true"
   >
 
     <img
+      class="soft-seam__art"
       src="{{ '/assets/art/seam-geographic-fabric-river.png' | relative_url }}"
       alt=""
     >
 
     <img
-      class="seam-beetle"
+      class="soft-seam__beetle"
       src="{{ '/assets/art/creature-topographic-beetle.png' | relative_url }}"
       alt=""
     >
@@ -339,190 +401,202 @@ description: Geography, GIS, environmental research, cultural resources, and spa
 
 
   <!-- =====================================================
-       EXPLORE BY AREA
+       EXPLORE — NO CARDS
   ====================================================== -->
 
   <section
-    class="areas-world"
-    aria-labelledby="areas-title"
+    class="soft-paths"
+    aria-labelledby="explore-title"
   >
 
-    <div class="world-section-head reveal">
+    <img
+      class="soft-paths__scene"
+      src="{{ '/assets/art/bg-alt-handmade-fieldwork-detailed.png' | relative_url }}"
+      alt=""
+      aria-hidden="true"
+    >
 
-      <div>
-        <span class="world-section-index">02</span>
-        <h2 id="areas-title">Explore by area</h2>
-      </div>
-
-      <p>
-        The full portfolio stays organized underneath the strange stuff.
-      </p>
-
-    </div>
+    <div class="soft-paths__veil" aria-hidden="true"></div>
 
 
-    <div class="area-grid">
+    <div class="soft-paths__inner">
 
+      <header class="paths-heading soft-reveal">
 
-      <!-- ENVIRONMENTAL GEOGRAPHY -->
-
-      <a
-        class="area-patch area-patch--env reveal"
-        href="{{ '/environmental-geography.html' | relative_url }}"
-      >
-
-        <span class="area-patch__index">
-          01
-        </span>
-
-        <h3>
-          Environmental Geography
-        </h3>
-
-        <p>
-          Water, hazards, landscapes, climate, and physical systems.
-        </p>
-
-        <span class="area-patch__arrow">
-          ↗
-        </span>
-
-      </a>
-
-
-      <!-- SPATIAL ANALYSIS -->
-
-      <a
-        class="area-patch area-patch--spatial reveal"
-        href="{{ '/geography-spatial-analysis.html' | relative_url }}"
-      >
-
-        <span class="area-patch__index">
+        <span class="soft-section-number">
           02
         </span>
 
-        <h3>
-          Geography &amp; Spatial Analysis
-        </h3>
+        <div>
 
-        <p>
-          Mapping, distribution, spatial relationships, and cartography.
-        </p>
+          <p class="soft-eyebrow">
+            EXPLORE THE WORK
+          </p>
 
-        <span class="area-patch__arrow">
-          ↗
-        </span>
+          <h2 id="explore-title">
+            Follow a direction.
+          </h2>
 
-      </a>
+        </div>
+
+      </header>
 
 
-      <!-- CULTURAL RESOURCES -->
-
-      <a
-        class="area-patch area-patch--cultural reveal"
-        href="{{ '/cultural-resources.html' | relative_url }}"
+      <nav
+        class="stitched-path-list"
+        aria-label="Portfolio areas"
       >
 
-        <span class="area-patch__index">
-          03
-        </span>
+        <a
+          class="stitched-path stitched-path--environment soft-reveal"
+          href="{{ '/environmental-geography.html' | relative_url }}"
+        >
 
-        <h3>
-          Cultural Resources
-        </h3>
+          <span class="stitched-path__number">
+            01
+          </span>
 
-        <p>
-          NAGPRA, historical geography, public communication,
-          and interpretation.
-        </p>
+          <span class="stitched-path__name">
+            Environmental Geography
+          </span>
 
-        <span class="area-patch__arrow">
-          ↗
-        </span>
+          <span class="stitched-path__small">
+            WATER · LANDSCAPES · CLIMATE · HAZARDS
+          </span>
 
-      </a>
+          <span class="stitched-path__arrow">
+            ↗
+          </span>
 
-
-      <!-- DATA -->
-
-      <a
-        class="area-patch area-patch--data reveal"
-        href="{{ '/data-programming.html' | relative_url }}"
-      >
-
-        <span class="area-patch__index">
-          04
-        </span>
-
-        <h3>
-          Data &amp; Programming
-        </h3>
-
-        <p>
-          Python, ArcPy, automation, and technical work as it develops.
-        </p>
-
-        <span class="area-patch__status">
-          IN DEVELOPMENT
-        </span>
-
-        <span class="area-patch__arrow">
-          ↗
-        </span>
-
-      </a>
+        </a>
 
 
-    </div>
+        <a
+          class="stitched-path stitched-path--spatial soft-reveal"
+          href="{{ '/geography-spatial-analysis.html' | relative_url }}"
+        >
 
-  </section>
+          <span class="stitched-path__number">
+            02
+          </span>
 
+          <span class="stitched-path__name">
+            Geography &amp; Spatial Analysis
+          </span>
 
-  <!-- =====================================================
-       END / PROFESSIONAL PATHS
-  ====================================================== -->
+          <span class="stitched-path__small">
+            GIS · CARTOGRAPHY · SPATIAL RELATIONSHIPS
+          </span>
 
-  <section class="home-end reveal">
+          <span class="stitched-path__arrow">
+            ↗
+          </span>
 
-    <div>
-
-      <span class="home-end__label">
-        WORK / FIELD / QUESTIONS
-      </span>
-
-      <h2>
-        Want the clean version of me?
-      </h2>
-
-      <p>
-        The résumé, experience page, and contact page are still
-        straightforward when you need them.
-      </p>
-
-    </div>
+        </a>
 
 
-    <div class="home-end__actions">
+        <a
+          class="stitched-path stitched-path--cultural soft-reveal"
+          href="{{ '/cultural-resources.html' | relative_url }}"
+        >
 
-      <a
-        class="world-button world-button--primary"
-        href="{{ '/professional-experience.html' | relative_url }}"
-      >
-        Experience
-      </a>
+          <span class="stitched-path__number">
+            03
+          </span>
 
-      <a
-        class="world-button"
-        href="{{ '/contact.html' | relative_url }}"
-      >
-        Contact ↗
-      </a>
+          <span class="stitched-path__name">
+            Cultural Resources
+          </span>
+
+          <span class="stitched-path__small">
+            NAGPRA · HISTORY · PUBLIC COMMUNICATION
+          </span>
+
+          <span class="stitched-path__arrow">
+            ↗
+          </span>
+
+        </a>
+
+
+        <a
+          class="stitched-path stitched-path--data soft-reveal"
+          href="{{ '/data-programming.html' | relative_url }}"
+        >
+
+          <span class="stitched-path__number">
+            04
+          </span>
+
+          <span class="stitched-path__name">
+            Data &amp; Programming
+          </span>
+
+          <span class="stitched-path__small">
+            PYTHON · ARCPY · AUTOMATION · DEVELOPING
+          </span>
+
+          <span class="stitched-path__arrow">
+            ↗
+          </span>
+
+        </a>
+
+      </nav>
 
     </div>
 
 
     <img
-      class="home-end__moth"
+      class="paths-waterbug"
+      src="{{ '/assets/art/creature-water-bug.png' | relative_url }}"
+      alt=""
+      aria-hidden="true"
+    >
+
+  </section>
+
+
+  <!-- =====================================================
+       END
+  ====================================================== -->
+
+  <section class="soft-ending">
+
+    <div class="soft-ending__inner soft-reveal">
+
+      <p class="soft-eyebrow">
+        BRYAN RAMOS-MORALES
+      </p>
+
+      <h2>
+        Geography through maps,<br>
+        systems, fieldwork, and people.
+      </h2>
+
+      <div class="soft-actions">
+
+        <a
+          class="soft-button soft-button--cream"
+          href="{{ '/professional-experience.html' | relative_url }}"
+        >
+          Experience
+        </a>
+
+        <a
+          class="soft-button soft-button--resin"
+          href="{{ '/contact.html' | relative_url }}"
+        >
+          Contact ↗
+        </a>
+
+      </div>
+
+    </div>
+
+
+    <img
+      class="ending-moth"
       src="{{ '/assets/art/creature-field-moth.png' | relative_url }}"
       alt=""
       aria-hidden="true"
@@ -532,26 +606,17 @@ description: Geography, GIS, environmental research, cultural resources, and spa
 
 
   <!-- =====================================================
-       CURSOR THREAD
+       CUSTOM PHYSICAL CURSOR
   ====================================================== -->
 
   <svg
-    class="cursor-thread"
-    id="cursor-thread"
+    class="probe-thread"
+    id="probe-thread"
     aria-hidden="true"
-    viewBox="0 0 100 100"
-    preserveAspectRatio="none"
   >
-    <path
-      id="cursor-thread-path"
-      d=""
-    ></path>
+    <path id="probe-thread-path"></path>
   </svg>
 
-
-  <!-- =====================================================
-       GEOGRAPHIC PROBE CURSOR
-  ====================================================== -->
 
   <div
     class="geo-probe"
@@ -566,7 +631,6 @@ description: Geography, GIS, environmental research, cultural resources, and spa
     >
 
   </div>
-
 
 </div>
 
