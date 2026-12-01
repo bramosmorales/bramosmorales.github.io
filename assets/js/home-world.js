@@ -9,6 +9,7 @@
   if (!home) return;
 
 
+
   const finePointer =
     window
       .matchMedia(
@@ -35,7 +36,7 @@
 
 
   /* =======================================================
-     SCENE PARALLAX
+     VERY LIGHT BACKGROUND DEPTH
   ======================================================= */
 
   home
@@ -73,13 +74,13 @@
 
           screen.style.setProperty(
             "--scene-x",
-            `${x * -2.2}px`
+            `${x * -1.6}px`
           );
 
 
           screen.style.setProperty(
             "--scene-y",
-            `${y * -1.7}px`
+            `${y * -1.2}px`
           );
 
         }
@@ -109,7 +110,7 @@
 
 
   /* =======================================================
-     SOFT BUTTON PHYSICS
+     SOFT PHYSICAL NAVIGATION
   ======================================================= */
 
   home
@@ -147,25 +148,25 @@
 
           button.style.setProperty(
             "--move-x",
-            `${x * 6}px`
+            `${x * 7}px`
           );
 
 
           button.style.setProperty(
             "--move-y",
-            `${y * 5}px`
+            `${y * 6}px`
           );
 
 
           button.style.setProperty(
             "--tilt-y",
-            `${x * 6}deg`
+            `${x * 7}deg`
           );
 
 
           button.style.setProperty(
             "--tilt-x",
-            `${y * -4.5}deg`
+            `${y * -5}deg`
           );
 
         }
@@ -236,7 +237,7 @@
 
 
   /* =======================================================
-     PROJECT ARTIFACT DEPTH
+     PROJECT PRINT DEPTH
   ======================================================= */
 
   home
@@ -274,13 +275,13 @@
 
           artifact.style.setProperty(
             "--artifact-tilt-y",
-            `${x * 3.2}deg`
+            `${x * 3.4}deg`
           );
 
 
           artifact.style.setProperty(
             "--artifact-tilt-x",
-            `${y * -2.6}deg`
+            `${y * -2.8}deg`
           );
 
 
@@ -334,7 +335,9 @@
 
 
   /* =======================================================
-     DRAGONFLY REACTION
+     DRAGONFLY
+
+     REACTS TO POINTER LOCATION WITHOUT CHASING IT.
   ======================================================= */
 
   const hero =
@@ -383,19 +386,19 @@
 
         creature.style.setProperty(
           "--fly-x",
-          `${x * 22}px`
+          `${x * 28}px`
         );
 
 
         creature.style.setProperty(
           "--fly-y",
-          `${y * 15}px`
+          `${y * 18}px`
         );
 
 
         creature.style.setProperty(
           "--fly-rotate",
-          `${x * 9 - 3}deg`
+          `${x * 10 - 3}deg`
         );
 
       }
