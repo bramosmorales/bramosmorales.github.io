@@ -2,32 +2,29 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
 <title>Bryan Ramos-Morales | Portfolio</title>
 
-<meta name="description"
-      content="The geography, GIS, environmental research and cultural resources portfolio of Bryan Ramos-Morales.">
+<meta name="description" content="Geography, GIS, environmental research and cultural resources. An interactive handmade portfolio by Bryan Ramos-Morales.">
 
-<link rel="preload" as="image"
-      href="assets/room/room-home-clean.png">
+<link rel="preload" as="image" href="assets/room-home-clean.png">
+<link rel="preload" as="image" href="assets/transition-fabric-teal.png">
 
 <style>
 
-/* ========================================
-   01. FOUNDATION
-======================================== */
+/* =========================================
+   01 — FOUNDATION
+========================================= */
 
 :root {
     --teal: #174d50;
-    --cream: #f5dfbc;
-    --ink: #493128;
-    --gold: #ffca79;
+    --cream: #f8e4c6;
+    --ink: #54392d;
 
-    --fabric: url("assets/room/transition-fabric-teal.png");
-
-    color-scheme: light;
+    --fabric: url("assets/transition-fabric-teal.png");
 }
 
 * {
@@ -50,6 +47,7 @@ body {
 button,
 a {
     -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
 }
 
 button {
@@ -58,24 +56,24 @@ button {
 }
 
 a {
-    color: inherit;
     text-decoration: none;
+    color: inherit;
 }
 
 
-/* ========================================
-   02. THE ROOM
-======================================== */
+/* =========================================
+   02 — THE PHYSICAL ROOM
+========================================= */
 
 .world {
+    position: relative;
     width: 100%;
     height: 100svh;
-
     display: grid;
     place-items: center;
 }
 
-.scene {
+.room {
     position: relative;
 
     width: min(100vw, calc(100svh * 1816 / 866));
@@ -91,85 +89,91 @@ a {
     position: absolute;
     inset: 0;
 
+    display: block;
+
     width: 100%;
     height: 100%;
 
     object-fit: contain;
 
-    pointer-events: none;
     user-select: none;
+    pointer-events: none;
 }
 
 
-/* ========================================
-   03. IDENTITY ON THE WALL
-======================================== */
+/* =========================================
+   03 — PERSONAL IDENTITY
+========================================= */
 
 .identity {
     position: absolute;
 
-    left: 12.1%;
+    left: 12%;
     top: 24%;
-    width: 13.2%;
+    width: 13.5%;
 
     color: var(--ink);
+
     z-index: 2;
 }
 
 .identity .discipline {
     font-family: system-ui, sans-serif;
-    font-size: .69cqw;
+
+    font-size: .68cqw;
     font-weight: 650;
-    line-height: 1.55;
+
+    letter-spacing: .12em;
+    line-height: 1.6;
 
     text-transform: uppercase;
-    letter-spacing: .13em;
 
-    margin: 0 0 .8cqw;
+    margin: 0 0 .85cqw;
 
-    color: #684c3c;
+    color: #72503d;
 }
 
 .identity h1 {
     font-family: Georgia, serif;
 
-    font-size: 2.85cqw;
-    font-weight: 700;
+    font-size: 3cqw;
     line-height: .98;
+
+    font-weight: 700;
     letter-spacing: -.065em;
 
     margin: 0;
 
     text-shadow:
-        0 1px 0 #ffead088,
-        1px 2px 2px #80513926;
+        0 1px 0 #ffe5c5,
+        1px 2px 3px #653b2725;
 }
 
 .identity h1 span {
     display: block;
 
-    font-size: .56em;
-    line-height: 1.2;
-    letter-spacing: -.04em;
+    font-size: .51em;
+    line-height: 1.3;
+    letter-spacing: -.045em;
 
-    margin-top: .35cqw;
+    margin-top: .3cqw;
 
     white-space: nowrap;
 }
 
 .identity .description {
-    font-size: .87cqw;
-    line-height: 1.5;
+    font-size: .85cqw;
+    line-height: 1.55;
 
-    margin: .85cqw 0 0;
+    margin: .9cqw 0 0;
 
-    color: #65493b;
+    color: #65483b;
 }
 
 
-/* ========================================
-   04. PHYSICAL NAVIGATION OBJECTS
-======================================== */
+/* =========================================
+   04 — INTERACTIVE PHYSICAL OBJECTS
+========================================= */
 
 .prop {
     position: absolute;
@@ -181,72 +185,77 @@ a {
     transform: translate(-50%, -100%);
 
     display: block;
-    isolation: isolate;
 
     z-index: 4;
+    isolation: isolate;
 
     outline: none;
-    touch-action: manipulation;
 }
 
-/* Soft contact shadow */
+/* Natural contact shadow */
 
 .prop::before {
     content: "";
 
     position: absolute;
 
-    left: 13%;
-    right: 13%;
+    left: 9%;
+    right: 9%;
     bottom: -1%;
-    height: 8%;
 
-    background: #35201870;
+    height: 10%;
+
+    background: #35201680;
 
     border-radius: 50%;
-    filter: blur(.35cqw);
+
+    filter: blur(.4cqw);
 
     z-index: -1;
 
     transition:
-        transform .45s ease,
-        opacity .45s ease;
+        opacity .4s ease,
+        transform .4s ease;
 }
 
-/* Quiet, warm ambient light */
+/* Soft ambient illumination */
 
 .prop::after {
     content: "";
 
     position: absolute;
-
-    inset: -9%;
+    inset: -12%;
 
     background: radial-gradient(
-        ellipse at center,
-        #ffdf9b55 0%,
-        #ffc87915 46%,
+        ellipse,
+        #ffe2ad70 0%,
+        #ffc77c22 40%,
         transparent 72%
     );
 
-    opacity: .25;
+    opacity: .4;
+
     z-index: -2;
 
     pointer-events: none;
 
-    animation: breathing-light 6s ease-in-out infinite;
+    animation: warm-breathing 6s ease-in-out infinite;
     animation-delay: var(--delay, 0s);
 }
 
-@keyframes breathing-light {
+@keyframes warm-breathing {
+
     0%, 100% {
-        opacity: .18;
+        opacity: .25;
     }
 
     50% {
-        opacity: .66;
+        opacity: .8;
     }
 }
+
+
+/* The object itself */
 
 .prop img {
     display: block;
@@ -254,65 +263,131 @@ a {
     width: 100%;
     height: auto;
 
-    user-select: none;
     pointer-events: none;
+    user-select: none;
 
-    transform: rotate(var(--rest-angle, 0deg));
-    transform-origin: 50% 85%;
+    transform-origin: 50% 90%;
+
+    transform:
+        perspective(900px)
+        rotateX(var(--tilt, 0deg))
+        rotate(var(--angle, 0deg));
 
     filter:
-        drop-shadow(0 .25cqw .25cqw #35201755)
-        drop-shadow(0 0 .18cqw #ffe4ad55);
+        brightness(1.035)
+        drop-shadow(0 .25cqw .24cqw #33211965)
+        drop-shadow(0 0 .16cqw #ffdfae55);
 
     transition:
-        transform .45s cubic-bezier(.2,.75,.25,1.25),
+        transform .5s cubic-bezier(.18,.75,.25,1.2),
         filter .35s ease;
 }
 
-/* Shared active appearance */
+
+/* =========================================
+   05 — OBJECT PLACEMENT
+========================================= */
+
+/* Terrarium — pedestal */
+
+.terrarium {
+    --x: 29.7%;
+    --y: 58.8%;
+    --w: 8.8%;
+
+    --delay: -1s;
+    --angle: 0deg;
+    --hover-angle: 1deg;
+}
+
+/* Map — central desk */
+
+.map {
+    --x: 62.2%;
+    --y: 64.4%;
+    --w: 26%;
+
+    --delay: -3s;
+    --tilt: 24deg;
+    --angle: -1deg;
+    --hover-angle: -2deg;
+}
+
+/* Archival bundle — right table */
+
+.archive {
+    --x: 91.3%;
+    --y: 69%;
+    --w: 13.3%;
+
+    --delay: -4.2s;
+    --angle: -2deg;
+    --hover-angle: 1deg;
+}
+
+/* Personal journal — armchair */
+
+.journal {
+    --x: 15.5%;
+    --y: 82.5%;
+    --w: 10.4%;
+
+    --delay: -2.4s;
+    --angle: -8deg;
+    --hover-angle: -5deg;
+}
+
+
+/* =========================================
+   06 — PHYSICAL HOVER RESPONSES
+========================================= */
 
 .prop:is(:focus-visible, .preview) {
-    z-index: 10;
+    z-index: 12;
 }
 
 .prop:is(:focus-visible, .preview) img {
     transform:
-        translateY(-.55cqw)
+        perspective(900px)
+        translateY(-.7cqw)
+        rotateX(var(--tilt, 0deg))
         rotate(var(--hover-angle, 0deg))
-        scale(1.06);
+        scale(1.075);
 
     filter:
-        brightness(1.06)
-        drop-shadow(0 .7cqw .5cqw #35201777)
-        drop-shadow(0 0 .7cqw #ffdf9b88);
+        brightness(1.13)
+        drop-shadow(0 .7cqw .5cqw #35201785)
+        drop-shadow(0 0 .6cqw #ffdda6aa);
 }
 
 .prop:is(:focus-visible, .preview)::after {
-    opacity: 1;
     animation: none;
+    opacity: 1;
 }
 
 @media (hover: hover) {
 
     .prop:hover {
-        z-index: 10;
+        z-index: 12;
     }
 
     .prop:hover img {
         transform:
-            translateY(-.55cqw)
+            perspective(900px)
+            translateY(-.7cqw)
+            rotateX(var(--tilt, 0deg))
             rotate(var(--hover-angle, 0deg))
-            scale(1.06);
+            scale(1.075);
 
         filter:
-            brightness(1.06)
-            drop-shadow(0 .7cqw .5cqw #35201777)
-            drop-shadow(0 0 .7cqw #ffdf9b88);
+            brightness(1.13)
+            drop-shadow(0 .7cqw .5cqw #35201785)
+            drop-shadow(0 0 .6cqw #ffdda6aa);
     }
 
     .prop:hover::before {
-        transform: scale(.87);
-        opacity: .5;
+        opacity: .55;
+        transform: scale(.88);
     }
 
     .prop:hover::after {
@@ -321,106 +396,42 @@ a {
     }
 }
 
-.prop:focus-visible,
-.hotspot:focus-visible {
-    outline: 2px dashed #fff0c5;
-    outline-offset: 5px;
-    border-radius: 12px;
-}
 
-
-/* ========================================
-   05. OBJECT PLACEMENT
-======================================== */
-
-/* Environmental research */
-
-.terrarium {
-    --x: 29.7%;
-    --y: 58.4%;
-    --w: 8%;
-
-    --delay: -1s;
-    --hover-angle: 1deg;
-}
-
-/* Maps and GIS */
-
-.map {
-    --x: 62.1%;
-    --y: 64.8%;
-    --w: 28.8%;
-
-    --delay: -3s;
-    --hover-angle: -1deg;
-}
-
-/* Adjusted tabletop perspective */
-
-.map img {
-    aspect-ratio: 3.65 / 1;
-    object-fit: fill;
-}
-
-/* Cultural resources */
-
-.archive {
-    --x: 91.5%;
-    --y: 68.5%;
-    --w: 12.7%;
-
-    --delay: -4.5s;
-    --hover-angle: 2deg;
-}
-
-/* Personal journal */
-
-.journal {
-    --x: 15.1%;
-    --y: 83%;
-    --w: 9.1%;
-
-    --delay: -2s;
-    --rest-angle: -9deg;
-    --hover-angle: -5deg;
-}
-
-
-/* ========================================
-   06. HOVER TEXT — NO BOXES
-======================================== */
+/* =========================================
+   07 — INVISIBLE NAVIGATION LABELS
+========================================= */
 
 .object-label {
     position: absolute;
 
     left: 50%;
-    bottom: -2.1cqw;
+    bottom: -2.2cqw;
 
     transform:
-        translate(-50%, 6px)
-        scale(.95);
+        translate(-50%, .45cqw)
+        scale(.97);
 
     opacity: 0;
 
-    color: #fff2d5;
+    color: #fff2d8;
 
     font-family: Georgia, serif;
-    font-size: 1.05cqw;
     font-weight: 700;
+    font-size: 1.18cqw;
 
-    white-space: nowrap;
     text-align: center;
+    white-space: nowrap;
 
     text-shadow:
-        0 1px 2px #2b1e17,
-        0 2px 5px #2b1e17,
-        0 0 10px #2b1e17;
+        0 1px 2px #281a12,
+        0 2px 5px #281a12,
+        0 0 12px #281a12;
 
     pointer-events: none;
 
     transition:
-        opacity .25s ease,
-        transform .35s cubic-bezier(.2,.7,.2,1);
+        opacity .23s ease,
+        transform .35s ease;
 
     z-index: 20;
 }
@@ -440,10 +451,14 @@ a {
     }
 }
 
+.archive .object-label {
+    font-size: 1.05cqw;
+}
 
-/* ========================================
-   07. PRESS AND RELEASE
-======================================== */
+
+/* =========================================
+   08 — PHYSICAL CLICK RESPONSE
+========================================= */
 
 .prop.selected img {
     animation: physical-press .42s ease forwards;
@@ -452,46 +467,62 @@ a {
 @keyframes physical-press {
 
     0% {
-        transform: scale(1.06);
+        transform:
+            perspective(900px)
+            rotateX(var(--tilt, 0deg))
+            rotate(var(--angle, 0deg))
+            scale(1.07);
     }
 
     35% {
-        transform: scale(.95, .93);
+        transform:
+            perspective(900px)
+            rotateX(var(--tilt, 0deg))
+            rotate(var(--angle, 0deg))
+            scale(.96, .94);
     }
 
     72% {
         transform:
-            translateY(-.45cqw)
-            scale(1.07, 1.04);
+            perspective(900px)
+            translateY(-.5cqw)
+            rotateX(var(--tilt, 0deg))
+            rotate(var(--angle, 0deg))
+            scale(1.065);
     }
 
     100% {
-        transform: scale(1.015);
+        transform:
+            perspective(900px)
+            rotateX(var(--tilt, 0deg))
+            rotate(var(--angle, 0deg))
+            scale(1.015);
     }
 }
 
 
-/* ========================================
-   08. EMBEDDED ROOM INTERACTIONS
-======================================== */
+/* =========================================
+   09 — OBJECTS BUILT INTO THE ROOM
+========================================= */
 
 .hotspot {
     position: absolute;
 
     display: block;
 
-    border: 0;
     padding: 0;
+    border: 0;
 
     background: transparent;
 
     z-index: 5;
 
     outline: none;
-    touch-action: manipulation;
+
+    cursor: pointer;
 }
 
-/* Physical mailbox */
+/* Mailbox */
 
 .mail {
     left: 3%;
@@ -502,38 +533,47 @@ a {
     border-radius: 45% 45% 14% 14%;
 }
 
-/* Existing brass astronomical instrument */
+/* Brass astronomical instrument */
 
 .index-object {
     left: 91.7%;
     top: 14%;
-    width: 5.6%;
+    width: 5.7%;
     height: 15%;
 
     border-radius: 50%;
 }
+
+/* Localized light */
 
 .mail::before,
 .index-object::before {
     content: "";
 
     position: absolute;
-    inset: -12%;
+    inset: -15%;
 
     border-radius: 50%;
 
     background: radial-gradient(
         ellipse,
-        #ffcf7e55,
-        transparent 72%
+        #ffe0a266,
+        transparent 70%
     );
 
-    opacity: .25;
+    opacity: .3;
 
     mix-blend-mode: screen;
-    pointer-events: none;
 
-    animation: breathing-light 7s ease-in-out infinite;
+    animation: warm-breathing 7s ease-in-out infinite;
+
+    pointer-events: none;
+}
+
+.mail:is(:focus-visible, .preview)::before,
+.index-object:focus-visible::before {
+    animation: none;
+    opacity: 1;
 }
 
 @media (hover: hover) {
@@ -543,20 +583,18 @@ a {
         animation: none;
         opacity: 1;
     }
-
-    .mail:hover,
-    .index-object:hover {
-        filter: brightness(1.15);
-    }
 }
 
-/* Amber crystal beneath the terrarium */
+
+/* =========================================
+   10 — INTERACTIVE CRYSTALS
+========================================= */
 
 .crystal {
     left: 27.1%;
     top: 65%;
     width: 4.8%;
-    height: 11.4%;
+    height: 11.5%;
 
     border-radius: 50%;
 }
@@ -565,20 +603,21 @@ a {
     content: "";
 
     position: absolute;
-    inset: -60%;
+    inset: -65%;
 
     background: radial-gradient(
         ellipse,
-        #ffdc9ccc 0%,
-        #ffc35a66 24%,
-        #ffae3020 45%,
+        #ffedc9dd 0%,
+        #ffba6277 22%,
+        #ff97332e 43%,
         transparent 72%
     );
 
     mix-blend-mode: screen;
 
     opacity: 0;
-    transition: opacity .65s ease;
+
+    transition: opacity .7s ease;
 
     pointer-events: none;
 }
@@ -591,14 +630,14 @@ a {
 @media (hover: hover) {
 
     .crystal:hover::after {
-        opacity: .75;
+        opacity: .7;
     }
 }
 
 
-/* ========================================
-   09. THE LITTLE BELLS
-======================================== */
+/* =========================================
+   11 — LITTLE BRASS BELLS
+========================================= */
 
 .bell-one {
     left: 14.5%;
@@ -618,9 +657,7 @@ a {
     content: "";
 
     position: absolute;
-    inset: -45%;
-
-    border-radius: 50%;
+    inset: -40%;
 
     background: radial-gradient(
         ellipse,
@@ -628,15 +665,18 @@ a {
         transparent 70%
     );
 
+    border-radius: 50%;
+
     opacity: 0;
-    pointer-events: none;
 
     transition: opacity .3s ease;
+
+    pointer-events: none;
 }
 
 .bell.ringing::after,
 .bell:focus-visible::after {
-    opacity: .85;
+    opacity: 1;
 }
 
 @media (hover: hover) {
@@ -649,25 +689,26 @@ a {
 .bell-particle {
     position: absolute;
 
-    width: .55cqw;
-    height: .55cqw;
+    width: .35cqw;
+    height: .35cqw;
 
     border-radius: 50%;
 
-    background: #ffe3a4;
+    background: #ffe7b8;
 
-    box-shadow: 0 0 .6cqw #ffcb75;
+    box-shadow: 0 0 .5cqw #ffcf91;
 
     pointer-events: none;
+
     z-index: 25;
 
-    animation: bell-spark .95s ease-out forwards;
+    animation: bell-spark 1s ease-out forwards;
 }
 
 @keyframes bell-spark {
 
     0% {
-        transform: translate(0, 0) scale(.3);
+        transform: translate(0, 0) scale(.2);
         opacity: 0;
     }
 
@@ -685,21 +726,23 @@ a {
 }
 
 
-/* ========================================
-   10. HANDMADE PORTFOLIO INDEX
-======================================== */
+/* =========================================
+   12 — PORTFOLIO INDEX
+========================================= */
 
 .index-dialog {
-    width: min(390px, 88vw);
+    width: min(410px, 90vw);
     max-height: 85svh;
 
-    padding: 28px;
+    overflow: auto;
 
-    border: 2px solid #c9a776;
-    border-radius: 17px 21px 16px 22px;
+    padding: 32px;
 
-    outline: 2px dashed #d4b38a;
-    outline-offset: -9px;
+    border: 3px solid #c9a776;
+    border-radius: 19px 24px 18px 23px;
+
+    outline: 2px dashed #dcb990;
+    outline-offset: -10px;
 
     background:
         var(--teal)
@@ -708,16 +751,16 @@ a {
 
     color: var(--cream);
 
-    box-shadow: 0 18px 60px #14282699;
+    box-shadow: 0 20px 60px #142826aa;
 }
 
 .index-dialog::backdrop {
-    background: #152b2b88;
+    background: #132c2c99;
 }
 
 .index-dialog h2 {
-    font-size: 27px;
-    margin: 0 0 18px;
+    font-size: 29px;
+    margin: 0 0 16px;
 }
 
 .index-dialog nav {
@@ -726,18 +769,21 @@ a {
 }
 
 .index-dialog nav a {
-    padding: 12px 0;
+    padding: 13px 0;
 
     border-bottom: 1px dashed #e3c7a655;
 
     font-size: 17px;
 
-    transition: color .2s;
+    transition:
+        color .2s ease,
+        transform .2s ease;
 }
 
 .index-dialog nav a:hover,
 .index-dialog nav a:focus-visible {
-    color: #ffbf79;
+    color: #ffca86;
+    transform: translateX(4px);
 }
 
 .close-index {
@@ -747,16 +793,17 @@ a {
     right: 15px;
 
     border: 0;
+
     background: transparent;
     color: var(--cream);
 
-    font-size: 25px;
+    font-size: 27px;
 }
 
 
-/* ========================================
-   11. FABRIC SCENE TRANSITION
-======================================== */
+/* =========================================
+   13 — PHYSICAL FABRIC TRANSITIONS
+========================================= */
 
 .scene-transition {
     position: fixed;
@@ -769,7 +816,7 @@ a {
     visibility: hidden;
     pointer-events: none;
 
-    --edge-width: 17.5svh;
+    --edge-width: clamp(65px, 19svh, 220px);
 }
 
 .scene-transition.visible {
@@ -783,12 +830,12 @@ a {
     top: -1%;
     bottom: -1%;
 
-    width: calc(50% + var(--edge-width) * .65);
+    width: calc(50% + var(--edge-width) * .55);
 
     will-change: transform;
 
     transition:
-        transform .72s cubic-bezier(.65,.04,.22,1);
+        transform .78s cubic-bezier(.64,.03,.23,1);
 }
 
 .curtain::before {
@@ -805,34 +852,38 @@ a {
 
 .curtain-left {
     left: 0;
+
     transform: translateX(-115%);
 }
 
 .curtain-right {
     right: 0;
+
     transform: translateX(115%);
 
-    transition-delay: .055s;
+    transition-delay: .05s;
 }
 
 .curtain-left::before {
-    right: calc(var(--edge-width) * .36);
+    right: calc(var(--edge-width) * .45);
 }
 
 .curtain-right::before {
-    left: calc(var(--edge-width) * .36);
+    left: calc(var(--edge-width) * .45);
 }
 
 .curtain-edge {
     position: absolute;
 
     top: 0;
-    height: 100%;
-    width: auto;
 
-    max-width: none;
+    width: var(--edge-width);
+    height: 100%;
+
+    object-fit: fill;
 
     pointer-events: none;
+    user-select: none;
 }
 
 .curtain-left .curtain-edge {
@@ -847,7 +898,10 @@ a {
     transform: translateX(0);
 }
 
-/* The embroidered Earth */
+
+/* =========================================
+   14 — EMBROIDERED EARTH
+========================================= */
 
 .earth-emblem {
     position: absolute;
@@ -855,79 +909,144 @@ a {
     left: 50%;
     top: 50%;
 
-    width: clamp(125px, 18vw, 245px);
-
-    transform:
-        translate(-50%, -46%)
-        scale(.7)
-        rotate(-10deg);
+    width: clamp(130px, 17vw, 250px);
 
     opacity: 0;
 
+    transform:
+        translate(-50%, -45%)
+        scale(.6)
+        rotate(-12deg);
+
     pointer-events: none;
 
-    filter: drop-shadow(0 10px 14px #082e3188);
+    filter: drop-shadow(0 9px 12px #092e3288);
 
     transition:
         opacity .25s ease,
-        transform .5s cubic-bezier(.18,.8,.25,1.3);
+        transform .5s cubic-bezier(.2,.8,.25,1.25);
 }
 
 .scene-transition.closed .earth-emblem {
+    opacity: 1;
+
     transform:
         translate(-50%, -50%)
         scale(1)
-        rotate(3deg);
+        rotate(0deg);
 
-    opacity: 1;
-
-    transition-delay: .46s;
-}
-
-.scene-transition.closed .earth-emblem img {
-    animation: earth-rock 2s ease-in-out infinite;
+    transition-delay: .5s;
 }
 
 .earth-emblem img {
     display: block;
+
     width: 100%;
     height: auto;
+}
+
+.scene-transition.closed .earth-emblem img {
+    animation: earth-rock 2.2s ease-in-out infinite;
 }
 
 @keyframes earth-rock {
 
     0%, 100% {
-        transform: rotate(-3deg);
+        transform: rotate(-4deg) translateY(0);
     }
 
     50% {
-        transform: rotate(3deg);
+        transform: rotate(4deg) translateY(-4px);
     }
 }
 
+.skip-intro {
+    position: absolute;
 
-/* ========================================
-   12. MOBILE AND ACCESSIBILITY
-======================================== */
+    right: 24px;
+    bottom: 24px;
 
-.mobile-index {
+    padding: 8px 0;
+
+    border: 0;
+    border-bottom: 1px solid #eed9b9;
+
+    background: transparent;
+    color: var(--cream);
+
+    font: 14px system-ui, sans-serif;
+
+    display: none;
+
+    z-index: 110;
+}
+
+.scene-transition.intro .skip-intro {
+    display: block;
+}
+
+
+/* =========================================
+   15 — KEYBOARD ACCESSIBILITY
+========================================= */
+
+.prop:focus-visible,
+.hotspot:focus-visible,
+.mobile-index:focus-visible {
+    outline: 2px dashed #ffe4b9;
+    outline-offset: 5px;
+    border-radius: 12px;
+}
+
+
+/* =========================================
+   16 — MOBILE
+========================================= */
+
+.mobile-index,
+.mobile-identity {
     display: none;
 }
 
 @media (orientation: portrait),
        (max-width: 700px) {
 
-    .scene {
+    .room {
         width: 100vw;
     }
 
-    .identity .description {
+    .identity {
         display: none;
     }
 
-    .object-label {
-        font-size: clamp(11px, 1.5cqw, 16px);
-        bottom: -3cqw;
+    .mobile-identity {
+        display: block;
+
+        position: absolute;
+
+        left: 8%;
+        right: 8%;
+        top: max(8%, env(safe-area-inset-top));
+
+        color: var(--cream);
+
+        text-align: center;
+    }
+
+    .mobile-identity h2 {
+        font-size: clamp(25px, 6vw, 42px);
+        line-height: 1.1;
+
+        margin: 0 0 10px;
+    }
+
+    .mobile-identity p {
+        font-family: system-ui, sans-serif;
+        font-size: 12px;
+
+        letter-spacing: .08em;
+
+        margin: 0;
     }
 
     .mobile-index {
@@ -936,33 +1055,53 @@ a {
 
         position: fixed;
 
-        bottom: max(22px, env(safe-area-inset-bottom));
+        bottom: max(12%, env(safe-area-inset-bottom));
         left: 50%;
 
         transform: translateX(-50%);
 
-        width: 54px;
-        height: 54px;
+        width: 64px;
+        height: 64px;
 
-        border: 2px dashed #c6a274;
+        padding: 0;
+
+        border: 2px dashed #dfbc90;
         border-radius: 50%;
 
-        background: var(--teal) var(--fabric) center / cover;
+        background:
+            var(--teal)
+            var(--fabric)
+            center / cover;
+
         color: var(--cream);
 
-        box-shadow: 0 5px 14px #102a2b88;
+        box-shadow: 0 6px 18px #102a2b99;
 
-        font-size: 27px;
+        font-size: 32px;
 
         z-index: 15;
     }
 
-    .hotspot,
-    .prop {
+    .object-label {
+        font-size: clamp(11px, 2cqw, 16px);
+        bottom: -4cqw;
+    }
+
+    .archive .object-label {
+        font-size: clamp(11px, 2cqw, 16px);
+    }
+
+    .prop,
+    .hotspot {
         min-height: 24px;
         min-width: 24px;
     }
 }
+
+
+/* =========================================
+   17 — REDUCED MOTION
+========================================= */
 
 @media (prefers-reduced-motion: reduce) {
 
@@ -972,9 +1111,11 @@ a {
         animation: none !important;
         transition: none !important;
     }
+
 }
 
 </style>
+
 </head>
 
 
@@ -982,15 +1123,21 @@ a {
 
 <main class="world">
 
-    <section class="scene"
+    <header class="mobile-identity">
+
+        <h2>Bryan Ramos-Morales</h2>
+
+        <p>Geography · GIS · Environmental Resources</p>
+
+    </header>
+
+    <section class="room"
              aria-label="Explore Bryan's handmade portfolio room">
 
-        <!-- Permanent background -->
+        <!-- Room background -->
 
         <img class="room-background"
-             src="assets/room/room-home-clean.png"
-             width="1816"
-             height="866"
+             src="assets/room-home-clean.png"
              alt=""
              fetchpriority="high"
              draggable="false">
@@ -1019,68 +1166,72 @@ a {
         </header>
 
 
-        <!-- Environmental research -->
+        <!-- Terrarium -->
 
         <a class="prop terrarium"
            href="environmental-geography.html"
-           aria-label="Environmental research">
+           aria-label="Environmental Research">
 
-            <img src="assets/room/room-terrarium.png"
+            <img src="assets/room-terrarium.png"
                  alt=""
                  draggable="false">
 
-            <span class="object-label" aria-hidden="true">
+            <span class="object-label"
+                  aria-hidden="true">
                 Environmental Research
             </span>
 
         </a>
 
 
-        <!-- Map collection -->
+        <!-- Map -->
 
         <a class="prop map"
            href="geography-spatial-analysis.html"
            aria-label="Maps and GIS">
 
-            <img src="assets/room/room-map.png"
+            <img src="assets/room-map.png"
                  alt=""
                  draggable="false">
 
-            <span class="object-label" aria-hidden="true">
+            <span class="object-label"
+                  aria-hidden="true">
                 Maps &amp; GIS
             </span>
 
         </a>
 
 
-        <!-- Cultural resources -->
+        <!-- Documents -->
 
         <a class="prop archive"
            href="cultural-resources.html"
-           aria-label="Cultural resources">
+           aria-label="Cultural Resources">
 
-            <img src="assets/room/room-archive.png"
+            <img src="assets/room-archive.png"
                  alt=""
                  draggable="false">
 
-            <span class="object-label" aria-hidden="true">
+            <span class="object-label"
+                  aria-hidden="true">
                 Cultural Resources
             </span>
 
         </a>
 
 
-        <!-- Personal journal -->
+        <!-- Journal -->
 
         <a class="prop journal"
            href="about.html"
            aria-label="About Bryan">
 
-            <img src="assets/room/room-personal-journal.png"
+            <img src="assets/room-personal-journal.png"
                  alt=""
                  draggable="false">
 
-            <span class="object-label" aria-hidden="true">
+            <span class="object-label"
+                  aria-hidden="true">
                 About Me
             </span>
 
@@ -1093,34 +1244,39 @@ a {
            href="contact.html"
            aria-label="Contact Bryan">
 
-            <span class="object-label" aria-hidden="true">
+            <span class="object-label"
+                  aria-hidden="true">
                 Contact
             </span>
 
         </a>
 
 
-        <!-- Hidden navigation index -->
+        <!-- Astronomical instrument -->
 
         <button class="hotspot index-object"
                 type="button"
                 aria-label="Open portfolio index"
                 aria-haspopup="dialog">
 
-            <span class="object-label" aria-hidden="true">
+            <span class="object-label"
+                  aria-hidden="true">
                 Explore Everything
             </span>
 
         </button>
 
 
-        <!-- Decorative interactive objects -->
+        <!-- Crystal -->
 
         <button class="hotspot crystal"
                 type="button"
                 aria-label="Illuminate the amber crystal"
                 aria-pressed="false">
         </button>
+
+
+        <!-- Bells -->
 
         <button class="hotspot bell bell-one"
                 type="button"
@@ -1137,15 +1293,13 @@ a {
 </main>
 
 
-<!-- Mobile accessibility navigation -->
+<!-- Mobile navigation -->
 
 <button class="mobile-index"
         type="button"
         aria-label="Open portfolio index"
         aria-haspopup="dialog">
-
     ✳
-
 </button>
 
 
@@ -1157,9 +1311,7 @@ a {
     <button class="close-index"
             type="button"
             aria-label="Close portfolio index">
-
         ×
-
     </button>
 
     <h2 id="index-title">Explore</h2>
@@ -1199,33 +1351,41 @@ a {
 </dialog>
 
 
-<!-- Reusable fabric scene transition -->
+<!-- Curtain transition -->
 
 <div class="scene-transition"
-     aria-hidden="true">
+     inert>
 
     <div class="curtain curtain-left">
 
         <img class="curtain-edge"
-             src="assets/room/transition-curtain-left.png"
-             alt="">
+             src="assets/transition-curtain-left.png"
+             alt=""
+             draggable="false">
 
     </div>
 
     <div class="curtain curtain-right">
 
         <img class="curtain-edge"
-             src="assets/room/transition-curtain-right.png"
-             alt="">
+             src="assets/transition-curtain-right.png"
+             alt=""
+             draggable="false">
 
     </div>
 
     <div class="earth-emblem">
 
-        <img src="assets/room/transition-earth-emblem.png"
-             alt="">
+        <img src="assets/transition-earth-emblem.png"
+             alt=""
+             draggable="false">
 
     </div>
+
+    <button class="skip-intro"
+            type="button">
+        Skip introduction
+    </button>
 
 </div>
 
@@ -1234,11 +1394,11 @@ a {
 
 (() => {
 
-    /* ========================================
-       01. INITIALIZATION
-    ======================================== */
+    /* =====================================
+       INITIALIZATION
+    ===================================== */
 
-    const scene = document.querySelector(".scene");
+    const room = document.querySelector(".room");
 
     const transition =
         document.querySelector(".scene-transition");
@@ -1246,16 +1406,33 @@ a {
     const dialog =
         document.querySelector(".index-dialog");
 
-    const reducedMotion =
+    const motionPreference =
         window.matchMedia("(prefers-reduced-motion: reduce)");
 
     let navigating = false;
+    let introActive = false;
     let audioContext = null;
+    let introTimer = null;
+    let animationVersion = 0;
 
+
+    /* =====================================
+       TRANSITION HELPERS
+    ===================================== */
 
     function resetTransition() {
 
-        transition.classList.remove("closed", "visible");
+        animationVersion++;
+
+        clearTimeout(introTimer);
+
+        transition.classList.remove(
+            "visible",
+            "closed",
+            "intro"
+        );
+
+        transition.inert = true;
 
         document.querySelectorAll(".selected")
             .forEach(element => {
@@ -1263,21 +1440,63 @@ a {
             });
 
         navigating = false;
+        introActive = false;
+    }
+
+    function showTransition() {
+
+        transition.classList.add("visible");
+        transition.inert = false;
+
+    }
+
+    function closeCurtains() {
+
+        const version = animationVersion;
+
+        showTransition();
+
+        requestAnimationFrame(() => {
+
+            requestAnimationFrame(() => {
+
+                if (version !== animationVersion) return;
+
+                transition.classList.add("closed");
+
+            });
+
+        });
+
+    }
+
+    function openCurtains() {
+
+        transition.classList.remove(
+            "closed",
+            "intro"
+        );
+
+        introActive = false;
+
+        setTimeout(resetTransition, 870);
 
     }
 
 
-    /* ========================================
-       02. PORTFOLIO INDEX
-    ======================================== */
+    /* =====================================
+       PORTFOLIO INDEX
+    ===================================== */
 
-    const openIndex = () => {
+    function openIndex() {
+
+        if (navigating || introActive) return;
 
         if (!dialog.open) {
             dialog.showModal();
         }
 
-    };
+    }
 
     document.querySelector(".index-object")
         .addEventListener("click", openIndex);
@@ -1287,20 +1506,22 @@ a {
 
     document.querySelector(".close-index")
         .addEventListener("click", () => {
+
             dialog.close();
+
         });
 
     dialog.addEventListener("click", event => {
 
         if (event.target !== dialog) return;
 
-        const rect = dialog.getBoundingClientRect();
+        const bounds = dialog.getBoundingClientRect();
 
         if (
-            event.clientX < rect.left ||
-            event.clientX > rect.right ||
-            event.clientY < rect.top ||
-            event.clientY > rect.bottom
+            event.clientX < bounds.left ||
+            event.clientX > bounds.right ||
+            event.clientY < bounds.top ||
+            event.clientY > bounds.bottom
         ) {
             dialog.close();
         }
@@ -1308,22 +1529,25 @@ a {
     });
 
 
-    /* ========================================
-       03. TOUCH PREVIEWS
-    ======================================== */
+    /* =====================================
+       TOUCH PREVIEWS
+    ===================================== */
 
     document.querySelectorAll(".prop, .mail")
         .forEach(object => {
 
-            let touch = false;
+            let touchInteraction = false;
 
             object.addEventListener("pointerdown", event => {
-                touch = event.pointerType === "touch";
+
+                touchInteraction =
+                    event.pointerType === "touch";
+
             });
 
             object.addEventListener("click", event => {
 
-                if (!touch) return;
+                if (!touchInteraction || event.detail === 0) return;
 
                 if (!object.classList.contains("preview")) {
 
@@ -1332,7 +1556,9 @@ a {
 
                     document.querySelectorAll(".preview")
                         .forEach(item => {
+
                             item.classList.remove("preview");
+
                         });
 
                     object.classList.add("preview");
@@ -1343,13 +1569,15 @@ a {
 
         });
 
-    scene.addEventListener("pointerdown", event => {
+    room.addEventListener("pointerdown", event => {
 
         if (!event.target.closest(".prop, .hotspot")) {
 
             document.querySelectorAll(".preview")
                 .forEach(item => {
+
                     item.classList.remove("preview");
+
                 });
 
         }
@@ -1357,9 +1585,9 @@ a {
     });
 
 
-    /* ========================================
-       04. PHYSICAL PAGE TRANSITIONS
-    ======================================== */
+    /* =====================================
+       PAGE NAVIGATION
+    ===================================== */
 
     document.addEventListener("click", event => {
 
@@ -1378,19 +1606,19 @@ a {
         ) return;
 
         const destination =
-            new URL(link.href, window.location.href);
+            new URL(link.href, location.href);
 
         if (
             destination.protocol !== location.protocol ||
             destination.origin !== location.origin ||
             destination.pathname === location.pathname ||
             destination.pathname.endsWith(".pdf") ||
-            reducedMotion.matches
+            motionPreference.matches
         ) return;
 
         event.preventDefault();
 
-        if (navigating) return;
+        if (navigating || introActive) return;
 
         navigating = true;
 
@@ -1398,46 +1626,34 @@ a {
             dialog.close();
         }
 
-        document.querySelectorAll(".preview")
-            .forEach(item => {
-                item.classList.remove("preview");
-            });
-
         link.classList.add("selected");
 
-        const delay =
-            link.classList.contains("prop") ? 200 : 0;
+        document.querySelectorAll(".preview")
+            .forEach(item => {
 
-        setTimeout(() => {
-
-            transition.classList.add("visible");
-
-            requestAnimationFrame(() => {
-
-                requestAnimationFrame(() => {
-
-                    transition.classList.add("closed");
-
-                });
+                item.classList.remove("preview");
 
             });
 
-        }, delay);
+        const pressDelay =
+            link.classList.contains("prop") ? 220 : 0;
+
+        setTimeout(closeCurtains, pressDelay);
 
         setTimeout(() => {
 
-            window.location.href = destination.href;
+            location.href = destination.href;
 
-        }, delay + 1050);
+        }, pressDelay + 1200);
 
         setTimeout(resetTransition, 6000);
 
     });
 
 
-    /* ========================================
-       05. AMBER CRYSTAL
-    ======================================== */
+    /* =====================================
+       CRYSTAL INTERACTION
+    ===================================== */
 
     const crystal = document.querySelector(".crystal");
 
@@ -1454,11 +1670,11 @@ a {
     });
 
 
-    /* ========================================
-       06. NATURAL BELL SOUND
-    ======================================== */
+    /* =====================================
+       BELL SOUND
+    ===================================== */
 
-    function playBell(pitch) {
+    async function playBell(pitch) {
 
         try {
 
@@ -1472,7 +1688,7 @@ a {
                 audioContext = new Audio();
             }
 
-            audioContext.resume();
+            await audioContext.resume();
 
             const now = audioContext.currentTime;
 
@@ -1490,36 +1706,40 @@ a {
                     pitch * ratio;
 
                 gain.gain.setValueAtTime(
-                    .028 / (i + 1),
+                    .0001,
                     now
                 );
 
                 gain.gain.exponentialRampToValueAtTime(
+                    .035 / (i + 1),
+                    now + .015
+                );
+
+                gain.gain.exponentialRampToValueAtTime(
                     .0001,
-                    now + .8 + i * .13
+                    now + .95 + i * .12
                 );
 
                 oscillator.connect(gain);
-
                 gain.connect(audioContext.destination);
 
                 oscillator.start(now);
-                oscillator.stop(now + 1.3);
+                oscillator.stop(now + 1.5);
 
             });
 
         } catch (error) {
 
-            // Navigation works even without audio.
+            // Audio is optional.
 
         }
 
     }
 
 
-    /* ========================================
-       07. BELL PARTICLES
-    ======================================== */
+    /* =====================================
+       BELL LIGHT AND PARTICLES
+    ===================================== */
 
     document.querySelectorAll(".bell")
         .forEach((bell, index) => {
@@ -1534,17 +1754,17 @@ a {
 
                     bell.classList.remove("ringing");
 
-                }, 650);
+                }, 750);
 
-                if (reducedMotion.matches) return;
+                if (motionPreference.matches) return;
 
                 const bounds =
                     bell.getBoundingClientRect();
 
                 const roomBounds =
-                    scene.getBoundingClientRect();
+                    room.getBoundingClientRect();
 
-                for (let i = 0; i < 5; i++) {
+                for (let i = 0; i < 6; i++) {
 
                     const particle =
                         document.createElement("span");
@@ -1563,21 +1783,21 @@ a {
 
                     particle.style.setProperty(
                         "--dx",
-                        ((i - 2) * 13) + "px"
+                        ((i - 2.5) * 12) + "px"
                     );
 
                     particle.style.setProperty(
                         "--dy",
-                        (-25 - i * 5) + "px"
+                        (-22 - i * 6) + "px"
                     );
 
-                    scene.appendChild(particle);
+                    room.appendChild(particle);
 
                     setTimeout(() => {
 
                         particle.remove();
 
-                    }, 1000);
+                    }, 1100);
 
                 }
 
@@ -1586,19 +1806,43 @@ a {
         });
 
 
-    /* ========================================
-       08. FIRST ENTRANCE
-    ======================================== */
+    /* =====================================
+       IMAGE LOADING FALLBACK
+    ===================================== */
+
+    const background =
+        document.querySelector(".room-background");
+
+    function imageFallback() {
+
+        document.querySelector(".mobile-index")
+            .style.display = "grid";
+
+        document.querySelector(".mobile-identity")
+            .style.display = "block";
+
+    }
+
+    background.addEventListener("error", imageFallback);
+
+    if (background.complete && !background.naturalWidth) {
+        imageFallback();
+    }
+
+
+    /* =====================================
+       FIRST VISIT INTRODUCTION
+    ===================================== */
 
     let firstVisit = true;
 
     try {
 
         firstVisit =
-            !sessionStorage.getItem("handmade-room-visited");
+            !sessionStorage.getItem("handmade-room-v3");
 
         sessionStorage.setItem(
-            "handmade-room-visited",
+            "handmade-room-v3",
             "true"
         );
 
@@ -1608,66 +1852,114 @@ a {
 
     }
 
-    if (firstVisit && !reducedMotion.matches) {
+    function finishIntro() {
 
-        transition.classList.add("visible", "closed");
+        if (!introActive) return;
 
-        transition.querySelectorAll(".curtain, .earth-emblem")
-            .forEach(element => {
+        introActive = false;
 
-                element.style.transition = "none";
+        clearTimeout(introTimer);
+
+        openCurtains();
+
+    }
+
+    document.querySelector(".skip-intro")
+        .addEventListener("click", finishIntro);
+
+    document.addEventListener("keydown", event => {
+
+        if (event.key === "Escape" && introActive) {
+            finishIntro();
+        }
+
+    });
+
+    if (firstVisit && !motionPreference.matches) {
+
+        introActive = true;
+
+        showTransition();
+
+        transition.classList.add(
+            "closed",
+            "intro"
+        );
+
+        const elements =
+            transition.querySelectorAll(
+                ".curtain, .earth-emblem"
+            );
+
+        elements.forEach(element => {
+
+            element.style.transition = "none";
+
+        });
+
+        requestAnimationFrame(() => {
+
+            requestAnimationFrame(() => {
+
+                elements.forEach(element => {
+
+                    element.style.transition = "";
+
+                });
 
             });
 
+        });
+
         const images = Array.from(
-            document.querySelectorAll(".scene img")
+            document.querySelectorAll(".room img")
         );
 
         const ready = Promise.allSettled(
             images.map(image => image.decode())
         );
 
-        const timeout = new Promise(resolve => {
-            setTimeout(resolve, 2500);
+        const maximumWait = new Promise(resolve => {
+            setTimeout(resolve, 3000);
         });
 
         const minimumHold = new Promise(resolve => {
-            setTimeout(resolve, 1050);
+            setTimeout(resolve, 1600);
         });
 
         Promise.all([
-            Promise.race([ready, timeout]),
+
+            Promise.race([
+                ready,
+                maximumWait
+            ]),
+
             minimumHold
-        ]).then(() => {
 
-            transition
-                .querySelectorAll(".curtain, .earth-emblem")
-                .forEach(element => {
+        ]).then(finishIntro);
 
-                    element.style.transition = "";
-
-                });
-
-            requestAnimationFrame(() => {
-
-                requestAnimationFrame(() => {
-
-                    transition.classList.remove("closed");
-
-                });
-
-            });
-
-            setTimeout(resetTransition, 850);
-
-        });
+        introTimer = setTimeout(finishIntro, 4000);
 
     }
+
+
+    /* =====================================
+       BROWSER BACK BUTTON
+    ===================================== */
 
     window.addEventListener("pageshow", event => {
 
         if (event.persisted) {
+
             resetTransition();
+
+            document.querySelectorAll(".preview")
+                .forEach(element => {
+
+                    element.classList.remove("preview");
+
+                });
+
         }
 
     });
