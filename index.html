@@ -1,451 +1,1680 @@
----
-layout: default
-title: Home
-description: Geography, GIS, environmental research, cultural resources, and spatial analysis portfolio by Bryan Ramos-Morales.
----
 
-<div class="set-home" id="set-home">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 
-  <!-- =====================================================
-       SCREEN 01 — HANDMADE WORLD
-  ====================================================== -->
+<title>Bryan Ramos-Morales | Portfolio</title>
 
-  <section class="set-screen hero-set" id="home">
+<meta name="description"
+      content="The geography, GIS, environmental research and cultural resources portfolio of Bryan Ramos-Morales.">
 
-    <img
-      class="set-background hero-background"
-      src="{{ '/assets/art/bg-hero-master.png' | relative_url }}"
-      alt=""
-      aria-hidden="true"
-    >
+<link rel="preload" as="image"
+      href="assets/room/room-home-clean.png">
 
-    <div class="hero-soft-shade" aria-hidden="true"></div>
+<style>
 
+/* ========================================
+   01. FOUNDATION
+======================================== */
 
-    <!-- ===================================================
-         IDENTITY
-    ==================================================== -->
+:root {
+    --teal: #174d50;
+    --cream: #f5dfbc;
+    --ink: #493128;
+    --gold: #ffca79;
 
-    <div class="hero-identity">
+    --fabric: url("assets/room/transition-fabric-teal.png");
 
-      <p class="set-kicker">
-        GEOGRAPHY · GIS · ENVIRONMENTAL RESOURCES
-      </p>
+    color-scheme: light;
+}
 
-      <h1>
-        <span>BRYAN</span>
-        <span>RAMOS-MORALES</span>
-      </h1>
+* {
+    box-sizing: border-box;
+}
 
-      <p class="hero-description">
-        Mapping landscapes, environmental systems,
-        cultural resources, and the relationships between them.
-      </p>
+html,
+body {
+    margin: 0;
+    width: 100%;
+    min-height: 100%;
+}
 
-    </div>
+body {
+    background: var(--teal) var(--fabric) center / cover;
+    font-family: Georgia, serif;
+    overflow: hidden;
+}
 
+button,
+a {
+    -webkit-tap-highlight-color: transparent;
+}
 
-    <!-- ===================================================
-         PHYSICAL NAVIGATION
-    ==================================================== -->
+button {
+    font: inherit;
+    cursor: pointer;
+}
 
-    <nav
-      class="world-routes"
-      aria-label="Portfolio areas"
-    >
-
-      <!-- ENVIRONMENTAL -->
-
-      <a
-        class="world-button world-button--environment"
-        href="{{ '/environmental-geography.html' | relative_url }}"
-        data-soft-button
-      >
-
-        <img
-          src="{{ '/assets/art/ui-navy-moss.png' | relative_url }}"
-          alt=""
-          aria-hidden="true"
-        >
-
-        <span>
-          <small>ENVIRONMENTAL</small>
-          <strong>GEOGRAPHY</strong>
-        </span>
-
-      </a>
+a {
+    color: inherit;
+    text-decoration: none;
+}
 
 
-      <!-- GIS -->
+/* ========================================
+   02. THE ROOM
+======================================== */
 
-      <a
-        class="world-button world-button--spatial"
-        href="{{ '/geography-spatial-analysis.html' | relative_url }}"
-        data-soft-button
-      >
+.world {
+    width: 100%;
+    height: 100svh;
 
-        <img
-          src="{{ '/assets/art/ui-layered-contour.png' | relative_url }}"
-          alt=""
-          aria-hidden="true"
-        >
+    display: grid;
+    place-items: center;
+}
 
-        <span>
-          <small>GIS &amp;</small>
-          <strong>SPATIAL ANALYSIS</strong>
-        </span>
+.scene {
+    position: relative;
 
-      </a>
+    width: min(100vw, calc(100svh * 1816 / 866));
+    aspect-ratio: 1816 / 866;
+
+    container-type: inline-size;
+
+    isolation: isolate;
+    overflow: hidden;
+}
+
+.room-background {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+
+    pointer-events: none;
+    user-select: none;
+}
 
 
-      <!-- CULTURAL -->
+/* ========================================
+   03. IDENTITY ON THE WALL
+======================================== */
 
-      <a
-        class="world-button world-button--cultural"
-        href="{{ '/cultural-resources.html' | relative_url }}"
-        data-soft-button
-      >
+.identity {
+    position: absolute;
 
-        <img
-          src="{{ '/assets/art/ui-map-fabric.png' | relative_url }}"
-          alt=""
-          aria-hidden="true"
-        >
+    left: 12.1%;
+    top: 24%;
+    width: 13.2%;
 
-        <span>
-          <small>CULTURAL</small>
-          <strong>RESOURCES</strong>
-        </span>
+    color: var(--ink);
+    z-index: 2;
+}
 
-      </a>
+.identity .discipline {
+    font-family: system-ui, sans-serif;
+    font-size: .69cqw;
+    font-weight: 650;
+    line-height: 1.55;
+
+    text-transform: uppercase;
+    letter-spacing: .13em;
+
+    margin: 0 0 .8cqw;
+
+    color: #684c3c;
+}
+
+.identity h1 {
+    font-family: Georgia, serif;
+
+    font-size: 2.85cqw;
+    font-weight: 700;
+    line-height: .98;
+    letter-spacing: -.065em;
+
+    margin: 0;
+
+    text-shadow:
+        0 1px 0 #ffead088,
+        1px 2px 2px #80513926;
+}
+
+.identity h1 span {
+    display: block;
+
+    font-size: .56em;
+    line-height: 1.2;
+    letter-spacing: -.04em;
+
+    margin-top: .35cqw;
+
+    white-space: nowrap;
+}
+
+.identity .description {
+    font-size: .87cqw;
+    line-height: 1.5;
+
+    margin: .85cqw 0 0;
+
+    color: #65493b;
+}
+
+
+/* ========================================
+   04. PHYSICAL NAVIGATION OBJECTS
+======================================== */
+
+.prop {
+    position: absolute;
+
+    left: var(--x);
+    top: var(--y);
+    width: var(--w);
+
+    transform: translate(-50%, -100%);
+
+    display: block;
+    isolation: isolate;
+
+    z-index: 4;
+
+    outline: none;
+    touch-action: manipulation;
+}
+
+/* Soft contact shadow */
+
+.prop::before {
+    content: "";
+
+    position: absolute;
+
+    left: 13%;
+    right: 13%;
+    bottom: -1%;
+    height: 8%;
+
+    background: #35201870;
+
+    border-radius: 50%;
+    filter: blur(.35cqw);
+
+    z-index: -1;
+
+    transition:
+        transform .45s ease,
+        opacity .45s ease;
+}
+
+/* Quiet, warm ambient light */
+
+.prop::after {
+    content: "";
+
+    position: absolute;
+
+    inset: -9%;
+
+    background: radial-gradient(
+        ellipse at center,
+        #ffdf9b55 0%,
+        #ffc87915 46%,
+        transparent 72%
+    );
+
+    opacity: .25;
+    z-index: -2;
+
+    pointer-events: none;
+
+    animation: breathing-light 6s ease-in-out infinite;
+    animation-delay: var(--delay, 0s);
+}
+
+@keyframes breathing-light {
+    0%, 100% {
+        opacity: .18;
+    }
+
+    50% {
+        opacity: .66;
+    }
+}
+
+.prop img {
+    display: block;
+
+    width: 100%;
+    height: auto;
+
+    user-select: none;
+    pointer-events: none;
+
+    transform: rotate(var(--rest-angle, 0deg));
+    transform-origin: 50% 85%;
+
+    filter:
+        drop-shadow(0 .25cqw .25cqw #35201755)
+        drop-shadow(0 0 .18cqw #ffe4ad55);
+
+    transition:
+        transform .45s cubic-bezier(.2,.75,.25,1.25),
+        filter .35s ease;
+}
+
+/* Shared active appearance */
+
+.prop:is(:focus-visible, .preview) {
+    z-index: 10;
+}
+
+.prop:is(:focus-visible, .preview) img {
+    transform:
+        translateY(-.55cqw)
+        rotate(var(--hover-angle, 0deg))
+        scale(1.06);
+
+    filter:
+        brightness(1.06)
+        drop-shadow(0 .7cqw .5cqw #35201777)
+        drop-shadow(0 0 .7cqw #ffdf9b88);
+}
+
+.prop:is(:focus-visible, .preview)::after {
+    opacity: 1;
+    animation: none;
+}
+
+@media (hover: hover) {
+
+    .prop:hover {
+        z-index: 10;
+    }
+
+    .prop:hover img {
+        transform:
+            translateY(-.55cqw)
+            rotate(var(--hover-angle, 0deg))
+            scale(1.06);
+
+        filter:
+            brightness(1.06)
+            drop-shadow(0 .7cqw .5cqw #35201777)
+            drop-shadow(0 0 .7cqw #ffdf9b88);
+    }
+
+    .prop:hover::before {
+        transform: scale(.87);
+        opacity: .5;
+    }
+
+    .prop:hover::after {
+        animation: none;
+        opacity: 1;
+    }
+}
+
+.prop:focus-visible,
+.hotspot:focus-visible {
+    outline: 2px dashed #fff0c5;
+    outline-offset: 5px;
+    border-radius: 12px;
+}
+
+
+/* ========================================
+   05. OBJECT PLACEMENT
+======================================== */
+
+/* Environmental research */
+
+.terrarium {
+    --x: 29.7%;
+    --y: 58.4%;
+    --w: 8%;
+
+    --delay: -1s;
+    --hover-angle: 1deg;
+}
+
+/* Maps and GIS */
+
+.map {
+    --x: 62.1%;
+    --y: 64.8%;
+    --w: 28.8%;
+
+    --delay: -3s;
+    --hover-angle: -1deg;
+}
+
+/* Adjusted tabletop perspective */
+
+.map img {
+    aspect-ratio: 3.65 / 1;
+    object-fit: fill;
+}
+
+/* Cultural resources */
+
+.archive {
+    --x: 91.5%;
+    --y: 68.5%;
+    --w: 12.7%;
+
+    --delay: -4.5s;
+    --hover-angle: 2deg;
+}
+
+/* Personal journal */
+
+.journal {
+    --x: 15.1%;
+    --y: 83%;
+    --w: 9.1%;
+
+    --delay: -2s;
+    --rest-angle: -9deg;
+    --hover-angle: -5deg;
+}
+
+
+/* ========================================
+   06. HOVER TEXT — NO BOXES
+======================================== */
+
+.object-label {
+    position: absolute;
+
+    left: 50%;
+    bottom: -2.1cqw;
+
+    transform:
+        translate(-50%, 6px)
+        scale(.95);
+
+    opacity: 0;
+
+    color: #fff2d5;
+
+    font-family: Georgia, serif;
+    font-size: 1.05cqw;
+    font-weight: 700;
+
+    white-space: nowrap;
+    text-align: center;
+
+    text-shadow:
+        0 1px 2px #2b1e17,
+        0 2px 5px #2b1e17,
+        0 0 10px #2b1e17;
+
+    pointer-events: none;
+
+    transition:
+        opacity .25s ease,
+        transform .35s cubic-bezier(.2,.7,.2,1);
+
+    z-index: 20;
+}
+
+.prop:is(:focus-visible, .preview) .object-label,
+.hotspot:is(:focus-visible, .preview) .object-label {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+}
+
+@media (hover: hover) {
+
+    .prop:hover .object-label,
+    .hotspot:hover .object-label {
+        opacity: 1;
+        transform: translate(-50%, 0) scale(1);
+    }
+}
+
+
+/* ========================================
+   07. PRESS AND RELEASE
+======================================== */
+
+.prop.selected img {
+    animation: physical-press .42s ease forwards;
+}
+
+@keyframes physical-press {
+
+    0% {
+        transform: scale(1.06);
+    }
+
+    35% {
+        transform: scale(.95, .93);
+    }
+
+    72% {
+        transform:
+            translateY(-.45cqw)
+            scale(1.07, 1.04);
+    }
+
+    100% {
+        transform: scale(1.015);
+    }
+}
+
+
+/* ========================================
+   08. EMBEDDED ROOM INTERACTIONS
+======================================== */
+
+.hotspot {
+    position: absolute;
+
+    display: block;
+
+    border: 0;
+    padding: 0;
+
+    background: transparent;
+
+    z-index: 5;
+
+    outline: none;
+    touch-action: manipulation;
+}
+
+/* Physical mailbox */
+
+.mail {
+    left: 3%;
+    top: 32%;
+    width: 6.4%;
+    height: 18.4%;
+
+    border-radius: 45% 45% 14% 14%;
+}
+
+/* Existing brass astronomical instrument */
+
+.index-object {
+    left: 91.7%;
+    top: 14%;
+    width: 5.6%;
+    height: 15%;
+
+    border-radius: 50%;
+}
+
+.mail::before,
+.index-object::before {
+    content: "";
+
+    position: absolute;
+    inset: -12%;
+
+    border-radius: 50%;
+
+    background: radial-gradient(
+        ellipse,
+        #ffcf7e55,
+        transparent 72%
+    );
+
+    opacity: .25;
+
+    mix-blend-mode: screen;
+    pointer-events: none;
+
+    animation: breathing-light 7s ease-in-out infinite;
+}
+
+@media (hover: hover) {
+
+    .mail:hover::before,
+    .index-object:hover::before {
+        animation: none;
+        opacity: 1;
+    }
+
+    .mail:hover,
+    .index-object:hover {
+        filter: brightness(1.15);
+    }
+}
+
+/* Amber crystal beneath the terrarium */
+
+.crystal {
+    left: 27.1%;
+    top: 65%;
+    width: 4.8%;
+    height: 11.4%;
+
+    border-radius: 50%;
+}
+
+.crystal::after {
+    content: "";
+
+    position: absolute;
+    inset: -60%;
+
+    background: radial-gradient(
+        ellipse,
+        #ffdc9ccc 0%,
+        #ffc35a66 24%,
+        #ffae3020 45%,
+        transparent 72%
+    );
+
+    mix-blend-mode: screen;
+
+    opacity: 0;
+    transition: opacity .65s ease;
+
+    pointer-events: none;
+}
+
+.crystal.lit::after,
+.crystal:focus-visible::after {
+    opacity: 1;
+}
+
+@media (hover: hover) {
+
+    .crystal:hover::after {
+        opacity: .75;
+    }
+}
+
+
+/* ========================================
+   09. THE LITTLE BELLS
+======================================== */
+
+.bell-one {
+    left: 14.5%;
+    top: 10.4%;
+    width: 2.8%;
+    height: 6.8%;
+}
+
+.bell-two {
+    left: 30.7%;
+    top: 18%;
+    width: 2.7%;
+    height: 6.6%;
+}
+
+.bell::after {
+    content: "";
+
+    position: absolute;
+    inset: -45%;
+
+    border-radius: 50%;
+
+    background: radial-gradient(
+        ellipse,
+        #ffd99399,
+        transparent 70%
+    );
+
+    opacity: 0;
+    pointer-events: none;
+
+    transition: opacity .3s ease;
+}
+
+.bell.ringing::after,
+.bell:focus-visible::after {
+    opacity: .85;
+}
+
+@media (hover: hover) {
+
+    .bell:hover::after {
+        opacity: .65;
+    }
+}
+
+.bell-particle {
+    position: absolute;
+
+    width: .55cqw;
+    height: .55cqw;
+
+    border-radius: 50%;
+
+    background: #ffe3a4;
+
+    box-shadow: 0 0 .6cqw #ffcb75;
+
+    pointer-events: none;
+    z-index: 25;
+
+    animation: bell-spark .95s ease-out forwards;
+}
+
+@keyframes bell-spark {
+
+    0% {
+        transform: translate(0, 0) scale(.3);
+        opacity: 0;
+    }
+
+    20% {
+        opacity: 1;
+    }
+
+    100% {
+        transform:
+            translate(var(--dx), var(--dy))
+            scale(.1);
+
+        opacity: 0;
+    }
+}
+
+
+/* ========================================
+   10. HANDMADE PORTFOLIO INDEX
+======================================== */
+
+.index-dialog {
+    width: min(390px, 88vw);
+    max-height: 85svh;
+
+    padding: 28px;
+
+    border: 2px solid #c9a776;
+    border-radius: 17px 21px 16px 22px;
+
+    outline: 2px dashed #d4b38a;
+    outline-offset: -9px;
+
+    background:
+        var(--teal)
+        var(--fabric)
+        center / cover;
+
+    color: var(--cream);
+
+    box-shadow: 0 18px 60px #14282699;
+}
+
+.index-dialog::backdrop {
+    background: #152b2b88;
+}
+
+.index-dialog h2 {
+    font-size: 27px;
+    margin: 0 0 18px;
+}
+
+.index-dialog nav {
+    display: flex;
+    flex-direction: column;
+}
+
+.index-dialog nav a {
+    padding: 12px 0;
+
+    border-bottom: 1px dashed #e3c7a655;
+
+    font-size: 17px;
+
+    transition: color .2s;
+}
+
+.index-dialog nav a:hover,
+.index-dialog nav a:focus-visible {
+    color: #ffbf79;
+}
+
+.close-index {
+    position: absolute;
+
+    top: 13px;
+    right: 15px;
+
+    border: 0;
+    background: transparent;
+    color: var(--cream);
+
+    font-size: 25px;
+}
+
+
+/* ========================================
+   11. FABRIC SCENE TRANSITION
+======================================== */
+
+.scene-transition {
+    position: fixed;
+    inset: 0;
+
+    z-index: 100;
+
+    overflow: hidden;
+
+    visibility: hidden;
+    pointer-events: none;
+
+    --edge-width: 17.5svh;
+}
+
+.scene-transition.visible {
+    visibility: visible;
+    pointer-events: auto;
+}
+
+.curtain {
+    position: absolute;
+
+    top: -1%;
+    bottom: -1%;
+
+    width: calc(50% + var(--edge-width) * .65);
+
+    will-change: transform;
+
+    transition:
+        transform .72s cubic-bezier(.65,.04,.22,1);
+}
+
+.curtain::before {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    background:
+        var(--teal)
+        var(--fabric)
+        center / cover;
+}
+
+.curtain-left {
+    left: 0;
+    transform: translateX(-115%);
+}
+
+.curtain-right {
+    right: 0;
+    transform: translateX(115%);
+
+    transition-delay: .055s;
+}
+
+.curtain-left::before {
+    right: calc(var(--edge-width) * .36);
+}
+
+.curtain-right::before {
+    left: calc(var(--edge-width) * .36);
+}
+
+.curtain-edge {
+    position: absolute;
+
+    top: 0;
+    height: 100%;
+    width: auto;
+
+    max-width: none;
+
+    pointer-events: none;
+}
+
+.curtain-left .curtain-edge {
+    right: 0;
+}
+
+.curtain-right .curtain-edge {
+    left: 0;
+}
+
+.scene-transition.closed .curtain {
+    transform: translateX(0);
+}
+
+/* The embroidered Earth */
+
+.earth-emblem {
+    position: absolute;
+
+    left: 50%;
+    top: 50%;
+
+    width: clamp(125px, 18vw, 245px);
+
+    transform:
+        translate(-50%, -46%)
+        scale(.7)
+        rotate(-10deg);
+
+    opacity: 0;
+
+    pointer-events: none;
+
+    filter: drop-shadow(0 10px 14px #082e3188);
+
+    transition:
+        opacity .25s ease,
+        transform .5s cubic-bezier(.18,.8,.25,1.3);
+}
+
+.scene-transition.closed .earth-emblem {
+    transform:
+        translate(-50%, -50%)
+        scale(1)
+        rotate(3deg);
+
+    opacity: 1;
+
+    transition-delay: .46s;
+}
+
+.scene-transition.closed .earth-emblem img {
+    animation: earth-rock 2s ease-in-out infinite;
+}
+
+.earth-emblem img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+@keyframes earth-rock {
+
+    0%, 100% {
+        transform: rotate(-3deg);
+    }
+
+    50% {
+        transform: rotate(3deg);
+    }
+}
+
+
+/* ========================================
+   12. MOBILE AND ACCESSIBILITY
+======================================== */
+
+.mobile-index {
+    display: none;
+}
+
+@media (orientation: portrait),
+       (max-width: 700px) {
+
+    .scene {
+        width: 100vw;
+    }
+
+    .identity .description {
+        display: none;
+    }
+
+    .object-label {
+        font-size: clamp(11px, 1.5cqw, 16px);
+        bottom: -3cqw;
+    }
+
+    .mobile-index {
+        display: grid;
+        place-items: center;
+
+        position: fixed;
+
+        bottom: max(22px, env(safe-area-inset-bottom));
+        left: 50%;
+
+        transform: translateX(-50%);
+
+        width: 54px;
+        height: 54px;
+
+        border: 2px dashed #c6a274;
+        border-radius: 50%;
+
+        background: var(--teal) var(--fabric) center / cover;
+        color: var(--cream);
+
+        box-shadow: 0 5px 14px #102a2b88;
+
+        font-size: 27px;
+
+        z-index: 15;
+    }
+
+    .hotspot,
+    .prop {
+        min-height: 24px;
+        min-width: 24px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+</style>
+</head>
+
+
+<body>
+
+<main class="world">
+
+    <section class="scene"
+             aria-label="Explore Bryan's handmade portfolio room">
+
+        <!-- Permanent background -->
+
+        <img class="room-background"
+             src="assets/room/room-home-clean.png"
+             width="1816"
+             height="866"
+             alt=""
+             fetchpriority="high"
+             draggable="false">
+
+
+        <!-- Identity -->
+
+        <header class="identity">
+
+            <p class="discipline">
+                Geography · GIS<br>
+                Environmental Resources
+            </p>
+
+            <h1>
+                Bryan
+                <span>Ramos-Morales</span>
+            </h1>
+
+            <p class="description">
+                Exploring landscapes,
+                natural systems, and
+                the stories we leave behind.
+            </p>
+
+        </header>
+
+
+        <!-- Environmental research -->
+
+        <a class="prop terrarium"
+           href="environmental-geography.html"
+           aria-label="Environmental research">
+
+            <img src="assets/room/room-terrarium.png"
+                 alt=""
+                 draggable="false">
+
+            <span class="object-label" aria-hidden="true">
+                Environmental Research
+            </span>
+
+        </a>
+
+
+        <!-- Map collection -->
+
+        <a class="prop map"
+           href="geography-spatial-analysis.html"
+           aria-label="Maps and GIS">
+
+            <img src="assets/room/room-map.png"
+                 alt=""
+                 draggable="false">
+
+            <span class="object-label" aria-hidden="true">
+                Maps &amp; GIS
+            </span>
+
+        </a>
+
+
+        <!-- Cultural resources -->
+
+        <a class="prop archive"
+           href="cultural-resources.html"
+           aria-label="Cultural resources">
+
+            <img src="assets/room/room-archive.png"
+                 alt=""
+                 draggable="false">
+
+            <span class="object-label" aria-hidden="true">
+                Cultural Resources
+            </span>
+
+        </a>
+
+
+        <!-- Personal journal -->
+
+        <a class="prop journal"
+           href="about.html"
+           aria-label="About Bryan">
+
+            <img src="assets/room/room-personal-journal.png"
+                 alt=""
+                 draggable="false">
+
+            <span class="object-label" aria-hidden="true">
+                About Me
+            </span>
+
+        </a>
+
+
+        <!-- Mailbox -->
+
+        <a class="hotspot mail"
+           href="contact.html"
+           aria-label="Contact Bryan">
+
+            <span class="object-label" aria-hidden="true">
+                Contact
+            </span>
+
+        </a>
+
+
+        <!-- Hidden navigation index -->
+
+        <button class="hotspot index-object"
+                type="button"
+                aria-label="Open portfolio index"
+                aria-haspopup="dialog">
+
+            <span class="object-label" aria-hidden="true">
+                Explore Everything
+            </span>
+
+        </button>
+
+
+        <!-- Decorative interactive objects -->
+
+        <button class="hotspot crystal"
+                type="button"
+                aria-label="Illuminate the amber crystal"
+                aria-pressed="false">
+        </button>
+
+        <button class="hotspot bell bell-one"
+                type="button"
+                aria-label="Ring the first bell">
+        </button>
+
+        <button class="hotspot bell bell-two"
+                type="button"
+                aria-label="Ring the second bell">
+        </button>
+
+    </section>
+
+</main>
+
+
+<!-- Mobile accessibility navigation -->
+
+<button class="mobile-index"
+        type="button"
+        aria-label="Open portfolio index"
+        aria-haspopup="dialog">
+
+    ✳
+
+</button>
+
+
+<!-- Portfolio index -->
+
+<dialog class="index-dialog"
+        aria-labelledby="index-title">
+
+    <button class="close-index"
+            type="button"
+            aria-label="Close portfolio index">
+
+        ×
+
+    </button>
+
+    <h2 id="index-title">Explore</h2>
+
+    <nav aria-label="Portfolio destinations">
+
+        <a href="geography-spatial-analysis.html">
+            Maps &amp; GIS
+        </a>
+
+        <a href="environmental-geography.html">
+            Environmental Research
+        </a>
+
+        <a href="cultural-resources.html">
+            Cultural Resources
+        </a>
+
+        <a href="about.html">
+            About Me
+        </a>
+
+        <a href="professional-experience.html">
+            Professional Experience
+        </a>
+
+        <a href="resume.html">
+            Résumé
+        </a>
+
+        <a href="contact.html">
+            Contact
+        </a>
 
     </nav>
 
+</dialog>
 
-    <!-- ===================================================
-         DRAGONFLY
-    ==================================================== -->
 
-    <img
-      class="hero-creature"
-      id="hero-creature"
-      src="{{ '/assets/art/creature-resin-dragonfly.png' | relative_url }}"
-      alt=""
-      aria-hidden="true"
-    >
+<!-- Reusable fabric scene transition -->
 
+<div class="scene-transition"
+     aria-hidden="true">
 
-    <!-- ===================================================
-         SECONDARY LINKS
-    ==================================================== -->
+    <div class="curtain curtain-left">
 
-    <nav
-      class="hero-secondary"
-      aria-label="Professional information"
-    >
-
-      <a href="{{ '/about.html' | relative_url }}">
-        ABOUT
-      </a>
-
-      <span>·</span>
-
-      <a href="{{ '/professional-experience.html' | relative_url }}">
-        EXPERIENCE
-      </a>
-
-      <span>·</span>
-
-      <a href="{{ '/resume.html' | relative_url }}">
-        RÉSUMÉ ↗
-      </a>
-
-    </nav>
-
-
-    <!-- ===================================================
-         SCROLL CUE
-    ==================================================== -->
-
-    <a
-      class="continue-down"
-      href="#featured-work"
-      aria-label="View selected work"
-    >
-
-      <span>
-        SELECTED WORK
-      </span>
-
-      <i aria-hidden="true"></i>
-
-    </a>
-
-  </section>
-
-
-
-  <!-- =====================================================
-       SCREEN 02 — SELECTED WORK
-  ====================================================== -->
-
-  <section
-    class="set-screen work-set"
-    id="featured-work"
-    aria-labelledby="featured-heading"
-  >
-
-    <img
-      class="set-background work-background"
-      src="{{ '/assets/art/bg-alt-handmade-fieldwork-detailed.png' | relative_url }}"
-      alt=""
-      aria-hidden="true"
-    >
-
-    <div
-      class="work-shade"
-      aria-hidden="true"
-    ></div>
-
-
-    <!-- ===================================================
-         HEADING
-    ==================================================== -->
-
-    <header class="featured-heading">
-
-      <div>
-
-        <p class="set-kicker">
-          SELECTED WORK
-        </p>
-
-        <h2 id="featured-heading">
-          Projects in the field.
-        </h2>
-
-      </div>
-
-
-      <p>
-        Selected work across environmental geography,
-        GIS, spatial analysis, and cultural resources.
-      </p>
-
-    </header>
-
-
-
-    <!-- ===================================================
-         PROJECTS
-    ==================================================== -->
-
-    <div class="artifact-table">
-
-
-      <!-- GHOST RIVERS -->
-
-      <a
-        class="artifact-print artifact-print--featured"
-        href="{{ '/projects/ghost-rivers-governed-land/' | relative_url }}"
-        data-artifact
-      >
-
-        <div class="artifact-paper">
-
-          <img
-            src="{{ '/ghost-rivers-governed-land-poster-2026.png' | relative_url }}"
-            alt="Ghost Rivers and Governed Land GIS poster"
-          >
-
-        </div>
-
-
-        <div class="artifact-label">
-
-          <span class="artifact-number">
-            01
-          </span>
-
-          <div>
-
-            <strong>
-              Ghost Rivers &amp; Governed Land
-            </strong>
-
-            <small>
-              ENVIRONMENTAL GEOGRAPHY · GIS
-            </small>
-
-          </div>
-
-          <b>
-            OPEN ↗
-          </b>
-
-        </div>
-
-      </a>
-
-
-
-      <!-- ICELAND -->
-
-      <a
-        class="artifact-print artifact-print--iceland"
-        href="{{ '/projects/iceland-volcanic-glacial-systems/' | relative_url }}"
-        data-artifact
-      >
-
-        <div class="artifact-paper">
-
-          <img
-            src="{{ '/iceland-volcanic-glacial-systems-enhanced.png' | relative_url }}"
-            alt="Iceland volcanic and glacial systems GIS poster"
-          >
-
-        </div>
-
-
-        <div class="artifact-label">
-
-          <span class="artifact-number">
-            02
-          </span>
-
-          <div>
-
-            <strong>
-              Iceland Systems
-            </strong>
-
-            <small>
-              VOLCANISM · GLACIERS · GIS
-            </small>
-
-          </div>
-
-          <b>
-            OPEN ↗
-          </b>
-
-        </div>
-
-      </a>
-
-
-
-      <!-- NAGPRA -->
-
-      <a
-        class="artifact-print artifact-print--nagpra"
-        href="{{ '/projects/stanislaus-nagpra-website/' | relative_url }}"
-        data-artifact
-      >
-
-        <div class="artifact-paper">
-
-          <img
-            src="{{ '/stanislaus-nagpra-landing-page.png' | relative_url }}"
-            alt="Stanislaus State NAGPRA website"
-          >
-
-        </div>
-
-
-        <div class="artifact-label">
-
-          <span class="artifact-number">
-            03
-          </span>
-
-          <div>
-
-            <strong>
-              NAGPRA Web Resource
-            </strong>
-
-            <small>
-              CULTURAL RESOURCES · WEB
-            </small>
-
-          </div>
-
-          <b>
-            OPEN ↗
-          </b>
-
-        </div>
-
-      </a>
+        <img class="curtain-edge"
+             src="assets/room/transition-curtain-left.png"
+             alt="">
 
     </div>
 
+    <div class="curtain curtain-right">
 
+        <img class="curtain-edge"
+             src="assets/room/transition-curtain-right.png"
+             alt="">
 
-    <!-- ===================================================
-         END / CONTACT
-    ==================================================== -->
+    </div>
 
-    <footer class="set-contact">
+    <div class="earth-emblem">
 
-      <div class="contact-name">
+        <img src="assets/room/transition-earth-emblem.png"
+             alt="">
 
-        <small>
-          BRYAN RAMOS-MORALES
-        </small>
-
-        <strong>
-          Geography · GIS · Environmental Resources
-        </strong>
-
-      </div>
-
-
-      <nav
-        class="contact-links"
-        aria-label="Profile and contact links"
-      >
-
-        <a href="{{ '/professional-experience.html' | relative_url }}">
-          EXPERIENCE
-        </a>
-
-        <a href="{{ '/about.html' | relative_url }}">
-          ABOUT
-        </a>
-
-        <a href="{{ '/resume.html' | relative_url }}">
-          RÉSUMÉ ↗
-        </a>
-
-        <a href="mailto:bramosmorales@outlook.com">
-          EMAIL ↗
-        </a>
-
-        <a
-          href="https://www.linkedin.com/in/bryan-ramos-morales-a926443ab"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          LINKEDIN ↗
-        </a>
-
-      </nav>
-
-    </footer>
-
-  </section>
+    </div>
 
 </div>
 
 
-<link
-  rel="stylesheet"
-  href="{{ '/assets/css/home-world.css' | relative_url }}"
->
+<script>
 
-<script
-  src="{{ '/assets/js/home-world.js' | relative_url }}"
-  defer
-></script>
+(() => {
+
+    /* ========================================
+       01. INITIALIZATION
+    ======================================== */
+
+    const scene = document.querySelector(".scene");
+
+    const transition =
+        document.querySelector(".scene-transition");
+
+    const dialog =
+        document.querySelector(".index-dialog");
+
+    const reducedMotion =
+        window.matchMedia("(prefers-reduced-motion: reduce)");
+
+    let navigating = false;
+    let audioContext = null;
+
+
+    function resetTransition() {
+
+        transition.classList.remove("closed", "visible");
+
+        document.querySelectorAll(".selected")
+            .forEach(element => {
+                element.classList.remove("selected");
+            });
+
+        navigating = false;
+
+    }
+
+
+    /* ========================================
+       02. PORTFOLIO INDEX
+    ======================================== */
+
+    const openIndex = () => {
+
+        if (!dialog.open) {
+            dialog.showModal();
+        }
+
+    };
+
+    document.querySelector(".index-object")
+        .addEventListener("click", openIndex);
+
+    document.querySelector(".mobile-index")
+        .addEventListener("click", openIndex);
+
+    document.querySelector(".close-index")
+        .addEventListener("click", () => {
+            dialog.close();
+        });
+
+    dialog.addEventListener("click", event => {
+
+        if (event.target !== dialog) return;
+
+        const rect = dialog.getBoundingClientRect();
+
+        if (
+            event.clientX < rect.left ||
+            event.clientX > rect.right ||
+            event.clientY < rect.top ||
+            event.clientY > rect.bottom
+        ) {
+            dialog.close();
+        }
+
+    });
+
+
+    /* ========================================
+       03. TOUCH PREVIEWS
+    ======================================== */
+
+    document.querySelectorAll(".prop, .mail")
+        .forEach(object => {
+
+            let touch = false;
+
+            object.addEventListener("pointerdown", event => {
+                touch = event.pointerType === "touch";
+            });
+
+            object.addEventListener("click", event => {
+
+                if (!touch) return;
+
+                if (!object.classList.contains("preview")) {
+
+                    event.preventDefault();
+                    event.stopPropagation();
+
+                    document.querySelectorAll(".preview")
+                        .forEach(item => {
+                            item.classList.remove("preview");
+                        });
+
+                    object.classList.add("preview");
+
+                }
+
+            });
+
+        });
+
+    scene.addEventListener("pointerdown", event => {
+
+        if (!event.target.closest(".prop, .hotspot")) {
+
+            document.querySelectorAll(".preview")
+                .forEach(item => {
+                    item.classList.remove("preview");
+                });
+
+        }
+
+    });
+
+
+    /* ========================================
+       04. PHYSICAL PAGE TRANSITIONS
+    ======================================== */
+
+    document.addEventListener("click", event => {
+
+        const link = event.target.closest("a[href]");
+
+        if (!link || event.defaultPrevented) return;
+
+        if (
+            event.button !== 0 ||
+            event.ctrlKey ||
+            event.metaKey ||
+            event.shiftKey ||
+            event.altKey ||
+            link.target ||
+            link.hasAttribute("download")
+        ) return;
+
+        const destination =
+            new URL(link.href, window.location.href);
+
+        if (
+            destination.protocol !== location.protocol ||
+            destination.origin !== location.origin ||
+            destination.pathname === location.pathname ||
+            destination.pathname.endsWith(".pdf") ||
+            reducedMotion.matches
+        ) return;
+
+        event.preventDefault();
+
+        if (navigating) return;
+
+        navigating = true;
+
+        if (dialog.open) {
+            dialog.close();
+        }
+
+        document.querySelectorAll(".preview")
+            .forEach(item => {
+                item.classList.remove("preview");
+            });
+
+        link.classList.add("selected");
+
+        const delay =
+            link.classList.contains("prop") ? 200 : 0;
+
+        setTimeout(() => {
+
+            transition.classList.add("visible");
+
+            requestAnimationFrame(() => {
+
+                requestAnimationFrame(() => {
+
+                    transition.classList.add("closed");
+
+                });
+
+            });
+
+        }, delay);
+
+        setTimeout(() => {
+
+            window.location.href = destination.href;
+
+        }, delay + 1050);
+
+        setTimeout(resetTransition, 6000);
+
+    });
+
+
+    /* ========================================
+       05. AMBER CRYSTAL
+    ======================================== */
+
+    const crystal = document.querySelector(".crystal");
+
+    crystal.addEventListener("click", () => {
+
+        const illuminated =
+            crystal.classList.toggle("lit");
+
+        crystal.setAttribute(
+            "aria-pressed",
+            String(illuminated)
+        );
+
+    });
+
+
+    /* ========================================
+       06. NATURAL BELL SOUND
+    ======================================== */
+
+    function playBell(pitch) {
+
+        try {
+
+            const Audio =
+                window.AudioContext ||
+                window.webkitAudioContext;
+
+            if (!Audio) return;
+
+            if (!audioContext) {
+                audioContext = new Audio();
+            }
+
+            audioContext.resume();
+
+            const now = audioContext.currentTime;
+
+            [1, 1.51, 2.17, 2.81].forEach((ratio, i) => {
+
+                const oscillator =
+                    audioContext.createOscillator();
+
+                const gain =
+                    audioContext.createGain();
+
+                oscillator.type = "sine";
+
+                oscillator.frequency.value =
+                    pitch * ratio;
+
+                gain.gain.setValueAtTime(
+                    .028 / (i + 1),
+                    now
+                );
+
+                gain.gain.exponentialRampToValueAtTime(
+                    .0001,
+                    now + .8 + i * .13
+                );
+
+                oscillator.connect(gain);
+
+                gain.connect(audioContext.destination);
+
+                oscillator.start(now);
+                oscillator.stop(now + 1.3);
+
+            });
+
+        } catch (error) {
+
+            // Navigation works even without audio.
+
+        }
+
+    }
+
+
+    /* ========================================
+       07. BELL PARTICLES
+    ======================================== */
+
+    document.querySelectorAll(".bell")
+        .forEach((bell, index) => {
+
+            bell.addEventListener("click", () => {
+
+                playBell(index === 0 ? 880 : 1175);
+
+                bell.classList.add("ringing");
+
+                setTimeout(() => {
+
+                    bell.classList.remove("ringing");
+
+                }, 650);
+
+                if (reducedMotion.matches) return;
+
+                const bounds =
+                    bell.getBoundingClientRect();
+
+                const roomBounds =
+                    scene.getBoundingClientRect();
+
+                for (let i = 0; i < 5; i++) {
+
+                    const particle =
+                        document.createElement("span");
+
+                    particle.className = "bell-particle";
+
+                    particle.style.left =
+                        bounds.left -
+                        roomBounds.left +
+                        bounds.width / 2 + "px";
+
+                    particle.style.top =
+                        bounds.top -
+                        roomBounds.top +
+                        bounds.height / 2 + "px";
+
+                    particle.style.setProperty(
+                        "--dx",
+                        ((i - 2) * 13) + "px"
+                    );
+
+                    particle.style.setProperty(
+                        "--dy",
+                        (-25 - i * 5) + "px"
+                    );
+
+                    scene.appendChild(particle);
+
+                    setTimeout(() => {
+
+                        particle.remove();
+
+                    }, 1000);
+
+                }
+
+            });
+
+        });
+
+
+    /* ========================================
+       08. FIRST ENTRANCE
+    ======================================== */
+
+    let firstVisit = true;
+
+    try {
+
+        firstVisit =
+            !sessionStorage.getItem("handmade-room-visited");
+
+        sessionStorage.setItem(
+            "handmade-room-visited",
+            "true"
+        );
+
+    } catch (error) {
+
+        firstVisit = false;
+
+    }
+
+    if (firstVisit && !reducedMotion.matches) {
+
+        transition.classList.add("visible", "closed");
+
+        transition.querySelectorAll(".curtain, .earth-emblem")
+            .forEach(element => {
+
+                element.style.transition = "none";
+
+            });
+
+        const images = Array.from(
+            document.querySelectorAll(".scene img")
+        );
+
+        const ready = Promise.allSettled(
+            images.map(image => image.decode())
+        );
+
+        const timeout = new Promise(resolve => {
+            setTimeout(resolve, 2500);
+        });
+
+        const minimumHold = new Promise(resolve => {
+            setTimeout(resolve, 1050);
+        });
+
+        Promise.all([
+            Promise.race([ready, timeout]),
+            minimumHold
+        ]).then(() => {
+
+            transition
+                .querySelectorAll(".curtain, .earth-emblem")
+                .forEach(element => {
+
+                    element.style.transition = "";
+
+                });
+
+            requestAnimationFrame(() => {
+
+                requestAnimationFrame(() => {
+
+                    transition.classList.remove("closed");
+
+                });
+
+            });
+
+            setTimeout(resetTransition, 850);
+
+        });
+
+    }
+
+    window.addEventListener("pageshow", event => {
+
+        if (event.persisted) {
+            resetTransition();
+        }
+
+    });
+
+})();
+
+</script>
+
+</body>
+</html>
