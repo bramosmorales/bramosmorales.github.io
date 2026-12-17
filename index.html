@@ -4,52 +4,33 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#164b4d">
 
 <title>Bryan Ramos-Morales | Portfolio</title>
 
-<meta name="description"
-content="An interactive portfolio exploring geography, GIS, environmental research, and cultural resources.">
+<meta name="description" content="An interactive portfolio exploring geography, GIS, environmental systems and cultural resources.">
 
-<link rel="preload" as="image"
-href="assets/room-home-clean-v4.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;700;800&family=Nunito+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-<link rel="preload" as="image"
-href="assets/transition-fabric-teal.png">
-
-<script>
-try {
-    if (
-        !sessionStorage.getItem("room-v4-visited") &&
-        !matchMedia("(prefers-reduced-motion: reduce)").matches
-    ) {
-        document.documentElement.classList.add("first-entrance");
-    }
-} catch (e) {}
-</script>
+<link rel="preload" as="image" href="assets/room-home-animation-clean.png">
+<link rel="preload" as="image" href="assets/transition-fabric-teal.png">
 
 <style>
 
-/* ========================================
-   01 — MATERIALS AND FOUNDATION
-======================================== */
+/* =========================================
+   01. FOUNDATION
+   ========================================= */
 
 :root {
-    --teal: #174d50;
-    --cream: #f8e4c6;
-    --ink: #50382d;
-
+    --cream: #f6e5c8;
+    --ink: #493427;
+    --teal: #164b4d;
+    --gold: #f8cf89;
     --fabric: url("assets/transition-fabric-teal.png");
-
-    --font:
-        "Aptos",
-        "Nunito Sans",
-        "Trebuchet MS",
-        system-ui,
-        sans-serif;
-
-    --cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M3 2L6 26L12 19L18 29L23 26L17 16L27 15Z' fill='%23174d50' stroke='%23f7dbb2' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M7 8L9 20L12 15L19 25M17 12L22 13' stroke='%23e9bf87' stroke-width='1' stroke-dasharray='2 2' fill='none'/%3E%3C/svg%3E") 3 2;
-
-    --cursor-active: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M3 2L6 26L12 19L18 29L23 26L17 16L27 15Z' fill='%23b86b3c' stroke='%23ffe3b5' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M7 8L9 20L12 15L19 25M17 12L22 13' stroke='%23fff0d3' stroke-width='1' stroke-dasharray='2 2' fill='none'/%3E%3C/svg%3E") 3 2;
+    --heading: "Bricolage Grotesque", Georgia, serif;
+    --body: "Nunito Sans", Arial, sans-serif;
 }
 
 * {
@@ -59,999 +40,1020 @@ try {
 html,
 body {
     margin: 0;
-    width: 100%;
     min-height: 100%;
+    background: #164b4d;
 }
 
 body {
-    font-family: var(--font);
-    background: var(--teal) var(--fabric) center / cover;
-    overflow: hidden;
-    cursor: var(--cursor), auto;
+    font-family: var(--body);
+    color: var(--cream);
+    background-image: var(--fabric);
+    background-size: cover;
+    background-attachment: fixed;
+    overflow-x: hidden;
+    cursor: url("assets/cursor-normal.png") 3 3, auto;
 }
 
-a,
-button {
-    -webkit-tap-highlight-color: transparent;
-    touch-action: manipulation;
-    cursor: var(--cursor-active), pointer;
-}
-
+button,
 a {
-    text-decoration: none;
+    font: inherit;
     color: inherit;
+    cursor: url("assets/cursor-hover.png") 3 3, pointer;
+    -webkit-tap-highlight-color: transparent;
+}
+
+button:active,
+a:active,
+body.pressing {
+    cursor: url("assets/cursor-pressed.png") 3 3, pointer;
 }
 
 button {
-    font: inherit;
+    border: 0;
+    background: none;
 }
 
-
-/* ========================================
-   02 — THE ROOM
-======================================== */
-
-.world {
-    position: relative;
-    width: 100%;
-    height: 100svh;
-    display: grid;
-    place-items: center;
+button:focus-visible,
+a:focus-visible {
+    outline: 2px dashed #f8d79b;
+    outline-offset: 6px;
 }
 
-.room {
-    position: relative;
+img {
+    display: block;
+    max-width: 100%;
+}
 
-    width: min(
-        100vw,
-        calc(100svh * 1816 / 866)
-    );
+[hidden] {
+    display: none !important;
+}
 
-    aspect-ratio: 1816 / 866;
-
-    container-type: inline-size;
-    isolation: isolate;
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
     overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
 }
 
-.room-background {
+#world {
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+/* =========================================
+   02. PHYSICAL SCENE
+   ========================================= */
+
+.stage {
+    position: relative;
+    isolation: isolate;
+    container-type: inline-size;
+
+    width: min(100vw, calc((100dvh - 46px) * var(--ratio, 2.126)));
+    aspect-ratio: var(--ratio, 2.126);
+
+    overflow: hidden;
+    background: #164b4d;
+}
+
+.scene-background,
+.scene-night {
     position: absolute;
     inset: 0;
-
-    display: block;
     width: 100%;
     height: 100%;
-
-    object-fit: contain;
-
-    pointer-events: none;
+    object-fit: fill;
     user-select: none;
-
-    /* Preserve original photographic clarity. */
-    filter: none;
-    image-rendering: auto;
+    pointer-events: none;
 }
 
+.scene-background {
+    z-index: 0;
+}
 
-/* ========================================
-   03 — PRECISE WALL TYPOGRAPHY
-======================================== */
+.scene-night {
+    z-index: 1;
+    opacity: 0;
+    transition: opacity 2.2s ease;
+}
+
+.stage.night .scene-night {
+    opacity: 1;
+}
+
+.stage-content {
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+}
+
+.scene-title {
+    position: absolute;
+    top: 5%;
+    left: 4%;
+    z-index: 12;
+    margin: 0;
+    max-width: 42%;
+    font-family: var(--heading);
+    font-size: clamp(18px, 2.7cqw, 55px);
+    line-height: 1;
+    color: #fff1d6;
+    text-shadow: 0 2px 8px #291c12,
+                 0 0 18px #291c12;
+}
+
+.scene-title small {
+    display: block;
+    font-family: var(--body);
+    font-size: .38em;
+    letter-spacing: .16em;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+}
+
+/* =========================================
+   03. HOMEPAGE TYPOGRAPHY
+   ========================================= */
 
 .identity {
     position: absolute;
-
     left: 12.1%;
-    top: 24.3%;
-    width: 12.4%;
-
+    top: 25%;
+    width: 20%;
+    color: #493427;
     z-index: 3;
-    color: var(--ink);
+    transition: color 1.8s ease;
 }
 
-.discipline {
-    margin: 0 0 .85cqw;
-
-    font-size: .68cqw;
-    font-weight: 650;
+.identity .eyebrow {
+    font-size: clamp(8px, .72cqw, 15px);
+    font-weight: 800;
+    letter-spacing: .14em;
+    text-transform: uppercase;
     line-height: 1.5;
-    letter-spacing: .085em;
 }
 
 .identity h1 {
-    margin: 0;
-
-    font-size: 2.65cqw;
+    margin: .45em 0 .35em;
+    font-family: var(--heading);
+    font-size: 3.4cqw;
     font-weight: 750;
-    line-height: 1.05;
+    line-height: .98;
     letter-spacing: -.055em;
 }
 
 .identity h1 span {
     display: block;
-
-    margin-top: .3cqw;
-
-    font-size: 1.38cqw;
-    font-weight: 700;
-    line-height: 1.2;
-    letter-spacing: -.055em;
-
-    white-space: nowrap;
+    font-size: .62em;
+    letter-spacing: -.04em;
+    margin-top: .2em;
 }
 
-.description {
-    margin: .9cqw 0 0;
-
-    font-size: .89cqw;
-    font-weight: 450;
-    line-height: 1.55;
-    text-wrap: pretty;
-}
-
-.room-invitation {
-    margin: .85cqw 0 0;
-
-    font-size: .71cqw;
+.identity p {
+    max-width: 85%;
+    font-size: .98cqw;
+    line-height: 1.65;
     font-weight: 650;
-    line-height: 1.4;
-
-    color: #79543e;
+    margin: 0;
 }
 
+.identity .invitation {
+    display: block;
+    margin-top: 1.1em;
+    font-size: .8cqw;
+    letter-spacing: .04em;
+}
 
-/* ========================================
-   04 — INTERACTIVE PHYSICAL OBJECTS
-======================================== */
+.night .identity {
+    color: #fff0d0;
+    text-shadow: 0 1px 6px #4d2819;
+}
+
+/* =========================================
+   04. INTERACTIVE PHYSICAL OBJECTS
+   ========================================= */
 
 .prop {
     position: absolute;
-
     left: var(--x);
     top: var(--y);
     width: var(--w);
-
     transform: translate(-50%, -100%);
+    padding: 0;
+    border: none;
+    background: transparent;
+    z-index: 5;
+    text-decoration: none;
+    text-align: center;
+    touch-action: manipulation;
+}
 
+.prop-visual {
+    position: relative;
     display: block;
-
-    isolation: isolate;
-    z-index: 4;
-
-    outline: none;
+    transform-origin: 50% 95%;
+    transition: transform .35s cubic-bezier(.2,.8,.2,1);
 }
 
-/* Contact shadow */
-
-.prop::before {
-    content: "";
-
-    position: absolute;
-
-    left: 12%;
-    right: 12%;
-    bottom: -1%;
-
-    height: 9%;
-    border-radius: 50%;
-
-    background: #38241988;
-    filter: blur(.35cqw);
-
-    z-index: -1;
-
-    transition:
-        opacity .35s ease,
-        transform .4s ease;
-}
-
-/* Warm halo behind each object */
-
-.prop::after {
-    content: "";
-
-    position: absolute;
-    inset: -9%;
-
-    background: radial-gradient(
-        ellipse,
-        #ffe3ad88 0%,
-        #ffd28b44 30%,
-        #ffc47618 49%,
-        transparent 73%
-    );
-
-    opacity: .6;
-    pointer-events: none;
-
-    z-index: -2;
-
-    animation: halo-breathe 6s ease-in-out infinite;
-    animation-delay: var(--delay, 0s);
-}
-
-@keyframes halo-breathe {
-    0%, 100% {
-        opacity: .4;
-    }
-
-    50% {
-        opacity: .9;
-    }
-}
-
-
-/* The physical object */
-
-.prop img {
-    display: block;
-
+.prop-visual > img {
+    position: relative;
     width: 100%;
     height: auto;
-
+    z-index: 2;
     user-select: none;
     pointer-events: none;
 
-    transform-origin: 50% 90%;
-
-    transform:
-        perspective(900px)
-        rotateX(var(--tilt, 0deg))
-        rotate(var(--angle, 0deg));
-
     filter:
-        drop-shadow(0 .25cqw .24cqw #33211965)
-        drop-shadow(0 0 .25cqw #ffdc9b66);
+        drop-shadow(0 5px 3px rgba(35,20,10,.48))
+        drop-shadow(0 0 1.5px rgba(255,228,170,.9));
 
-    transition:
-        transform .48s cubic-bezier(.2,.75,.25,1.15),
-        filter .35s ease;
+    transition: filter .3s ease;
 }
 
+/* Dimensional fragments follow the real
+   transparent silhouette of the object. */
 
-/* ========================================
-   05 — OBJECT PLACEMENT
-======================================== */
-
-.terrarium {
-    --x: 29.7%;
-    --y: 58.9%;
-    --w: 8.8%;
-
-    --delay: -1s;
-    --hover-angle: 1deg;
-}
-
-.map {
-    --x: 62.2%;
-    --y: 64.4%;
-    --w: 26%;
-
-    --delay: -3s;
-    --tilt: 24deg;
-    --angle: -1deg;
-    --hover-angle: -2deg;
-}
-
-.archive {
-    --x: 91.3%;
-    --y: 69%;
-    --w: 13.3%;
-
-    --delay: -4.2s;
-    --angle: -2deg;
-    --hover-angle: 1deg;
-}
-
-.journal {
-    --x: 15.5%;
-    --y: 82.5%;
-    --w: 10.4%;
-
-    --delay: -2.4s;
-    --angle: -8deg;
-    --hover-angle: -5deg;
-}
-
-
-/* ========================================
-   06 — TOUCHABLE HOVER RESPONSES
-======================================== */
-
-.prop:is(:focus-visible, .preview) {
-    z-index: 12;
-}
-
-.prop:is(:focus-visible, .preview) img {
-    transform:
-        perspective(900px)
-        translateY(-.55cqw)
-        rotateX(var(--tilt, 0deg))
-        rotate(var(--hover-angle, 0deg))
-        scale(1.065);
-
-    filter:
-        brightness(1.10)
-        drop-shadow(0 .55cqw .5cqw #35201785)
-        drop-shadow(0 0 .65cqw #ffdda6bb);
-}
-
-.prop:is(:focus-visible, .preview)::after {
-    animation: none;
-    opacity: 1;
-}
-
-@media (hover: hover) {
-
-    .prop:hover {
-        z-index: 12;
-    }
-
-    .prop:hover img {
-        transform:
-            perspective(900px)
-            translateY(-.55cqw)
-            rotateX(var(--tilt, 0deg))
-            rotate(var(--hover-angle, 0deg))
-            scale(1.065);
-
-        filter:
-            brightness(1.10)
-            drop-shadow(0 .55cqw .5cqw #35201785)
-            drop-shadow(0 0 .65cqw #ffdda6bb);
-    }
-
-    .prop:hover::before {
-        opacity: .55;
-        transform: scale(.88);
-    }
-
-    .prop:hover::after {
-        animation: none;
-        opacity: 1;
-    }
-}
-
-
-/* ========================================
-   07 — LABELS WITHOUT BOXES
-======================================== */
-
-.object-label {
+.prop-visual::before,
+.prop-visual::after {
+    content: "";
     position: absolute;
-
-    left: 50%;
-    bottom: -1.8cqw;
-
-    transform: translate(-50%, 5px);
-
-    opacity: 0;
-
-    color: #fff3dc;
-
-    font-size: 1.02cqw;
-    font-weight: 700;
-    letter-spacing: .015em;
-
-    text-align: center;
-    white-space: nowrap;
-
-    text-shadow:
-        0 1px 2px #281a12,
-        0 2px 6px #281a12,
-        0 0 12px #281a12;
-
+    inset: 0;
     pointer-events: none;
 
-    transition:
-        opacity .2s ease,
-        transform .28s ease;
+    -webkit-mask: var(--sprite) center / contain no-repeat;
+    mask: var(--sprite) center / contain no-repeat;
 
-    z-index: 20;
+    z-index: 1;
 }
 
-.prop:is(:focus-visible, .preview) .object-label,
-.hotspot:is(:focus-visible, .preview) .object-label {
-    opacity: 1;
-    transform: translate(-50%, 0);
-}
+.prop-visual::before {
+    background: var(--fracture-a, #69d7ca);
+    opacity: .65;
+    transform: translate(-2px, 1px) scale(1.015);
 
-@media (hover: hover) {
-
-    .prop:hover .object-label,
-    .hotspot:hover .object-label {
-        opacity: 1;
-        transform: translate(-50%, 0);
-    }
-}
-
-
-/* ========================================
-   08 — PHYSICAL CLICK
-======================================== */
-
-.prop.selected img {
-    animation: physical-press .35s ease forwards;
-}
-
-@keyframes physical-press {
-
-    0% {
-        transform:
-            perspective(900px)
-            rotateX(var(--tilt, 0deg))
-            rotate(var(--angle, 0deg))
-            scale(1.065);
-    }
-
-    40% {
-        transform:
-            perspective(900px)
-            rotateX(var(--tilt, 0deg))
-            rotate(var(--angle, 0deg))
-            scale(.96, .94);
-    }
-
-    75% {
-        transform:
-            perspective(900px)
-            translateY(-.4cqw)
-            rotateX(var(--tilt, 0deg))
-            rotate(var(--angle, 0deg))
-            scale(1.045);
-    }
-
-    100% {
-        transform:
-            perspective(900px)
-            rotateX(var(--tilt, 0deg))
-            rotate(var(--angle, 0deg));
-    }
-}
-
-
-/* ========================================
-   09 — OBJECTS WITHIN THE ROOM
-======================================== */
-
-.hotspot {
-    position: absolute;
-
-    display: block;
-
-    padding: 0;
-    border: 0;
-
-    background: transparent;
-
-    z-index: 5;
-    outline: none;
-}
-
-.mail {
-    left: 3%;
-    top: 32%;
-    width: 6.4%;
-    height: 18.4%;
-
-    border-radius: 45% 45% 14% 14%;
-}
-
-.index-object {
-    left: 91.7%;
-    top: 14%;
-    width: 5.7%;
-    height: 15%;
-
-    border-radius: 50%;
-}
-
-.mail::before,
-.index-object::before {
-    content: "";
-
-    position: absolute;
-    inset: -15%;
-
-    border-radius: 50%;
-
-    background: radial-gradient(
-        ellipse,
-        #ffdda477,
-        transparent 70%
+    clip-path: polygon(
+        0 0, 100% 0, 100% 18%, 0 23%,
+        0 39%, 100% 33%, 100% 50%,
+        0 58%, 0 75%, 100% 69%,
+        100% 100%, 0 100%
     );
 
-    mix-blend-mode: screen;
-
-    pointer-events: none;
-
-    animation: halo-breathe 7s ease-in-out infinite;
+    animation: fracture-a 8s infinite;
 }
 
-.mail:is(:focus-visible, .preview)::before,
-.index-object:focus-visible::before {
-    animation: none;
-    opacity: 1;
+.prop-visual::after {
+    background: var(--fracture-b, #ef9c67);
+    opacity: .62;
+    transform: translate(2px, -1px) scale(1.014);
+
+    clip-path: polygon(
+        0 0, 100% 0, 100% 12%, 0 18%,
+        0 44%, 100% 39%, 100% 66%,
+        0 71%, 0 85%, 100% 82%,
+        100% 100%, 0 100%
+    );
+
+    animation: fracture-b 8s infinite;
 }
 
-@media (hover: hover) {
-
-    .mail:hover::before,
-    .index-object:hover::before {
-        animation: none;
-        opacity: 1;
+@keyframes fracture-a {
+    0%, 86%, 100% {
+        transform: translate(-2px,1px) scale(1.015);
+    }
+    88% {
+        transform: translate(-5px,-1px) scale(1.024);
+    }
+    91% {
+        transform: translate(1px,2px) scale(1.01);
+    }
+    94% {
+        transform: translate(-3px,0) scale(1.02);
     }
 }
 
+@keyframes fracture-b {
+    0%, 86%, 100% {
+        transform: translate(2px,-1px) scale(1.014);
+    }
+    88% {
+        transform: translate(4px,2px) scale(1.025);
+    }
+    91% {
+        transform: translate(-1px,-2px) scale(1.018);
+    }
+}
 
-/* ========================================
-   10 — AMBER CRYSTAL
-======================================== */
+.prop:hover,
+.prop:focus-visible {
+    z-index: 15;
+}
+
+.prop:hover .prop-visual,
+.prop:focus-visible .prop-visual {
+    transform: translateY(-5px) scale(1.045);
+}
+
+.prop:hover .prop-visual > img,
+.prop:focus-visible .prop-visual > img {
+    filter:
+        drop-shadow(0 12px 6px rgba(35,20,10,.38))
+        drop-shadow(0 0 4px rgba(255,232,171,.85));
+}
+
+.prop:hover .prop-visual::before,
+.prop:focus-visible .prop-visual::before {
+    animation: fracture-hover-a .75s ease both;
+}
+
+.prop:hover .prop-visual::after,
+.prop:focus-visible .prop-visual::after {
+    animation: fracture-hover-b .75s ease both;
+}
+
+@keyframes fracture-hover-a {
+    0% { transform: translate(-2px,1px); }
+    20% { transform: translate(-7px,2px); }
+    35% { transform: translate(2px,-3px); }
+    55% { transform: translate(-5px,0); }
+    100% { transform: translate(-3px,1px); }
+}
+
+@keyframes fracture-hover-b {
+    0% { transform: translate(2px,-1px); }
+    20% { transform: translate(6px,-2px); }
+    40% { transform: translate(-2px,3px); }
+    100% { transform: translate(3px,-1px); }
+}
+
+.prop:active .prop-visual {
+    transform: translateY(1px) scale(.96);
+}
+
+/* Labels: always visible, no digital boxes. */
+
+.prop-label {
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    margin-top: .5cqw;
+
+    color: #fff0d6;
+    font-size: clamp(10px, .98cqw, 20px);
+    line-height: 1.15;
+    font-weight: 800;
+    letter-spacing: .025em;
+
+    white-space: nowrap;
+    pointer-events: none;
+
+    text-shadow:
+        0 1px 3px #27190f,
+        0 0 6px #27190f,
+        0 2px 9px #27190f;
+}
+
+.prop-label::after {
+    content: "";
+    display: block;
+    width: 65%;
+    margin: .3em auto 0;
+    border-bottom: 1.5px dashed #eed29c;
+    opacity: .85;
+}
+
+.prop:hover .prop-label,
+.prop:focus-visible .prop-label {
+    color: #fff9e7;
+}
+
+/* =========================================
+   05. HOMEPAGE DISCOVERIES
+   ========================================= */
+
+.bell {
+    position: absolute;
+    top: var(--y);
+    left: var(--x);
+    width: var(--w);
+    padding: 0;
+    transform-origin: 50% 0;
+    z-index: 7;
+    filter: drop-shadow(2px 3px 2px #59351b55);
+}
+
+.bell.ringing {
+    animation: swing 1.8s ease-out;
+}
+
+@keyframes swing {
+    0%,100% { transform: rotate(0); }
+    10% { transform: rotate(17deg); }
+    26% { transform: rotate(-14deg); }
+    42% { transform: rotate(10deg); }
+    58% { transform: rotate(-7deg); }
+    75% { transform: rotate(3deg); }
+    88% { transform: rotate(-1deg); }
+}
+
+.mailbox {
+    position: absolute;
+    left: 4.32%;
+    top: 39.1%;
+    width: 3.8%;
+    height: 4.6%;
+    z-index: 9;
+    padding: 0;
+}
+
+.mailbox img {
+    width: 100%;
+    height: 100%;
+    object-fit: fill;
+    transition: filter .25s;
+}
+
+.mailbox:hover img {
+    filter: brightness(1.15);
+}
+
+.mailbox .mail-label {
+    position: absolute;
+    left: 50%;
+    top: 120%;
+    transform: translateX(-50%);
+    font-size: .9cqw;
+    color: #fff2d5;
+    font-weight: 800;
+    text-shadow: 0 1px 4px #271b13,
+                 0 0 7px #271b13;
+}
+
+.envelope {
+    position: absolute;
+    width: 5%;
+    left: 3.8%;
+    top: 40%;
+    transform: translateY(0) scale(.55);
+    opacity: 0;
+    z-index: 8;
+    pointer-events: none;
+    transition: transform .6s ease,
+                opacity .3s ease;
+}
+
+.envelope.emerging {
+    transform: translateY(-85%) rotate(-9deg) scale(1);
+    opacity: 1;
+    filter: drop-shadow(2px 6px 4px #422a1c66);
+}
 
 .crystal {
-    left: 27.1%;
-    top: 65%;
-    width: 4.8%;
-    height: 11.5%;
-
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+    width: var(--w);
+    aspect-ratio: 1;
+    padding: 0;
+    z-index: 3;
     border-radius: 50%;
 }
 
-.crystal::after {
+.crystal::before {
     content: "";
-
     position: absolute;
-    inset: -65%;
+    inset: -30%;
+    border-radius: 50%;
 
     background: radial-gradient(
         ellipse,
-        #ffedc9dd 0%,
-        #ffba6277 22%,
-        #ff97332e 43%,
+        rgba(255,185,78,.27),
+        rgba(255,153,37,.09) 42%,
         transparent 72%
     );
 
     mix-blend-mode: screen;
-    opacity: 0;
-
-    transition: opacity .7s ease;
-
     pointer-events: none;
+    animation: breathe 5s ease-in-out infinite alternate;
 }
 
-.crystal.lit::after,
-.crystal:focus-visible::after {
+.crystal:hover::before {
     opacity: 1;
+    animation: none;
 }
 
-@media (hover: hover) {
-
-    .crystal:hover::after {
-        opacity: .65;
-    }
+@keyframes breathe {
+    from { opacity: .35; transform: scale(.92); }
+    to { opacity: .8; transform: scale(1.1); }
 }
 
+/* =========================================
+   06. WINDOW AND TERRARIUM MOVEMENT
+   ========================================= */
 
-/* ========================================
-   11 — MATCHING BRASS BELLS
-======================================== */
-
-.bell-one {
-    left: 14.5%;
-    top: 10.4%;
-    width: 2.8%;
-    height: 6.8%;
-}
-
-.bell-two {
-    left: 30.7%;
-    top: 18%;
-    width: 2.7%;
-    height: 6.6%;
-}
-
-.bell::after {
-    content: "";
-
+.window-clouds {
     position: absolute;
-    inset: -45%;
+    left: 53%;
+    top: 12%;
+    width: 27.5%;
+    height: 15%;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 2;
 
-    border-radius: 50%;
-
-    background: radial-gradient(
-        ellipse,
-        #ffd993aa,
-        transparent 70%
+    clip-path: polygon(
+        3% 65%, 15% 32%, 38% 8%,
+        69% 3%, 88% 17%, 100% 52%,
+        98% 100%, 0 100%
     );
 
-    opacity: 0;
+    opacity: .52;
+}
+
+.window-clouds img {
+    position: absolute;
+    width: 32%;
+    top: 30%;
+    left: -40%;
+    animation: drift 85s linear infinite;
+}
+
+.window-clouds img:nth-child(2) {
+    width: 24%;
+    top: 60%;
+    animation-delay: -38s;
+}
+
+.night .window-clouds {
+    opacity: .1;
+}
+
+@keyframes drift {
+    from { transform: translateX(0); }
+    to { transform: translateX(490%); }
+}
+
+.terrarium-creature {
+    position: absolute;
+    width: 20%;
+    left: 36%;
+    bottom: 13%;
+    z-index: 3;
     pointer-events: none;
-
-    transition: opacity .3s ease;
+    overflow: hidden;
 }
 
-.bell.ringing::after,
-.bell:focus-visible::after {
-    opacity: .9;
+.terrarium-creature img {
+    width: 100%;
+    animation: beetle-travel 9s ease-in-out infinite;
 }
 
-@media (hover: hover) {
-
-    .bell:hover::after {
-        opacity: .6;
+@keyframes beetle-travel {
+    0%, 15% {
+        transform: translateX(25%) scale(.85);
+        opacity: 0;
+    }
+    25% { opacity: .85; }
+    65% {
+        transform: translateX(-30%) scale(.85);
+        opacity: .85;
+    }
+    80%,100% {
+        transform: translateX(-55%) scale(.85);
+        opacity: 0;
     }
 }
 
+/* =========================================
+   07. PROJECT VIEWER
+   ========================================= */
 
-/* ========================================
-   12 — PORTFOLIO INDEX
-======================================== */
-
-.index-dialog {
-    width: min(400px, 90vw);
-    max-height: 85svh;
-
-    overflow: auto;
-    padding: 30px;
-
-    border: 3px solid #c9a776;
-    border-radius: 19px 24px 18px 23px;
-
-    outline: 2px dashed #dcb990;
-    outline-offset: -10px;
-
-    background:
-        var(--teal)
-        var(--fabric)
-        center / cover;
-
-    color: var(--cream);
-
-    box-shadow: 0 20px 60px #142826aa;
-}
-
-.index-dialog::backdrop {
-    background: #132c2c99;
-}
-
-.index-dialog h2 {
-    font-size: 26px;
-    font-weight: 700;
-    margin: 0 0 18px;
-}
-
-.index-dialog nav {
+.project-display {
+    position: absolute;
+    left: 23%;
+    top: 17%;
+    width: 55%;
+    height: 74%;
     display: flex;
     flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 20;
 }
 
-.index-dialog nav a {
-    padding: 12px 0;
-    border-bottom: 1px dashed #e3c7a655;
-
-    font-size: 16px;
-
-    transition:
-        color .2s ease,
-        transform .2s ease;
+.project-display h1 {
+    margin: 0 0 .7em;
+    font-family: var(--heading);
+    font-size: 1.65cqw;
+    line-height: 1.1;
+    color: #fff4df;
+    text-align: center;
+    text-shadow: 0 2px 7px #27180e,
+                 0 0 12px #27180e;
 }
 
-.index-dialog nav a:hover,
-.index-dialog nav a:focus-visible {
-    color: #ffca86;
-    transform: translateX(4px);
+.project-art {
+    flex: 1;
+    min-height: 0;
+    max-width: 100%;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
-.close-index {
+.project-art img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    filter: drop-shadow(3px 9px 5px #28170e88);
+    transition: transform .3s ease;
+}
+
+.project-art:hover img {
+    transform: scale(1.015);
+}
+
+.project-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.4em;
+    margin-top: 1.1em;
+    font-size: .95cqw;
+}
+
+.stitched-link {
+    text-decoration: none;
+    font-weight: 800;
+    border-bottom: 1px dashed currentColor;
+    padding-bottom: .3em;
+}
+
+.project-links a {
+    color: #fff4df;
+    text-shadow: 0 1px 5px #24190f;
+}
+
+.project-note {
+    max-width: 85%;
+    padding: 1.2em 1.5em;
+    color: #493427;
+    background: #f0dfbc;
+    box-shadow: 2px 7px 14px #24190f55;
+    line-height: 1.6;
+    font-size: 1.1cqw;
+}
+
+/* =========================================
+   08. PERSONAL FIELD JOURNAL
+   ========================================= */
+
+.journal-pages {
     position: absolute;
-
-    top: 13px;
-    right: 15px;
-
-    border: 0;
-
-    background: transparent;
-    color: var(--cream);
-
-    font-size: 27px;
+    top: 14%;
+    bottom: 16%;
+    left: 16%;
+    right: 18%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 9%;
+    color: #493427;
+    z-index: 6;
 }
 
+.journal-page {
+    min-width: 0;
+    position: relative;
+}
 
-/* ========================================
-   13 — FABRIC SCENE TRANSITION
-======================================== */
+.journal-page h1,
+.journal-page h2 {
+    font-family: var(--heading);
+    line-height: 1.06;
+    letter-spacing: -.035em;
+    margin: .5em 0;
+}
 
-.scene-transition {
+.journal-page h1 {
+    font-size: 2.8cqw;
+}
+
+.journal-page h2 {
+    font-size: 1.9cqw;
+}
+
+.journal-page p {
+    font-size: 1.04cqw;
+    line-height: 1.65;
+}
+
+.journal-page small {
+    font-size: .76cqw;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    font-weight: 800;
+    color: #87583b;
+}
+
+.journal-links {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1em;
+    font-size: .95cqw;
+    margin-top: 1.6em;
+}
+
+.journal-pages.turning {
+    animation: page-turn .6s ease;
+}
+
+@keyframes page-turn {
+    0% { opacity: 1; transform: perspective(1000px) rotateY(0); }
+    45% { opacity: .15; transform: perspective(1000px) rotateY(-8deg); }
+    100% { opacity: 1; transform: perspective(1000px) rotateY(0); }
+}
+
+.page-nav {
+    position: absolute;
+    bottom: 10%;
+    left: 17%;
+    right: 19%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #764c35;
+    font-size: .88cqw;
+    font-weight: 800;
+    z-index: 10;
+}
+
+.page-nav button {
+    border-bottom: 1px dashed currentColor;
+    padding: .3em;
+}
+
+/* =========================================
+   09. CORRESPONDENCE
+   ========================================= */
+
+.letter-content {
+    position: absolute;
+    left: 29%;
+    right: 24%;
+    top: 18%;
+    bottom: 15%;
+
+    color: #493427;
+    text-align: left;
+    z-index: 6;
+}
+
+.letter-content h1 {
+    font-family: var(--heading);
+    font-size: 3cqw;
+    line-height: 1;
+    letter-spacing: -.04em;
+    margin: .3em 0 .5em;
+}
+
+.letter-content p {
+    font-size: 1.15cqw;
+    line-height: 1.7;
+    max-width: 90%;
+}
+
+.letter-links {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2em;
+    align-items: flex-start;
+    font-size: 1.07cqw;
+    margin-top: 1.8em;
+}
+
+/* =========================================
+   10. SMALL NAVIGATION STRIP
+   ========================================= */
+
+.world-navigation {
+    width: 100%;
+    min-height: 46px;
+    padding: 8px 2%;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    color: #f4dfbc;
+
+    font-size: 12px;
+    font-weight: 750;
+}
+
+.world-navigation a,
+.world-navigation button {
+    padding: 3px 0;
+    border-bottom: 1px dashed #d4bd8c77;
+    text-decoration: none;
+}
+
+.nav-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 17px;
+}
+
+.world-navigation a:hover,
+.world-navigation button:hover {
+    color: #fff;
+    border-color: #ffe3b0;
+}
+
+.mobile-navigation {
+    display: none;
+}
+
+/* =========================================
+   11. FABRIC TRANSITION
+   ========================================= */
+
+.transition {
     position: fixed;
     inset: 0;
-
-    z-index: 100;
-
-    overflow: hidden;
-
-    visibility: hidden;
+    z-index: 1000;
     pointer-events: none;
-
-    --edge-width: clamp(65px, 19svh, 220px);
+    visibility: hidden;
+    isolation: isolate;
 }
 
-.scene-transition.visible,
-.first-entrance .scene-transition {
+.transition.active {
     visibility: visible;
     pointer-events: auto;
 }
 
-.curtain {
+.fabric-panel {
     position: absolute;
-
-    top: -1%;
-    bottom: -1%;
-
-    width: calc(50% + var(--edge-width) * .55);
-
-    will-change: transform;
-
-    transition:
-        transform .78s cubic-bezier(.64,.03,.23,1);
-}
-
-.curtain::before {
-    content: "";
-
-    position: absolute;
-    inset: 0;
-
-    background:
-        var(--teal)
-        var(--fabric)
-        center / cover;
-}
-
-.curtain-left {
-    left: 0;
-    transform: translateX(-115%);
-}
-
-.curtain-right {
-    right: 0;
-    transform: translateX(115%);
-
-    transition-delay: .05s;
-}
-
-.curtain-left::before {
-    right: calc(var(--edge-width) * .45);
-}
-
-.curtain-right::before {
-    left: calc(var(--edge-width) * .45);
-}
-
-.curtain-edge {
-    position: absolute;
-
     top: 0;
-
-    width: var(--edge-width);
-    height: 100%;
-
-    object-fit: fill;
-
-    pointer-events: none;
-    user-select: none;
+    bottom: 0;
+    width: calc(50% + 3px);
+    background-color: #164b4d;
+    background-image: var(--fabric);
+    background-size: auto 100%;
+    transition: transform .65s cubic-bezier(.65,.02,.25,1);
 }
 
-.curtain-left .curtain-edge {
-    right: 0;
-}
-
-.curtain-right .curtain-edge {
+.fabric-panel.left {
     left: 0;
+    transform: translateX(-102%);
 }
 
-.scene-transition.closed .curtain,
-.first-entrance .curtain {
+.fabric-panel.right {
+    right: 0;
+    transform: translateX(102%);
+}
+
+.fabric-panel img {
+    position: absolute;
+    top: 0;
+    height: 100%;
+    width: auto;
+    max-width: none;
+}
+
+.fabric-panel.left img {
+    right: -1px;
+}
+
+.fabric-panel.right img {
+    left: -1px;
+}
+
+.transition.closed .fabric-panel {
     transform: translateX(0);
 }
 
-.first-entrance .curtain {
-    transition: none;
-}
-
-
-/* ========================================
-   14 — OUR EMBROIDERED EARTH
-======================================== */
-
-.earth-emblem {
+.transition-emblem {
     position: absolute;
-
     left: 50%;
     top: 50%;
-
-    width: clamp(125px, 16vw, 245px);
-
+    width: clamp(100px, 13vw, 220px);
+    transform: translate(-50%, -50%) scale(.92);
     opacity: 0;
 
-    transform:
-        translate(-50%, -45%)
-        scale(.7)
-        rotate(-9deg);
-
-    pointer-events: none;
-
-    filter: drop-shadow(0 9px 12px #092e3288);
-
-    transition:
-        opacity .25s ease,
-        transform .45s cubic-bezier(.2,.8,.25,1.2);
+    filter: drop-shadow(0 10px 9px #052c2f88);
+    transition: opacity .22s ease,
+                transform .4s ease;
 }
 
-.scene-transition.closed .earth-emblem,
-.first-entrance .earth-emblem {
+.transition.show-emblem .transition-emblem {
     opacity: 1;
-
-    transform:
-        translate(-50%, -50%)
-        scale(1)
-        rotate(0deg);
+    transform: translate(-50%, -50%) scale(1);
 }
 
-.scene-transition.closed .earth-emblem {
-    transition-delay: .45s;
-}
+/* =========================================
+   12. MOBILE AND ACCESSIBILITY
+   ========================================= */
 
-.earth-emblem img {
-    display: block;
-    width: 100%;
-    height: auto;
-}
+@media (max-width: 760px), (max-aspect-ratio: 5/6) {
 
-.scene-transition.closed .earth-emblem img,
-.first-entrance .earth-emblem img {
-    animation: earth-rock 2.2s ease-in-out infinite;
-}
-
-@keyframes earth-rock {
-
-    0%, 100% {
-        transform: rotate(-4deg);
+    #world {
+        justify-content: flex-start;
     }
 
-    50% {
-        transform: rotate(4deg) translateY(-3px);
-    }
-}
-
-.skip-intro {
-    position: absolute;
-
-    right: 24px;
-    bottom: 24px;
-
-    padding: 8px 0;
-
-    border: 0;
-    border-bottom: 1px solid #eed9b9;
-
-    background: transparent;
-    color: var(--cream);
-
-    font-size: 13px;
-    display: none;
-}
-
-.scene-transition.intro .skip-intro {
-    display: block;
-}
-
-
-/* ========================================
-   15 — ACCESSIBILITY
-======================================== */
-
-.prop:focus-visible,
-.hotspot:focus-visible,
-.mobile-index:focus-visible {
-    outline: 2px dashed #ffe4b9;
-    outline-offset: 5px;
-    border-radius: 10px;
-}
-
-.mobile-index,
-.mobile-identity {
-    display: none;
-}
-
-
-/* ========================================
-   16 — MOBILE ROOM
-======================================== */
-
-@media (orientation: portrait),
-       (max-width: 700px) {
-
-    .room {
+    .stage {
         width: 100vw;
     }
 
-    .identity {
+    .stage .identity,
+    .stage .scene-title,
+    .stage .prop-label,
+    .stage .mail-label {
         display: none;
     }
 
-    .mobile-identity {
-        display: block;
-
-        position: absolute;
-
-        left: 7%;
-        right: 7%;
-        top: 8%;
-
-        color: var(--cream);
-
+    .world-navigation {
+        justify-content: center;
         text-align: center;
+        padding: 16px;
     }
 
-    .mobile-identity h1 {
-        margin: 0 0 10px;
-
-        font-size: clamp(24px, 6vw, 40px);
-        line-height: 1.15;
+    .nav-group {
+        justify-content: center;
     }
 
-    .mobile-identity p {
-        margin: 0;
-        font-size: 12px;
-    }
-
-    .mobile-index {
+    .mobile-navigation {
         display: block;
-
-        position: fixed;
-        bottom: max(12%, env(safe-area-inset-bottom));
-        left: 50%;
-
-        transform: translateX(-50%);
-
-        padding: 14px 22px;
-
-        border: 2px dashed #dfbc90;
-        border-radius: 24px;
-
-        background:
-            var(--teal)
-            var(--fabric)
-            center / cover;
-
-        color: var(--cream);
-
-        font-size: 15px;
-
-        box-shadow: 0 6px 18px #102a2b99;
-
-        z-index: 15;
+        width: 100%;
+        padding: 24px 7% 30px;
     }
 
-    .object-label {
-        font-size: clamp(11px, 2cqw, 16px);
-        bottom: -4cqw;
+    .mobile-navigation h1 {
+        font-family: var(--heading);
+        font-size: 32px;
+        margin: 0 0 10px;
+        line-height: 1.1;
     }
 
-    .prop,
-    .hotspot {
-        min-height: 24px;
-        min-width: 24px;
+    .mobile-navigation p {
+        line-height: 1.6;
+    }
+
+    .mobile-navigation a,
+    .mobile-navigation button {
+        display: block;
+        text-align: left;
+        width: 100%;
+        padding: 15px 0;
+        border-bottom: 1px dashed #e4c59266;
+        text-decoration: none;
+        font-weight: 750;
+    }
+
+    .stage[data-scene="journal"] .journal-pages,
+    .stage[data-scene="journal"] .page-nav,
+    .stage[data-scene="contact"] .letter-content {
+        display: none;
+    }
+
+    .project-display h1 {
+        display: none;
+    }
+
+    .project-display {
+        top: 12%;
+        height: 77%;
+    }
+
+    .project-links,
+    .project-note {
+        display: none;
     }
 }
 
 @media (prefers-reduced-motion: reduce) {
-
     *,
     *::before,
     *::after {
         animation: none !important;
-        transition: none !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
     }
+}
+
+body.reduce-motion *,
+body.reduce-motion *::before,
+body.reduce-motion *::after {
+    animation: none !important;
+    transition-duration: .01ms !important;
 }
 
 </style>
@@ -1059,847 +1061,1565 @@ button {
 
 <body>
 
-<main class="world">
+<main id="world">
+    <section id="stage"
+             class="stage"
+             aria-label="Interactive portfolio">
+    </section>
 
-    <header class="mobile-identity">
+    <section id="mobileNavigation"
+             class="mobile-navigation">
+    </section>
 
-        <h1>Bryan Ramos-Morales</h1>
+    <nav class="world-navigation"
+         aria-label="Portfolio navigation">
 
-        <p>Geography · GIS · Environmental Resources</p>
+        <div class="nav-group">
+            <a href="#home">Home</a>
+            <a href="#maps">Maps & GIS</a>
+            <a href="#research">Research</a>
+            <a href="#archive">Cultural resources</a>
+            <a href="#journal">About</a>
+            <a href="#contact">Contact</a>
+        </div>
 
-    </header>
+        <div class="nav-group">
+            <button id="soundToggle"
+                    aria-pressed="true">
+                Sound on
+            </button>
 
-    <section class="room"
-             aria-label="Explore Bryan's handmade portfolio room">
+            <button id="motionToggle"
+                    aria-pressed="false">
+                Reduce motion
+            </button>
 
-        <img class="room-background"
-             src="assets/room-home-clean-v4.png"
-             width="1816"
-             height="866"
-             fetchpriority="high"
-             alt=""
-             draggable="false">
+            <a href="bryan-ramos-morales-resume.pdf"
+               target="_blank"
+               rel="noopener">
+                Résumé ↗
+            </a>
+        </div>
+    </nav>
+</main>
 
-        <header class="identity">
+<div id="transition"
+     class="transition"
+     aria-hidden="true">
 
-            <p class="discipline">
+    <div class="fabric-panel left">
+        <img src="assets/transition-curtain-left.png"
+             alt="">
+    </div>
+
+    <div class="fabric-panel right">
+        <img src="assets/transition-curtain-right.png"
+             alt="">
+    </div>
+
+    <img class="transition-emblem"
+         src="assets/transition-earth-emblem.png"
+         alt="">
+</div>
+
+<div id="announcement"
+     class="sr-only"
+     aria-live="polite">
+</div>
+
+<script>
+
+/* =========================================
+   13. SCENE AND PROJECT DATABASE
+   ========================================= */
+
+const A = "assets/";
+
+const scenes = {
+    home: {
+        title: "The living room",
+        bg: "room-home-animation-clean.png",
+        ratio: 1829 / 860
+    },
+
+    maps: {
+        title: "Cartography",
+        bg: "room-cartography-table.png",
+        ratio: 1817 / 866
+    },
+
+    research: {
+        title: "Environmental research",
+        bg: "room-conservatory.png",
+        ratio: 1828 / 860
+    },
+
+    archive: {
+        title: "Cultural resources",
+        bg: "room-cultural-archive.png",
+        ratio: 1828 / 860
+    },
+
+    journal: {
+        title: "Personal field journal",
+        bg: "room-open-journal.png",
+        ratio: 1828 / 860
+    },
+
+    contact: {
+        title: "Correspondence",
+        bg: "room-correspondence.png",
+        ratio: 1828 / 860
+    },
+
+    secret: {
+        title: "Somewhere beyond the window",
+        bg: "room-secret-landscape.png",
+        ratio: 1881 / 836
+    }
+};
+
+const projects = {
+    river: {
+        title: "Ghost Rivers and Governed Land",
+        image: "ghost-rivers-governed-land-poster-2026.png",
+        url: "projects/ghost-rivers-governed-land/",
+        description:
+            "Historic floodplains, modern flood risk and water management in Stanislaus County."
+    },
+
+    iceland: {
+        title: "Iceland’s Volcanic & Glacial Systems",
+        image: "iceland-volcanic-glacial-systems-enhanced.png",
+        url: "projects/iceland-volcanic-glacial-systems/",
+        description:
+            "Spatial relationships between Iceland’s volcanic, glacial and geothermal systems."
+    },
+
+    casino: {
+        title: "California Casino Distribution Map",
+        image: "california-casino-distribution-map.png",
+        url: "projects/california-casino-distribution-map/",
+        description:
+            "Statewide geographic distribution and regional organization of casino locations."
+    },
+
+    crows: {
+        title: "Crows Landing & Mew-ko Geography",
+        image: "crows-landing-map.jpg",
+        url: "projects/crows-landing-mew-ko/",
+        description:
+            "A historical-source interpretation using geographic descriptions and GIS."
+    },
+
+    website: {
+        title: "CSU Stanislaus NAGPRA Website",
+        image: "stanislaus-nagpra-landing-page.png",
+        url: "projects/stanislaus-nagpra-website/",
+        description:
+            "Website development, public information and educational resources."
+    },
+
+    brochure: {
+        title: "NAGPRA Educational Media",
+        image: "nagpra-brochure-outside.png",
+        url: "projects/nagpra-educational-media/",
+        description:
+            "Public-facing educational and communication materials."
+    },
+
+    plaque: {
+        title: "Smudging Space Dedication & Plaque",
+        image: "smudging-space-plaque.png",
+        url: "projects/smudging-space-plaque/",
+        description:
+            "Public interpretation, visual communication and project coordination."
+    },
+
+    forest: {
+        title: "The Next Forest",
+        description:
+            "Research in development examining vegetation return and persistent canopy loss after the Castle and KNP Complex fires. Findings have not yet been established."
+    },
+
+    records: {
+        title: "Archival Preservation",
+        url: "professional-experience.html",
+        description:
+            "Professional experience supporting records organization, digitization and responsible information management. Sensitive archival materials are not displayed."
+    }
+};
+
+const stage = document.getElementById("stage");
+const mobile = document.getElementById("mobileNavigation");
+const transition = document.getElementById("transition");
+const announcement = document.getElementById("announcement");
+
+let currentRoute = "";
+let navigating = false;
+let isNight = false;
+let journalIndex = 0;
+let beetleTimer = null;
+
+let soundEnabled = true;
+let reducedMotion =
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+try {
+    soundEnabled =
+        localStorage.getItem("portfolio-sound") !== "off";
+
+    isNight =
+        localStorage.getItem("portfolio-night") === "on";
+
+    reducedMotion =
+        reducedMotion ||
+        localStorage.getItem("portfolio-motion") === "reduced";
+} catch(e) {}
+
+/* =========================================
+   14. QUIET PHYSICAL SOUND DESIGN
+   ========================================= */
+
+let audioContext;
+
+function audio() {
+    if (!soundEnabled) return null;
+
+    try {
+        const Audio = window.AudioContext ||
+                      window.webkitAudioContext;
+
+        if (!Audio) return null;
+
+        audioContext = audioContext || new Audio();
+
+        if (audioContext.state === "suspended") {
+            audioContext.resume().catch(() => {});
+        }
+
+        return audioContext;
+    } catch(e) {
+        return null;
+    }
+}
+
+function clickSound() {
+    const ctx = audio();
+
+    if (!ctx) return;
+
+    const t = ctx.currentTime;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+
+    osc.type = "triangle";
+
+    osc.frequency.setValueAtTime(330, t);
+    osc.frequency.exponentialRampToValueAtTime(110, t + .045);
+
+    gain.gain.setValueAtTime(.035, t);
+    gain.gain.exponentialRampToValueAtTime(.001, t + .065);
+
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+
+    osc.start(t);
+    osc.stop(t + .075);
+}
+
+function chime(frequency, delay = 0) {
+    const ctx = audio();
+
+    if (!ctx) return;
+
+    const t = ctx.currentTime + delay;
+
+    [1, 2.01, 2.76].forEach((partial, i) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+
+        osc.type = "sine";
+        osc.frequency.value = frequency * partial;
+
+        gain.gain.setValueAtTime(.0001, t);
+
+        gain.gain.exponentialRampToValueAtTime(
+            .018 / (i + 1),
+            t + .015
+        );
+
+        gain.gain.exponentialRampToValueAtTime(
+            .0001,
+            t + 1.1
+        );
+
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+
+        osc.start(t);
+        osc.stop(t + 1.15);
+    });
+}
+
+/* =========================================
+   15. OBJECT CONSTRUCTOR
+   ========================================= */
+
+function prop({
+    file,
+    label,
+    route,
+    x,
+    y,
+    w,
+    a = "#78d6c4",
+    b = "#ed9b68",
+    extra = ""
+}) {
+    return `
+        <a class="prop"
+           href="#${route}"
+           aria-label="${label}"
+           style="
+              --x:${x}%;
+              --y:${y}%;
+              --w:${w}%;
+              --sprite:url('${A}${file}');
+              --fracture-a:${a};
+              --fracture-b:${b};
+           ">
+
+            <span class="prop-visual">
+                <img src="${A}${file}"
+                     alt=""
+                     draggable="false">
+                ${extra}
+            </span>
+
+            <span class="prop-label">${label}</span>
+        </a>
+    `;
+}
+
+function crystal(x, y, w) {
+    return `
+        <button class="crystal"
+                data-action="night"
+                aria-label="Change room lighting"
+                style="--x:${x}%;--y:${y}%;--w:${w}%">
+        </button>
+    `;
+}
+
+function heading(title, subtitle) {
+    return `
+        <h1 class="scene-title">
+            <small>${subtitle}</small>
+            ${title}
+        </h1>
+    `;
+}
+
+function mobileMenu(title, description, links) {
+    mobile.innerHTML = `
+        <h1>${title}</h1>
+        ${description ? `<p>${description}</p>` : ""}
+        ${links.map(link => `
+            <a href="${link[1]}">${link[0]} ↗</a>
+        `).join("")}
+    `;
+}
+
+/* =========================================
+   16. LIVING ROOM
+   ========================================= */
+
+function homeContent() {
+    return `
+        <div class="window-clouds" aria-hidden="true">
+            <img src="${A}cloud-2.png" alt="">
+            <img src="${A}cloud-5.png" alt="">
+        </div>
+
+        <div class="identity">
+            <div class="eyebrow">
                 Geography · GIS<br>
                 Environmental Resources
-            </p>
+            </div>
 
             <h1>
                 Bryan
                 <span>Ramos-Morales</span>
             </h1>
 
-            <p class="description">
-                Exploring landscapes,
-                people, and natural systems.
+            <p>
+                Exploring landscapes, people,
+                and natural systems.
             </p>
 
-            <p class="room-invitation">
+            <span class="invitation">
                 Explore the room.
+            </span>
+        </div>
+
+        ${prop({
+            file: "room-terrarium.png",
+            label: "Environmental research",
+            route: "research",
+            x: 29.3,
+            y: 59.5,
+            w: 9.2,
+            a: "#89d7a4",
+            b: "#f5c377",
+            extra: `
+                <span class="terrarium-creature">
+                    <img id="beetle"
+                         src="${A}beetle-rest.png"
+                         alt="">
+                </span>
+            `
+        })}
+
+        ${prop({
+            file: "room-map.png",
+            label: "Maps & GIS",
+            route: "maps",
+            x: 62,
+            y: 64.5,
+            w: 27.5,
+            a: "#69dbd2",
+            b: "#fac17b"
+        })}
+
+        ${prop({
+            file: "room-archive.png",
+            label: "Cultural resources",
+            route: "archive",
+            x: 89.4,
+            y: 73,
+            w: 14.8,
+            a: "#f5c989",
+            b: "#d87455"
+        })}
+
+        ${prop({
+            file: "room-personal-journal.png",
+            label: "About me",
+            route: "journal",
+            x: 14.7,
+            y: 80,
+            w: 12.2,
+            a: "#d9a1d9",
+            b: "#eab58b"
+        })}
+
+        <button class="bell"
+                data-action="bell"
+                aria-label="Ring the brass bells"
+                style="--x:14.4%;--y:3.8%;--w:2.35%">
+            <img src="${A}room-brass-bell.png" alt="">
+        </button>
+
+        <button class="bell"
+                data-action="bell"
+                aria-label="Ring the brass bells"
+                style="--x:30.9%;--y:12.1%;--w:2.1%">
+            <img src="${A}room-brass-bell.png" alt="">
+        </button>
+
+        <img id="envelope"
+             class="envelope"
+             src="${A}room-envelope.png"
+             alt="">
+
+        <a class="mailbox"
+           href="#contact"
+           aria-label="Contact Bryan">
+            <img id="mailFlap"
+                 src="${A}mailbox-closed.png"
+                 alt="">
+            <span class="mail-label">Contact</span>
+        </a>
+
+        ${crystal(4.5, 20, 4)}
+        ${crystal(34.5, 2.5, 4)}
+        ${crystal(26.7, 68, 4.5)}
+
+        <a href="#secret"
+           aria-label="Explore beyond the window"
+           title="Beyond the window"
+           style="
+             position:absolute;
+             left:72%;
+             top:23%;
+             width:7%;
+             height:10%;
+             z-index:3;
+           ">
+        </a>
+    `;
+}
+
+/* =========================================
+   17. CARTOGRAPHY WORKTABLE
+   ========================================= */
+
+function mapsContent() {
+    return `
+        ${heading("Cartography", "Maps & spatial analysis")}
+
+        ${prop({
+            file: "scroll-river.png",
+            label: "Ghost Rivers",
+            route: "maps/river",
+            x: 34,
+            y: 45,
+            w: 23
+        })}
+
+        ${prop({
+            file: "scroll-iceland.png",
+            label: "Iceland",
+            route: "maps/iceland",
+            x: 60,
+            y: 45,
+            w: 23,
+            a: "#9fdbeb",
+            b: "#c6b4e5"
+        })}
+
+        ${prop({
+            file: "scroll-casino.png",
+            label: "California distribution",
+            route: "maps/casino",
+            x: 34,
+            y: 82,
+            w: 23,
+            a: "#ffbc82",
+            b: "#f7d6a0"
+        })}
+
+        ${prop({
+            file: "scroll-crows.png",
+            label: "Crows Landing",
+            route: "maps/crows",
+            x: 60,
+            y: 82,
+            w: 23,
+            a: "#a8c797",
+            b: "#d99ead"
+        })}
+
+        <a href="#home"
+           aria-label="Compass: return home"
+           title="Return home"
+           style="
+             position:absolute;
+             left:66%;
+             top:0;
+             width:12%;
+             height:20%;
+             z-index:10;
+           ">
+        </a>
+    `;
+}
+
+/* =========================================
+   18. ENVIRONMENTAL CONSERVATORY
+   ========================================= */
+
+function researchContent() {
+    return `
+        ${heading("Environmental research",
+                  "The conservatory")}
+
+        ${prop({
+            file: "exhibit-river.png",
+            label: "Ghost Rivers",
+            route: "research/river",
+            x: 34,
+            y: 55,
+            w: 13,
+            a: "#77d5c7",
+            b: "#d5c18a"
+        })}
+
+        ${prop({
+            file: "exhibit-iceland.png",
+            label: "Fire & Ice",
+            route: "research/iceland",
+            x: 54.4,
+            y: 54,
+            w: 20,
+            a: "#99d9f4",
+            b: "#ee9575"
+        })}
+
+        ${prop({
+            file: "exhibit-forest.png",
+            label: "The Next Forest",
+            route: "research/forest",
+            x: 75.6,
+            y: 53,
+            w: 12,
+            a: "#a6d69b",
+            b: "#f0be7c"
+        })}
+
+        <p style="
+            position:absolute;
+            left:34%;
+            right:22%;
+            bottom:14%;
+            color:#fff0d6;
+            font-size:1.03cqw;
+            font-weight:750;
+            text-align:center;
+            text-shadow:0 2px 6px #3d2517;
+        ">
+            Landscapes, change and the relationships
+            that shape the natural world.
+        </p>
+    `;
+}
+
+/* =========================================
+   19. CULTURAL RESOURCES ARCHIVE
+   ========================================= */
+
+function archiveContent() {
+    return `
+        ${heading("Cultural resources",
+                  "The archive")}
+
+        ${prop({
+            file: "archive-portfolio.png",
+            label: "NAGPRA web resources",
+            route: "archive/website",
+            x: 32,
+            y: 61,
+            w: 14,
+            a: "#8cc4bf",
+            b: "#e9c08a"
+        })}
+
+        ${prop({
+            file: "archive-brochure.png",
+            label: "Educational media",
+            route: "archive/brochure",
+            x: 47,
+            y: 59,
+            w: 11
+        })}
+
+        ${prop({
+            file: "archive-box.png",
+            label: "Archival preservation",
+            route: "archive/records",
+            x: 62,
+            y: 57,
+            w: 12,
+            a: "#d4b788",
+            b: "#df916c"
+        })}
+
+        ${prop({
+            file: "archive-folio.png",
+            label: "Public interpretation",
+            route: "archive/plaque",
+            x: 78,
+            y: 56,
+            w: 13,
+            a: "#d3a4ba",
+            b: "#e7ba82"
+        })}
+    `;
+}
+
+/* =========================================
+   20. ACTUAL PROJECT DISPLAY
+   ========================================= */
+
+function projectContent(id, parent) {
+    const p = projects[id];
+
+    if (!p) return "";
+
+    return `
+        <section class="project-display">
+
+            <h1>${p.title}</h1>
+
+            ${p.image ? `
+                <a class="project-art"
+                   href="${p.image}"
+                   target="_blank"
+                   rel="noopener"
+                   aria-label="Open original project image at full resolution">
+                    <img src="${p.image}"
+                         alt="${p.title}">
+                </a>
+            ` : `
+                <div class="project-note">
+                    ${p.description}
+                </div>
+            `}
+
+            <div class="project-links">
+
+                <a class="stitched-link"
+                   href="#${parent}">
+                    ← Back to exhibits
+                </a>
+
+                ${p.image ? `
+                    <a class="stitched-link"
+                       href="${p.image}"
+                       target="_blank"
+                       rel="noopener">
+                        Full resolution ↗
+                    </a>
+                ` : ""}
+
+                ${p.url ? `
+                    <a class="stitched-link"
+                       href="${p.url}">
+                        ${id === "records"
+                            ? "Professional experience"
+                            : "Read case study"} ↗
+                    </a>
+                ` : ""}
+
+            </div>
+
+        </section>
+    `;
+}
+
+/* =========================================
+   21. PERSONAL JOURNAL
+   ========================================= */
+
+const journalSpreads = [
+    {
+        label: "About me",
+
+        left: `
+            <small>01 · Introduction</small>
+            <h1>Bryan<br>Ramos-Morales</h1>
+            <p>
+                Geography and Environmental Resources
+                student at California State University,
+                Stanislaus.
+            </p>
+            <p>
+                My interests bring together environmental
+                systems, GIS, cultural geography, and
+                the relationships that shape places.
+            </p>
+        `,
+
+        right: `
+            <small>How I think</small>
+            <h2>Geography is about relationships.</h2>
+            <p>
+                I am interested in what becomes visible
+                when different layers of a place are
+                considered together.
+            </p>
+            <p>
+                My work combines research, spatial analysis,
+                cartographic design and communication.
+            </p>
+            <div class="journal-links">
+                <a class="stitched-link"
+                   href="#maps">Explore my mapping work ↗</a>
+                <a class="stitched-link"
+                   href="about.html">Full biography ↗</a>
+            </div>
+        `
+    },
+
+    {
+        label: "Professional experience",
+
+        left: `
+            <small>02 · Professional experience</small>
+            <h2>Office of the President</h2>
+            <p>
+                California State University, Stanislaus
+            </p>
+            <p>
+                Executive and administrative support,
+                research, communication, records
+                management and special projects.
+            </p>
+            <div class="journal-links">
+                <a class="stitched-link"
+                   href="professional-experience.html">
+                    Full professional experience ↗
+                </a>
+            </div>
+        `,
+
+        right: `
+            <small>Cultural resources</small>
+            <h2>Responsible communication</h2>
+            <p>
+                Supporting public-facing NAGPRA and
+                CalNAGPRA resources, educational
+                materials, website development and
+                archival records organization.
+            </p>
+            <div class="journal-links">
+                <a class="stitched-link"
+                   href="#archive">Explore cultural resources ↗</a>
+            </div>
+        `
+    },
+
+    {
+        label: "Skills and direction",
+
+        left: `
+            <small>03 · Technical development</small>
+            <h2>Tools & skills</h2>
+            <p>
+                ArcGIS Pro · ArcGIS Online · QGIS ·
+                Spatial Analysis · Cartographic Design ·
+                Remote Sensing Fundamentals
+            </p>
+            <p>
+                Adobe Photoshop · Illustrator · InDesign ·
+                Web Content Management · Research
+                Communication
+            </p>
+        `,
+
+        right: `
+            <small>Looking ahead</small>
+            <h2>Connecting science and place</h2>
+            <p>
+                Continuing to develop skills in Python,
+                ArcPy, geospatial automation and
+                environmental analysis.
+            </p>
+            <div class="journal-links">
+                <a class="stitched-link"
+                   href="bryan-ramos-morales-resume.pdf"
+                   target="_blank"
+                   rel="noopener">
+                    View résumé ↗
+                </a>
+                <a class="stitched-link"
+                   href="#contact">Get in touch ↗</a>
+            </div>
+        `
+    }
+];
+
+function journalContent() {
+    const spread = journalSpreads[journalIndex];
+
+    return `
+        <div class="journal-pages" id="journalPages">
+
+            <article class="journal-page">
+                ${spread.left}
+            </article>
+
+            <article class="journal-page">
+                ${spread.right}
+            </article>
+
+        </div>
+
+        <div class="page-nav">
+
+            <button data-action="previous-page"
+                    ${journalIndex === 0 ? "disabled" : ""}>
+                ← Previous
+            </button>
+
+            <span>
+                ${journalIndex + 1} / ${journalSpreads.length}
+            </span>
+
+            <button data-action="next-page"
+                    ${journalIndex === journalSpreads.length - 1
+                        ? "disabled"
+                        : ""}>
+                Next page →
+            </button>
+
+        </div>
+    `;
+}
+
+function turnPage(direction) {
+    const next = journalIndex + direction;
+
+    if (next < 0 || next >= journalSpreads.length) return;
+
+    journalIndex = next;
+    render(currentRoute);
+
+    const pages = document.getElementById("journalPages");
+
+    if (pages) pages.classList.add("turning");
+
+    announcement.textContent =
+        journalSpreads[journalIndex].label;
+}
+
+/* =========================================
+   22. CONTACT
+   ========================================= */
+
+function contactContent() {
+    return `
+        <article class="letter-content">
+
+            <small style="
+                font-weight:800;
+                letter-spacing:.14em;
+                font-size:.78cqw;
+            ">
+                CORRESPONDENCE
+            </small>
+
+            <h1>Let's connect.</h1>
+
+            <p>
+                Interested in geography, environmental
+                research, GIS, cultural resources,
+                or potential collaboration?
             </p>
 
-        </header>
-
-        <!-- Environmental research -->
-
-        <a class="prop terrarium"
-           href="environmental-geography.html"
-           aria-label="Environmental Research">
-
-            <img src="assets/room-terrarium.png"
-                 alt=""
-                 draggable="false">
-
-            <span class="object-label" aria-hidden="true">
-                Environmental Research
-            </span>
-
-        </a>
-
-        <!-- Maps -->
-
-        <a class="prop map"
-           href="geography-spatial-analysis.html"
-           aria-label="Maps and GIS">
-
-            <img src="assets/room-map.png"
-                 alt=""
-                 draggable="false">
-
-            <span class="object-label" aria-hidden="true">
-                Maps &amp; GIS
-            </span>
-
-        </a>
-
-        <!-- Cultural resources -->
-
-        <a class="prop archive"
-           href="cultural-resources.html"
-           aria-label="Cultural Resources">
-
-            <img src="assets/room-archive.png"
-                 alt=""
-                 draggable="false">
-
-            <span class="object-label" aria-hidden="true">
-                Cultural Resources
-            </span>
-
-        </a>
-
-        <!-- Personal journal -->
-
-        <a class="prop journal"
-           href="about.html"
-           aria-label="About Bryan">
-
-            <img src="assets/room-personal-journal.png"
-                 alt=""
-                 draggable="false">
-
-            <span class="object-label" aria-hidden="true">
-                About Me
-            </span>
-
-        </a>
-
-        <!-- Mailbox -->
-
-        <a class="hotspot mail"
-           href="contact.html"
-           aria-label="Contact Bryan">
-
-            <span class="object-label" aria-hidden="true">
-                Contact
-            </span>
-
-        </a>
-
-        <!-- Portfolio index -->
-
-        <button class="hotspot index-object"
-                type="button"
-                aria-label="Open portfolio index"
-                aria-haspopup="dialog">
-
-            <span class="object-label" aria-hidden="true">
-                Explore Everything
-            </span>
-
-        </button>
-
-        <!-- Amber crystal -->
-
-        <button class="hotspot crystal"
-                type="button"
-                aria-label="Illuminate the amber crystal"
-                aria-pressed="false">
-        </button>
-
-        <!-- Brass bells -->
-
-        <button class="hotspot bell bell-one"
-                type="button"
-                aria-label="Ring both bells">
-        </button>
-
-        <button class="hotspot bell bell-two"
-                type="button"
-                aria-label="Ring both bells">
-        </button>
-
-    </section>
-
-</main>
-
-<button class="mobile-index"
-        type="button"
-        aria-label="Open portfolio index"
-        aria-haspopup="dialog">
-
-    Explore portfolio
-
-</button>
-
-
-<!-- Portfolio index -->
-
-<dialog class="index-dialog"
-        aria-labelledby="index-title">
-
-    <button class="close-index"
-            type="button"
-            aria-label="Close portfolio index">
-        ×
-    </button>
-
-    <h2 id="index-title">Explore</h2>
-
-    <nav aria-label="Portfolio destinations">
-
-        <a href="geography-spatial-analysis.html">
-            Maps &amp; GIS
-        </a>
-
-        <a href="environmental-geography.html">
-            Environmental Research
-        </a>
-
-        <a href="cultural-resources.html">
-            Cultural Resources
-        </a>
-
-        <a href="about.html">
-            About Me
-        </a>
-
-        <a href="professional-experience.html">
-            Professional Experience
-        </a>
-
-        <a href="resume.html">
-            Résumé
-        </a>
-
-        <a href="contact.html">
-            Contact
-        </a>
-
-    </nav>
-
-</dialog>
-
-
-<!-- Fabric transition -->
-
-<div class="scene-transition" inert>
-
-    <div class="curtain curtain-left">
-
-        <img class="curtain-edge"
-             src="assets/transition-curtain-left.png"
-             alt=""
-             draggable="false">
-
-    </div>
-
-    <div class="curtain curtain-right">
-
-        <img class="curtain-edge"
-             src="assets/transition-curtain-right.png"
-             alt=""
-             draggable="false">
-
-    </div>
-
-    <div class="earth-emblem">
-
-        <img src="assets/transition-earth-emblem.png"
-             alt=""
-             draggable="false">
-
-    </div>
-
-    <button class="skip-intro" type="button">
-        Skip introduction
-    </button>
-
-</div>
-
-
-<script>
-
-(() => {
-
-    const root = document.documentElement;
-
-    const room = document.querySelector(".room");
-
-    const world = document.querySelector(".world");
-
-    const transition =
-        document.querySelector(".scene-transition");
-
-    const dialog =
-        document.querySelector(".index-dialog");
-
-    const mobileIndex =
-        document.querySelector(".mobile-index");
-
-    const motionPreference =
-        matchMedia("(prefers-reduced-motion: reduce)");
-
-    let navigating = false;
-    let introActive = false;
-    let audioContext = null;
-    let lastBell = 0;
-    let transitionVersion = 0;
-
-
-    /* =====================================
-       01 — QUIET TACTILE AUDIO
-    ===================================== */
-
-    async function getAudio() {
-
-        try {
-
-            const Audio =
-                window.AudioContext ||
-                window.webkitAudioContext;
-
-            if (!Audio) return null;
-
-            if (!audioContext) {
-                audioContext = new Audio();
-            }
-
-            if (audioContext.state === "suspended") {
-                await audioContext.resume();
-            }
-
-            return audioContext;
-
-        } catch (e) {
-
-            return null;
-
+            <p>
+                I'd be happy to hear from you.
+            </p>
+
+            <div class="letter-links">
+
+                <a class="stitched-link"
+                   href="mailto:bramosmorales@csustan.edu">
+                    bramosmorales@csustan.edu
+                </a>
+
+                <a class="stitched-link"
+                   href="https://www.linkedin.com/in/bryan-ramos-morales-a926443ab"
+                   target="_blank"
+                   rel="noopener">
+                    LinkedIn ↗
+                </a>
+
+                <a class="stitched-link"
+                   href="bryan-ramos-morales-resume.pdf"
+                   target="_blank"
+                   rel="noopener">
+                    Résumé ↗
+                </a>
+
+            </div>
+        </article>
+    `;
+}
+
+/* =========================================
+   23. RESPONSIVE ACCESSIBLE NAVIGATION
+   ========================================= */
+
+function updateMobile(scene, project) {
+    if (project && projects[project]) {
+        const p = projects[project];
+
+        mobileMenu(
+            p.title,
+            p.description,
+            [
+                ...(p.image
+                    ? [["Open full-resolution image", p.image]]
+                    : []),
+
+                ...(p.url
+                    ? [["Read more", p.url]]
+                    : []),
+
+                ["Return to exhibits", "#" + scene]
+            ]
+        );
+
+        return;
+    }
+
+    const menus = {
+        home: [
+            "Bryan Ramos-Morales",
+            "Geography · GIS · Environmental Resources",
+            [
+                ["Maps & GIS", "#maps"],
+                ["Environmental research", "#research"],
+                ["Cultural resources", "#archive"],
+                ["About me", "#journal"],
+                ["Contact", "#contact"]
+            ]
+        ],
+
+        maps: [
+            "Cartography",
+            "Explore my geographic and spatial work.",
+            [
+                ["Ghost Rivers", "#maps/river"],
+                ["Iceland", "#maps/iceland"],
+                ["California distribution", "#maps/casino"],
+                ["Crows Landing", "#maps/crows"]
+            ]
+        ],
+
+        research: [
+            "Environmental research",
+            "Landscapes and natural systems.",
+            [
+                ["Ghost Rivers", "#research/river"],
+                ["Fire & Ice", "#research/iceland"],
+                ["The Next Forest", "#research/forest"]
+            ]
+        ],
+
+        archive: [
+            "Cultural resources",
+            "Public-facing professional and educational work.",
+            [
+                ["NAGPRA web resources", "#archive/website"],
+                ["Educational media", "#archive/brochure"],
+                ["Archival preservation", "#archive/records"],
+                ["Public interpretation", "#archive/plaque"]
+            ]
+        ],
+
+        journal: [
+            "Personal field journal",
+            "Geography and Environmental Resources.",
+            [
+                ["About me", "about.html"],
+                ["Professional experience", "professional-experience.html"],
+                ["Résumé", "bryan-ramos-morales-resume.pdf"]
+            ]
+        ],
+
+        contact: [
+            "Let's connect.",
+            "Research, opportunities and collaboration.",
+            [
+                ["Send an email", "mailto:bramosmorales@csustan.edu"],
+                ["LinkedIn", "https://www.linkedin.com/in/bryan-ramos-morales-a926443ab"]
+            ]
+        ],
+
+        secret: [
+            "Somewhere beyond the window",
+            "A little corner of imagination.",
+            [["Return home", "#home"]]
+        ]
+    };
+
+    mobileMenu(...menus[scene]);
+}
+
+/* =========================================
+   24. RENDERING ENGINE
+   ========================================= */
+
+function validRoute(route) {
+    const [scene, project] = route.split("/");
+
+    if (!scenes[scene]) return "home";
+
+    if (project && !projects[project]) return scene;
+
+    return route;
+}
+
+function render(route) {
+    route = validRoute(route);
+
+    currentRoute = route;
+
+    const [scene, project] = route.split("/");
+    const data = scenes[scene];
+
+    if (beetleTimer) {
+        clearInterval(beetleTimer);
+        beetleTimer = null;
+    }
+
+    stage.dataset.scene = scene;
+
+    stage.style.setProperty(
+        "--ratio",
+        project ? scenes.maps.ratio : data.ratio
+    );
+
+    stage.classList.toggle(
+        "night",
+        scene === "home" && isNight
+    );
+
+    const background = project
+        ? scenes.maps.bg
+        : data.bg;
+
+    let content = "";
+
+    if (project) {
+        content = projectContent(project, scene);
+    } else {
+        switch (scene) {
+            case "home":
+                content = homeContent();
+                break;
+
+            case "maps":
+                content = mapsContent();
+                break;
+
+            case "research":
+                content = researchContent();
+                break;
+
+            case "archive":
+                content = archiveContent();
+                break;
+
+            case "journal":
+                content = journalContent();
+                break;
+
+            case "contact":
+                content = contactContent();
+                break;
+
+            case "secret":
+                content = `
+                    <a href="#home"
+                       class="stitched-link"
+                       style="
+                         position:absolute;
+                         left:50%;
+                         bottom:8%;
+                         transform:translateX(-50%);
+                         font-size:1.4cqw;
+                         text-shadow:0 2px 6px #222;
+                         z-index:10;
+                       ">
+                        Return to the room
+                    </a>
+                `;
+                break;
         }
     }
 
+    stage.innerHTML = `
+        <img class="scene-background"
+             src="${A}${background}"
+             alt="">
 
-    /* Soft wooden / fabric-covered click */
+        ${scene === "home" && !project ? `
+            <img class="scene-night"
+                 src="${A}room-home-evening.png"
+                 alt="">
+        ` : ""}
 
-    async function playClick() {
+        <div class="stage-content">
+            ${content}
+        </div>
+    `;
 
-        const audio = await getAudio();
+    stage.setAttribute(
+        "aria-label",
+        project ? projects[project].title : data.title
+    );
 
-        if (!audio) return;
+    document.title =
+        "Bryan Ramos-Morales | " +
+        (project ? projects[project].title : data.title);
 
-        const now = audio.currentTime;
+    updateMobile(scene, project);
 
-        const oscillator = audio.createOscillator();
-        const gain = audio.createGain();
-
-        oscillator.type = "sine";
-
-        oscillator.frequency.setValueAtTime(540, now);
-
-        oscillator.frequency.exponentialRampToValueAtTime(
-            180,
-            now + .045
-        );
-
-        gain.gain.setValueAtTime(.0001, now);
-
-        gain.gain.exponentialRampToValueAtTime(
-            .018,
-            now + .004
-        );
-
-        gain.gain.exponentialRampToValueAtTime(
-            .0001,
-            now + .07
-        );
-
-        oscillator.connect(gain);
-        gain.connect(audio.destination);
-
-        oscillator.start(now);
-        oscillator.stop(now + .08);
+    if (scene === "home" && !project) {
+        setupMailbox();
+        setupBeetle();
     }
 
+    announcement.textContent =
+        project ? projects[project].title : data.title;
+}
 
-    /* Quiet paired bell tones */
+/* =========================================
+   25. HOMEPAGE OBJECT ANIMATIONS
+   ========================================= */
 
-    async function playBells() {
+function ringBells() {
+    document.querySelectorAll(".bell").forEach(bell => {
+        bell.classList.remove("ringing");
 
-        const audio = await getAudio();
+        void bell.offsetWidth;
 
-        if (!audio) return;
+        bell.classList.add("ringing");
+    });
 
-        const now = audio.currentTime;
+    chime(660, 0);
+    chime(880, .12);
+}
 
-        [880, 1175].forEach((pitch, bellIndex) => {
+function toggleNight() {
+    isNight = !isNight;
 
-            const start = now + bellIndex * .14;
+    stage.classList.toggle("night", isNight);
 
-            [1, 1.51, 2.17].forEach((ratio, i) => {
+    try {
+        localStorage.setItem(
+            "portfolio-night",
+            isNight ? "on" : "off"
+        );
+    } catch(e) {}
+}
 
-                const oscillator = audio.createOscillator();
-                const gain = audio.createGain();
+function setupMailbox() {
+    const mailbox = stage.querySelector(".mailbox");
+    const flap = document.getElementById("mailFlap");
+    const envelope = document.getElementById("envelope");
 
-                oscillator.type = "sine";
+    if (!mailbox || !flap || !envelope) return;
 
-                oscillator.frequency.value = pitch * ratio;
-
-                gain.gain.setValueAtTime(
-                    .0001,
-                    start
-                );
-
-                gain.gain.exponentialRampToValueAtTime(
-                    .008 / (i + 1),
-                    start + .012
-                );
-
-                gain.gain.exponentialRampToValueAtTime(
-                    .0001,
-                    start + .65 + i * .09
-                );
-
-                oscillator.connect(gain);
-                gain.connect(audio.destination);
-
-                oscillator.start(start);
-                oscillator.stop(start + 1);
-
-            });
-
-        });
-
+    function openMail() {
+        flap.src = A + "mailbox-open.png";
+        envelope.classList.add("emerging");
     }
 
+    function closeMail() {
+        envelope.classList.remove("emerging");
+        flap.src = A + "mailbox-closed.png";
+    }
 
-    /* =====================================
-       02 — TRANSITION HELPERS
-    ===================================== */
+    mailbox.addEventListener("pointerenter", openMail);
+    mailbox.addEventListener("pointerleave", closeMail);
+    mailbox.addEventListener("focus", openMail);
+    mailbox.addEventListener("blur", closeMail);
+}
 
-    function resetTransition() {
+function setupBeetle() {
+    const beetle = document.getElementById("beetle");
 
-        transitionVersion++;
+    if (!beetle || reducedMotion) return;
 
-        root.classList.remove("first-entrance");
+    const frames = [
+        "beetle-rest.png",
+        "beetle-step-one.png",
+        "beetle-rest.png",
+        "beetle-step-two.png"
+    ];
 
-        transition.classList.remove(
-            "closed",
-            "visible",
-            "intro"
-        );
+    let frame = 0;
 
-        transition.inert = true;
-        world.inert = false;
-        mobileIndex.inert = false;
+    beetleTimer = setInterval(() => {
+        frame = (frame + 1) % frames.length;
+        beetle.src = A + frames[frame];
+    }, 240);
+}
 
-        document.querySelectorAll(".selected")
-            .forEach(element => {
-                element.classList.remove("selected");
-            });
+/* =========================================
+   26. SCENE TRANSITIONS
+   ========================================= */
 
+const wait = ms => new Promise(resolve =>
+    setTimeout(resolve, ms)
+);
+
+const imageCache = new Map();
+
+function preload(file) {
+    if (imageCache.has(file)) {
+        return imageCache.get(file);
+    }
+
+    const promise = new Promise(resolve => {
+        const img = new Image();
+
+        img.onload = resolve;
+        img.onerror = resolve;
+        img.src = file;
+    });
+
+    imageCache.set(file, promise);
+
+    return promise;
+}
+
+function routeAssets(route) {
+    const [scene, project] = route.split("/");
+
+    const result = [
+        A + (project ? scenes.maps.bg : scenes[scene].bg)
+    ];
+
+    if (project && projects[project].image) {
+        result.push(projects[project].image);
+    }
+
+    const sets = {
+        home: [
+            "room-terrarium.png",
+            "room-map.png",
+            "room-archive.png",
+            "room-personal-journal.png",
+            "room-home-evening.png",
+            "room-brass-bell.png",
+            "mailbox-closed.png",
+            "mailbox-open.png",
+            "room-envelope.png",
+            "beetle-rest.png",
+            "beetle-step-one.png",
+            "beetle-step-two.png"
+        ],
+
+        maps: [
+            "scroll-river.png",
+            "scroll-iceland.png",
+            "scroll-casino.png",
+            "scroll-crows.png"
+        ],
+
+        research: [
+            "exhibit-river.png",
+            "exhibit-iceland.png",
+            "exhibit-forest.png"
+        ],
+
+        archive: [
+            "archive-portfolio.png",
+            "archive-brochure.png",
+            "archive-box.png",
+            "archive-folio.png"
+        ]
+    };
+
+    if (!project && sets[scene]) {
+        result.push(...sets[scene].map(file => A + file));
+    }
+
+    return result;
+}
+
+async function travel(route) {
+    route = validRoute(route);
+
+    if (route === currentRoute) return;
+    if (navigating) return;
+
+    navigating = true;
+
+    const load = Promise.all(
+        routeAssets(route).map(preload)
+    );
+
+    if (reducedMotion) {
+        await Promise.race([load, wait(1800)]);
+        render(route);
         navigating = false;
-        introActive = false;
+        return;
     }
 
-    function showTransition() {
+    stage.inert = true;
 
-        transition.classList.add("visible");
+    transition.classList.add("active");
 
-        transition.inert = false;
-        world.inert = true;
-        mobileIndex.inert = true;
+    void transition.offsetWidth;
+
+    transition.classList.add("closed");
+
+    await wait(680);
+
+    transition.classList.add("show-emblem");
+
+    await Promise.all([
+        wait(350),
+        Promise.race([load, wait(3500)])
+    ]);
+
+    render(route);
+
+    transition.classList.remove("show-emblem");
+
+    await wait(220);
+
+    transition.classList.remove("closed");
+
+    await wait(680);
+
+    transition.classList.remove("active");
+
+    stage.inert = false;
+    navigating = false;
+
+    const latest = validRoute(
+        location.hash.slice(1) || "home"
+    );
+
+    if (latest !== currentRoute) {
+        travel(latest);
     }
+}
 
-    function closeCurtains() {
+/* =========================================
+   27. EVENTS AND SETTINGS
+   ========================================= */
 
-        const version = transitionVersion;
+document.addEventListener("click", event => {
 
-        showTransition();
+    const action =
+        event.target.closest("[data-action]");
 
-        requestAnimationFrame(() => {
+    const link =
+        event.target.closest("a");
 
-            requestAnimationFrame(() => {
+    const button =
+        event.target.closest("button");
 
-                if (version !== transitionVersion) return;
+    if (link || button) clickSound();
 
-                transition.classList.add("closed");
+    if (!action) return;
 
-            });
+    switch (action.dataset.action) {
+        case "bell":
+            ringBells();
+            break;
 
-        });
+        case "night":
+            toggleNight();
+            break;
 
+        case "previous-page":
+            turnPage(-1);
+            break;
+
+        case "next-page":
+            turnPage(1);
+            break;
     }
+});
 
-    function openCurtains() {
+document.addEventListener("pointerdown", () => {
+    document.body.classList.add("pressing");
+});
 
-        root.classList.remove("first-entrance");
+document.addEventListener("pointerup", () => {
+    document.body.classList.remove("pressing");
+});
 
-        transition.classList.remove(
-            "closed",
-            "intro"
+document.addEventListener("pointercancel", () => {
+    document.body.classList.remove("pressing");
+});
+
+window.addEventListener("blur", () => {
+    document.body.classList.remove("pressing");
+});
+
+window.addEventListener("hashchange", () => {
+    travel(location.hash.slice(1) || "home");
+});
+
+const soundToggle =
+    document.getElementById("soundToggle");
+
+const motionToggle =
+    document.getElementById("motionToggle");
+
+function updateSettings() {
+    soundToggle.textContent =
+        soundEnabled ? "Sound on" : "Sound off";
+
+    soundToggle.setAttribute(
+        "aria-pressed",
+        String(soundEnabled)
+    );
+
+    motionToggle.textContent =
+        reducedMotion ? "Motion reduced" : "Reduce motion";
+
+    motionToggle.setAttribute(
+        "aria-pressed",
+        String(reducedMotion)
+    );
+
+    document.body.classList.toggle(
+        "reduce-motion",
+        reducedMotion
+    );
+}
+
+soundToggle.addEventListener("click", () => {
+    soundEnabled = !soundEnabled;
+
+    try {
+        localStorage.setItem(
+            "portfolio-sound",
+            soundEnabled ? "on" : "off"
         );
+    } catch(e) {}
 
-        introActive = false;
+    updateSettings();
+});
 
-        setTimeout(resetTransition, 850);
-    }
+motionToggle.addEventListener("click", () => {
+    reducedMotion = !reducedMotion;
 
-
-    /* =====================================
-       03 — PORTFOLIO INDEX
-    ===================================== */
-
-    function openIndex() {
-
-        if (navigating || introActive) return;
-
-        if (!dialog.open) {
-
-            playClick();
-            dialog.showModal();
-
-        }
-    }
-
-    document.querySelector(".index-object")
-        .addEventListener("click", openIndex);
-
-    mobileIndex.addEventListener("click", openIndex);
-
-    document.querySelector(".close-index")
-        .addEventListener("click", () => {
-
-            playClick();
-            dialog.close();
-
-        });
-
-    dialog.addEventListener("click", event => {
-
-        if (event.target !== dialog) return;
-
-        const bounds = dialog.getBoundingClientRect();
-
-        if (
-            event.clientX < bounds.left ||
-            event.clientX > bounds.right ||
-            event.clientY < bounds.top ||
-            event.clientY > bounds.bottom
-        ) {
-            dialog.close();
-        }
-
-    });
-
-
-    /* =====================================
-       04 — TOUCH PREVIEWS
-    ===================================== */
-
-    document.querySelectorAll(".prop, .mail")
-        .forEach(object => {
-
-            let touchInteraction = false;
-
-            object.addEventListener("pointerdown", event => {
-
-                touchInteraction =
-                    event.pointerType === "touch";
-
-            });
-
-            object.addEventListener("click", event => {
-
-                if (!touchInteraction || event.detail === 0) return;
-
-                if (!object.classList.contains("preview")) {
-
-                    event.preventDefault();
-                    event.stopPropagation();
-
-                    document.querySelectorAll(".preview")
-                        .forEach(item => {
-                            item.classList.remove("preview");
-                        });
-
-                    object.classList.add("preview");
-
-                    playClick();
-                }
-
-            });
-
-        });
-
-    room.addEventListener("pointerdown", event => {
-
-        if (!event.target.closest(".prop, .hotspot")) {
-
-            document.querySelectorAll(".preview")
-                .forEach(item => {
-                    item.classList.remove("preview");
-                });
-
-        }
-
-    });
-
-
-    /* =====================================
-       05 — PAGE NAVIGATION
-    ===================================== */
-
-    document.addEventListener("click", event => {
-
-        const link = event.target.closest("a[href]");
-
-        if (!link || event.defaultPrevented) return;
-
-        if (
-            event.button !== 0 ||
-            event.ctrlKey ||
-            event.metaKey ||
-            event.shiftKey ||
-            event.altKey ||
-            link.target ||
-            link.hasAttribute("download")
-        ) return;
-
-        const destination =
-            new URL(link.href, location.href);
-
-        if (
-            destination.origin !== location.origin ||
-            destination.pathname === location.pathname ||
-            destination.pathname.endsWith(".pdf")
-        ) return;
-
-        if (navigating || introActive) {
-
-            event.preventDefault();
-            return;
-
-        }
-
-        playClick();
-
-        if (motionPreference.matches) return;
-
-        event.preventDefault();
-
-        navigating = true;
-
-        if (dialog.open) {
-            dialog.close();
-        }
-
-        link.classList.add("selected");
-
-        document.querySelectorAll(".preview")
-            .forEach(item => {
-                item.classList.remove("preview");
-            });
-
-        const delay =
-            link.classList.contains("prop") ? 220 : 0;
-
-        setTimeout(closeCurtains, delay);
-
-        setTimeout(() => {
-
-            location.href = destination.href;
-
-        }, delay + 1150);
-
-        setTimeout(() => {
-
-            if (navigating) resetTransition();
-
-        }, 6000);
-
-    });
-
-
-    /* =====================================
-       06 — THE AMBER CRYSTAL
-    ===================================== */
-
-    const crystal = document.querySelector(".crystal");
-
-    crystal.addEventListener("click", () => {
-
-        playClick();
-
-        const illuminated =
-            crystal.classList.toggle("lit");
-
-        crystal.setAttribute(
-            "aria-pressed",
-            String(illuminated)
+    try {
+        localStorage.setItem(
+            "portfolio-motion",
+            reducedMotion ? "reduced" : "full"
         );
+    } catch(e) {}
 
-    });
+    updateSettings();
+    render(currentRoute);
+});
 
+/* =========================================
+   28. START THE WORLD
+   ========================================= */
 
-    /* =====================================
-       07 — BOTH BELLS RESPOND
-    ===================================== */
+updateSettings();
 
-    const bells =
-        Array.from(document.querySelectorAll(".bell"));
+render(location.hash.slice(1) || "home");
 
-    bells.forEach(bell => {
+[
+    "transition-fabric-teal.png",
+    "transition-curtain-left.png",
+    "transition-curtain-right.png",
+    "transition-earth-emblem.png",
+    "cursor-normal.png",
+    "cursor-hover.png",
+    "cursor-pressed.png"
+].forEach(file => preload(A + file));
 
-        bell.addEventListener("click", () => {
+/* Prepare destinations when approached,
+   instead of downloading all 46 assets at once. */
 
-            const now = performance.now();
+document.addEventListener("pointerover", event => {
+    const link = event.target.closest('a[href^="#"]');
 
-            if (now - lastBell < 850) return;
+    if (!link) return;
 
-            lastBell = now;
+    const route = validRoute(
+        link.getAttribute("href").slice(1)
+    );
 
-            playBells();
-
-            bells.forEach(item => {
-
-                item.classList.add("ringing");
-
-                setTimeout(() => {
-                    item.classList.remove("ringing");
-                }, 850);
-
-            });
-
-        });
-
-    });
-
-
-    /* =====================================
-       08 — BACKGROUND FALLBACK
-    ===================================== */
-
-    const background =
-        document.querySelector(".room-background");
-
-    let triedBackup = false;
-
-    background.addEventListener("error", () => {
-
-        if (!triedBackup) {
-
-            triedBackup = true;
-
-            background.src =
-                "assets/room-home-clean.png";
-
-        } else {
-
-            mobileIndex.style.display = "block";
-
-            document.querySelector(".mobile-identity")
-                .style.display = "block";
-
-        }
-
-    });
-
-    function waitForImage(image) {
-
-        if (typeof image.decode === "function") {
-            return image.decode().catch(() => {});
-        }
-
-        return Promise.resolve();
-    }
-
-
-    /* =====================================
-       09 — FIRST ENTRANCE
-    ===================================== */
-
-    function finishIntro() {
-
-        if (!introActive) return;
-
-        openCurtains();
-
-    }
-
-    document.querySelector(".skip-intro")
-        .addEventListener("click", finishIntro);
-
-    document.addEventListener("keydown", event => {
-
-        if (event.key === "Escape" && introActive) {
-            finishIntro();
-        }
-
-    });
-
-    if (root.classList.contains("first-entrance")) {
-
-        introActive = true;
-
-        showTransition();
-
-        transition.classList.add(
-            "closed",
-            "intro"
-        );
-
-        try {
-
-            sessionStorage.setItem(
-                "room-v4-visited",
-                "true"
-            );
-
-        } catch (e) {}
-
-        const images = Array.from(
-            document.querySelectorAll(".room img")
-        );
-
-        const ready = Promise.all(
-            images.map(waitForImage)
-        );
-
-        const maximumWait = new Promise(resolve => {
-            setTimeout(resolve, 3000);
-        });
-
-        const minimumHold = new Promise(resolve => {
-            setTimeout(resolve, 1650);
-        });
-
-        Promise.all([
-
-            Promise.race([
-                ready,
-                maximumWait
-            ]),
-
-            minimumHold
-
-        ]).then(finishIntro);
-
-    }
-
-
-    /* =====================================
-       10 — BROWSER BACK BUTTON
-    ===================================== */
-
-    window.addEventListener("pageshow", event => {
-
-        if (event.persisted) {
-
-            resetTransition();
-
-            document.querySelectorAll(".preview")
-                .forEach(element => {
-                    element.classList.remove("preview");
-                });
-
-        }
-
-    });
-
-})();
+    routeAssets(route).forEach(preload);
+});
 
 </script>
 
